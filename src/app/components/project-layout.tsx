@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ExternalLink, Github, ArrowRight } from "lucide-react";
+import { ArrowLeft, ExternalLink, ArrowRight, Lock } from "lucide-react";
+import { PRIVATE_REPOS } from "../lib/private-repos";
+import { Github } from "./brand-icons";
 import { Navbar } from "./navbar";
 import { Reveal } from "./reveal";
 import type { ReactNode } from "react";
@@ -81,15 +83,22 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
               </p>
 
               <div className="flex items-center gap-3">
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-foreground text-background hover:opacity-90 transition-opacity"
-                >
-                  <Github size={15} />
-                  View Source
-                </a>
+                {PRIVATE_REPOS.has(project.slug) ? (
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium border border-border text-muted">
+                    <Lock size={14} />
+                    Private repository
+                  </span>
+                ) : (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-foreground text-background hover:opacity-90 transition-opacity"
+                  >
+                    <Github size={15} />
+                    View Source
+                  </a>
+                )}
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
@@ -326,19 +335,27 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               See the code
             </h2>
-            <p className="text-muted mb-8">
-              Full source code available. See exactly how it&apos;s built.
-            </p>
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-foreground text-background hover:opacity-90 transition-opacity"
-            >
-              <Github size={16} />
-              View on GitHub
-              <ArrowRight size={14} />
-            </a>
+            {PRIVATE_REPOS.has(project.slug) ? (
+              <p className="text-muted mb-8">
+                The source for this project is private. Happy to walk through it on a call.
+              </p>
+            ) : (
+              <>
+                <p className="text-muted mb-8">
+                  Full source code available. See exactly how it&apos;s built.
+                </p>
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-foreground text-background hover:opacity-90 transition-opacity"
+                >
+                  <Github size={16} />
+                  View on GitHub
+                  <ArrowRight size={14} />
+                </a>
+              </>
+            )}
           </Reveal>
         </div>
       </section>

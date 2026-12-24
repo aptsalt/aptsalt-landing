@@ -1322,3 +1322,133 @@ body {
   .era-rail { display: none; }
   .proj-hero-stage { min-height: 200px; }
 }
+
+/* ============================================
+   CONSTELLATION — the work as one 3D system
+   ============================================ */
+.constellation { padding: clamp(1rem, 3vh, 2rem) 0 clamp(3rem, 7vh, 5rem); }
+.constellation-stage {
+  position: relative;
+  height: clamp(460px, 76vh, 760px);
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f4efe6;
+  background:
+    radial-gradient(60% 55% at 50% 48%, #2a1c12 0%, transparent 70%),
+    radial-gradient(120% 90% at 50% 100%, #1a1613 0%, #0d0c0b 70%);
+  border: 1px solid color-mix(in srgb, var(--signature) 22%, #1a1a1a);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 40px 80px -40px rgba(40, 20, 5, 0.55);
+}
+.constellation-stage::after {
+  /* vignette so the labels at the edges stay legible */
+  content: "";
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(85% 75% at 50% 50%, transparent 55%, rgba(8, 7, 6, 0.7) 100%);
+}
+.constellation-canvas {
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%; display: block;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.constellation-stage.is-ready .constellation-canvas { opacity: 1; }
+.constellation-stage.is-failed .constellation-canvas { display: none; }
+.constellation-copy {
+  position: absolute; z-index: 2; pointer-events: none;
+  top: clamp(1.25rem, 4vh, 2.25rem); left: clamp(1.25rem, 3vw, 2.25rem); right: clamp(1.25rem, 3vw, 2.25rem);
+}
+.constellation-kicker {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--signature-soft);
+}
+.constellation-title {
+  margin-top: 0.5rem;
+  font-size: clamp(1.4rem, 3.2vw, 2.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05;
+}
+.constellation-hint {
+  margin-top: 0.6rem;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em;
+  color: rgba(244, 239, 230, 0.5);
+}
+.constellation-stage.is-failed .constellation-hint { display: none; }
+@media (hover: none) {
+  .constellation-hint { visibility: hidden; }
+  .constellation-hint::before { content: "Swipe to rotate · tap a node"; visibility: visible; }
+}
+
+.constellation-tip {
+  position: absolute; top: 0; left: 0; z-index: 3;
+  width: 0; height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.constellation-tip.is-on { opacity: 1; }
+.constellation-tip-card {
+  position: absolute; left: 18px; top: -14px;
+  width: min(280px, 62vw);
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(20, 17, 14, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--tip-accent) 55%, transparent);
+  box-shadow: 0 12px 32px -12px color-mix(in srgb, var(--tip-accent) 60%, transparent);
+}
+.constellation-tip-cluster {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--tip-accent);
+}
+.constellation-tip-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.constellation-tip-tagline {
+  font-size: 12px; line-height: 1.45; color: rgba(244, 239, 230, 0.68);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.constellation-tip-open {
+  display: none; align-items: center; gap: 4px; align-self: flex-start;
+  margin-top: 6px; padding: 5px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 600;
+  color: #14110e; background: var(--tip-accent);
+}
+@media (hover: none) {
+  .constellation-tip.is-on { pointer-events: auto; }
+  .constellation-tip-open { display: inline-flex; }
+}
+
+.constellation-legend {
+  position: absolute; z-index: 2;
+  left: clamp(1rem, 3vw, 2.25rem); right: clamp(1rem, 3vw, 2.25rem); bottom: clamp(1rem, 3vh, 1.75rem);
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.constellation-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 500; color: rgba(244, 239, 230, 0.86);
+  background: rgba(20, 17, 14, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(244, 239, 230, 0.12);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.constellation-chip:hover,
+.constellation-chip:focus-visible {
+  border-color: color-mix(in srgb, var(--chip-accent) 70%, transparent);
+  background: color-mix(in srgb, var(--chip-accent) 14%, rgba(20, 17, 14, 0.7));
+  transform: translateY(-1px);
+}
+.constellation-chip-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--chip-accent);
+  box-shadow: 0 0 10px var(--chip-accent);
+}
+.constellation-chip-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--chip-accent); }
+.constellation-chip-count { font-family: var(--font-mono); font-size: 10px; color: rgba(244, 239, 230, 0.45); }
+@media (prefers-reduced-motion: reduce) {
+  .constellation-canvas, .constellation-chip, .constellation-tip { transition: none; }
+}
+@media (max-width: 640px) {
+  .constellation-stage { height: min(76vh, 540px); border-radius: 22px; }
+}
