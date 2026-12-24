@@ -389,7 +389,7 @@ const clusters: Cluster[] = [
         tagline: "A live, monetized SaaS that scores how developers steer AI agents across six cognitive dimensions — auth, Stripe, a cognitive-API moat. YC S26 / a16z applied.",
         accent: "#06b6d4",
         icon: <Scale size={20} />,
-        tags: ["Next.js", "Supabase", "Stripe", "Live $49/mo"],
+        tags: ["Next.js", "Supabase", "Stripe", "Live $19/mo"],
         github: gh("naviklab"),
         live: "https://naviklab.com",
       },

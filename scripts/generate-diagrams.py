@@ -169,667 +169,530 @@ def wrap(elements):
     }, indent=2)
 
 
-# ============ COMPREHENSIVE PROJECT DIAGRAMS ============
+# ============ PROJECT DIAGRAMS ============
+# Every label below is backed by the project's own code or README.
+
+STYLES = {
+    "start": ("start_fill", "start_stroke"), "end": ("end_fill", "end_stroke"),
+    "ai": ("ai_fill", "ai_stroke"), "primary": ("primary_fill", "primary_stroke"),
+    "secondary": ("secondary_fill", "secondary_stroke"), "tertiary": ("tertiary_fill", "tertiary_stroke"),
+    "decision": ("decision_fill", "decision_stroke"), "error": ("error_fill", "error_stroke"),
+}
+
+
+class Diagram:
+    """Elements of one diagram. Sections run from y=95 to `bottom`, x from 40 to 1550."""
+
+    def __init__(self, title, summary, bottom=405):
+        self.bottom = bottom
+        self.n = 0
+        self.els = [text("title", 50, 15, 1500, 35, title, 26, C["title_color"], align="left")]
+        self.els += summary_bar("sum", 50, 55, 1500, 28, summary)
+
+    def _id(self, prefix):
+        self.n += 1
+        return f"{prefix}_{self.n}"
+
+    def section(self, x, w, label):
+        self.els += section_boundary(self._id("sec"), x, 95, w, self.bottom - 95, label)
+
+    def box(self, x, y, w, h, label, kind, size=13, shape=rect):
+        rid = self._id("box")
+        tid = f"{rid}_t"
+        fill, stroke = STYLES[kind]
+        height = (label.count("\n") + 1) * size * 1.25
+        color = C["on_dark"] if kind == "primary" else C["on_light"]
+        self.els.append(shape(rid, x, y, w, h, C[fill], C[stroke], tid))
+        self.els.append(text(tid, x + 8, y + (h - height) / 2, w - 16, height, label, size, color, rid))
+
+    def code(self, x, y, w, h, code_text):
+        self.els += code_block(self._id("cb"), x, y, w, h, code_text)
+
+    def note(self, x, y, w, txt, size=11, align="left"):
+        height = (txt.count("\n") + 1) * size * 1.25
+        self.els.append(text(self._id("note"), x, y, w, height, txt, size, C["body_color"], align=align))
+
+    def link(self, x1, y1, x2, y2, kind, dashed=False):
+        stroke = C[STYLES[kind][1]]
+        self.els.append(arrow(self._id("a"), x1, y1, [[0, 0], [x2 - x1, y2 - y1]], stroke, dashed=dashed))
 
 
 def enterprise_playground():
-    """Assembly line with detail boxes: QLoRA config, router accuracy, VRAM breakdown."""
-    els = []
+    """Banking page capture, optional QLoRA scripts, router, RAG, 14B generation."""
+    d = Diagram(
+        "Enterprise Playground — Local AI UI Generator",
+        "Capture Banking Pages  →  ChromaDB Index  →  Router (keywords, then 3B)  →  14B Generator  →  SSE Stream  |  local via Ollama, no per-token fees",
+    )
+    d.section(40, 286, "DATA CAPTURE")
+    d.box(60, 125, 210, 55, "Playwright +\nBeautifulSoup", "start", 14)
+    d.box(60, 200, 210, 55, "Banking Page\nCapture", "start", 14)
+    d.code(60, 280, 246, 55, "Screenshots and\nstructured workflow data")
+    d.link(165, 180, 165, 200, "start")
 
-    # Title
-    els.append(text("title", 50, 15, 1500, 35, "Enterprise Playground — AI UI Generator Pipeline", 26, C["title_color"], align="left"))
+    d.section(346, 286, "QLORA SCRIPTS (OPTIONAL)")
+    d.box(366, 125, 210, 55, "Prepare → Train\n→ Merge Adapter", "ai", 14)
+    d.box(366, 200, 210, 45, "Ollama Model", "ai", 13)
+    d.code(366, 265, 246, 100, "Local profile: 7B\n  r=16, alpha=32, lr=2e-4\nCloud profile: 14B\n  r=32, alpha=64, lr=1e-4\nRecorded run used 7B")
+    d.link(270, 228, 366, 155, "ai", dashed=True)
+    d.link(471, 180, 471, 200, "ai")
 
-    # Summary bar
-    els += summary_bar("sum", 50, 55, 1500, 28, "Scrape Design System  →  QLoRA Fine-Tune (r=32)  →  Smart Router (95.8%)  →  RAG Retrieval  →  SSE Stream Code Gen  |  RTX 4090, $0/token")
+    d.section(652, 286, "ROUTING")
+    d.box(735, 125, 120, 90, "Smart\nRouter", "decision", 12, shape=diamond)
+    d.box(672, 240, 110, 45, "3B Chat", "tertiary", 12)
+    d.box(808, 240, 110, 45, "Code Task", "primary", 12)
+    d.code(672, 300, 246, 90, "1. keyword rules\n2. qwen2.5:3b if unclear\nResponse cache: exact and\n  fuzzy string match (difflib)")
+    d.link(765, 200, 727, 240, "decision")
+    d.link(825, 200, 863, 240, "decision")
 
-    # Section: Data Ingestion
-    els += section_boundary("sec_ingest", 40, 95, 340, 310, "DATA INGESTION")
-    els.append(rect("scrape", 60, 125, 170, 55, C["start_fill"], C["start_stroke"], "scrape_t"))
-    els.append(text("scrape_t", 70, 130, 150, 45, "Playwright\nScraper", 14, C["on_light"], "scrape"))
-    els.append(rect("ds", 60, 200, 170, 55, C["start_fill"], C["start_stroke"], "ds_t"))
-    els.append(text("ds_t", 70, 205, 150, 45, "Design System\nParser", 14, C["on_light"], "ds"))
-    els += code_block("cb_scrape", 60, 270, 300, 55, "{ components: 847,\n  tokens: 12.4k,\n  variants: 3.2k }")
-    els.append(arrow("a_scrape", 230, 152, [[0, 0], [160, 0]], C["start_stroke"], "scrape"))
+    d.section(958, 286, "RAG CONTEXT")
+    d.box(978, 125, 210, 55, "ChromaDB\nnomic-embed-text", "primary", 13)
+    d.box(978, 200, 210, 55, "3B Context\nSummary", "secondary", 13)
+    d.code(978, 280, 246, 65, "top_k = 3 (default)\nGenerator context: 8192\nRouter context: 2048")
+    d.link(918, 255, 978, 155, "primary")
+    d.link(1083, 180, 1083, 200, "primary")
 
-    # Section: Fine-Tuning
-    els += section_boundary("sec_ft", 395, 95, 300, 310, "FINE-TUNING")
-    els.append(rect("qlora", 415, 125, 180, 60, C["ai_fill"], C["ai_stroke"], "qlora_t"))
-    els.append(text("qlora_t", 425, 130, 160, 50, "QLoRA\nFine-Tune", 15, C["on_light"], "qlora"))
-    els.append(rect("base", 415, 205, 180, 45, C["ai_fill"], C["ai_stroke"], "base_t"))
-    els.append(text("base_t", 425, 210, 160, 35, "Qwen2.5-Coder\n3B / 14B", 12, C["on_light"], "base"))
-    els += code_block("cb_qlora", 415, 265, 260, 65, "QLoRA Config:\n  r=32, alpha=64\n  lr=2e-4, epochs=3\n  VRAM: 8.2GB / 16GB")
-    els.append(arrow("a_ft", 330, 152, [[0, 0], [85, 0]], C["ai_stroke"], None, "qlora"))
-
-    # Section: Routing
-    els += section_boundary("sec_route", 710, 95, 250, 310, "INTELLIGENT ROUTING")
-    els.append(diamond("router", 755, 130, 120, 90, C["decision_fill"], C["decision_stroke"], "router_t"))
-    els.append(text("router_t", 770, 155, 90, 40, "Smart\nRouter", 12, C["on_light"], "router"))
-    els.append(rect("r3b", 730, 240, 100, 40, C["tertiary_fill"], C["tertiary_stroke"], "r3b_t"))
-    els.append(text("r3b_t", 735, 243, 90, 34, "3B Fast", 11, C["on_light"], "r3b"))
-    els.append(rect("r14b", 845, 240, 100, 40, C["primary_fill"], C["primary_stroke"], "r14b_t"))
-    els.append(text("r14b_t", 850, 243, 90, 34, "14B Quality", 11, C["on_dark"], "r14b"))
-    els += code_block("cb_route", 720, 300, 230, 45, "Accuracy: 95.8%\nLatency: 3B=1.2s 14B=4.8s")
-    els.append(arrow("a_route_d", 595, 155, [[0, 0], [160, 0]], C["decision_stroke"], "qlora", "router"))
-    els.append(arrow("a_r3b", 815, 220, [[0, 0], [-35, 20]], C["decision_stroke"], "router", "r3b"))
-    els.append(arrow("a_r14b", 815, 220, [[0, 0], [80, 20]], C["decision_stroke"], "router", "r14b"))
-
-    # Section: RAG + Generation
-    els += section_boundary("sec_rag", 975, 95, 280, 310, "RAG + GENERATION")
-    els.append(rect("chroma", 995, 125, 160, 50, C["primary_fill"], C["primary_stroke"], "chroma_t"))
-    els.append(text("chroma_t", 1005, 130, 140, 40, "ChromaDB\nContext", 13, C["on_dark"], "chroma"))
-    els.append(rect("compress", 995, 195, 160, 45, C["secondary_fill"], C["secondary_stroke"], "compress_t"))
-    els.append(text("compress_t", 1005, 200, 140, 35, "Context\nCompression", 12, C["on_light"], "compress"))
-    els += code_block("cb_rag", 995, 260, 240, 55, "Retrieval: top-k=5\nContext window: 8192\nCompression: 3.2x")
-    els.append(arrow("a_rag1", 875, 175, [[0, 0], [120, -20]], C["primary_stroke"]))
-    els.append(arrow("a_rag2", 1155, 150, [[0, 0], [0, 45]], C["primary_stroke"], "chroma", "compress"))
-
-    # Section: Output
-    els += section_boundary("sec_out", 1270, 95, 280, 310, "OUTPUT")
-    els.append(rect("sse", 1290, 125, 160, 55, C["end_fill"], C["end_stroke"], "sse_t"))
-    els.append(text("sse_t", 1300, 130, 140, 45, "SSE Stream\nCode Gen", 14, C["on_light"], "sse"))
-    els.append(rect("ui", 1290, 200, 160, 50, C["end_fill"], C["end_stroke"], "ui_t"))
-    els.append(text("ui_t", 1300, 205, 140, 40, "8-Tab React\nPlayground", 12, C["on_light"], "ui"))
-    els += code_block("cb_out", 1290, 270, 240, 55, "Tabs: Preview | Code |\n  Console | Settings |\n  Versions | History...")
-    els.append(arrow("a_out", 1155, 217, [[0, 0], [135, -50]], C["end_stroke"]))
-
-    return els
+    d.section(1264, 286, "GENERATION + OUTPUT")
+    d.box(1284, 125, 210, 55, "qwen2.5-coder:14b\nHTML Generation", "ai", 13)
+    d.box(1284, 200, 210, 55, "SSE Stream\n→ Dashboard", "end", 14)
+    d.code(1284, 280, 246, 65, "Next.js dashboard: 7 tabs\nFastAPI dashboard: 8 tabs\nStock models by default")
+    d.link(1188, 228, 1284, 155, "secondary")
+    d.link(1389, 180, 1389, 200, "end")
+    return d.els
 
 
 def agenthire():
-    """Fan-out with agent detail cards: LangGraph DAG config, SSE event format, Profile JSON schema."""
-    els = []
+    """The web app's fixed five-call pipeline, plus the unwired graph and MCP servers."""
+    d = Diagram(
+        "AgentHire — Five-Agent Job Search Assistant",
+        "Chat Request  →  POST /api/orchestrate  →  5 Ollama Calls (fixed order)  →  SSE Stream  →  React Dashboard  |  qwen2.5-coder:14b",
+        bottom=435,
+    )
+    d.section(40, 240, "INPUT")
+    d.box(60, 125, 180, 50, "Chat Request", "start")
+    d.box(60, 195, 180, 50, "Resume Upload\n(.txt)", "start")
+    d.code(60, 265, 200, 85, "Parsed profile (JSON):\n  skills\n  experience\n  education")
+    d.link(150, 245, 150, 265, "start")
 
-    els.append(text("title", 50, 15, 1500, 35, "AgentHire — Multi-Agent AI Hiring Platform", 26, C["title_color"], align="left"))
-    els += summary_bar("sum", 50, 55, 1500, 28, "User Input  →  LangGraph Orchestrator (DAG)  →  5 Specialist Agents  →  SSE Stream  →  React Dashboard  |  Qwen 14B, 37-40 tok/s")
-
-    # Section: Input
-    els += section_boundary("sec_in", 40, 95, 200, 240, "INPUT")
-    els.append(rect("resume", 60, 125, 160, 45, C["start_fill"], C["start_stroke"], "resume_t"))
-    els.append(text("resume_t", 70, 130, 140, 35, "Resume\nUpload", 13, C["on_light"], "resume"))
-    els.append(rect("job", 60, 185, 160, 45, C["start_fill"], C["start_stroke"], "job_t"))
-    els.append(text("job_t", 70, 190, 140, 35, "Job URL\nScraping", 13, C["on_light"], "job"))
-    els += code_block("cb_in", 60, 245, 160, 55, "Profile JSON:\n  skills: string[]\n  experience: Year[]\n  education: Degree[]")
-
-    # Section: Orchestrator
-    els += section_boundary("sec_orch", 260, 95, 240, 240, "ORCHESTRATOR")
-    els.append(rect("lang", 280, 130, 200, 65, C["ai_fill"], C["ai_stroke"], "lang_t"))
-    els.append(text("lang_t", 290, 135, 180, 55, "LangGraph\nDAG Engine", 15, C["on_light"], "lang"))
-    els += code_block("cb_dag", 280, 210, 200, 80, "DAG Config:\n  nodes: 5 agents\n  edges: conditional\n  state: TypedDict\n  checkpoints: sqlite")
-    els.append(arrow("a_in_orch", 220, 147, [[0, 0], [60, 0]], C["ai_stroke"], "resume", "lang"))
-
-    # Section: Agents (fan-out)
-    els += section_boundary("sec_agents", 520, 95, 520, 340, "SPECIALIST AGENTS")
+    d.section(300, 490, "WEB APP PIPELINE (LOCAL OLLAMA)")
     agents = [
-        ("Profile Analyst", "NLP + entity extraction", C["start_fill"], C["start_stroke"]),
-        ("Market Researcher", "Job landscape trends", C["primary_fill"], C["primary_stroke"]),
-        ("Match Scorer", "4D: Skill+Exp+Edu+Culture", C["decision_fill"], C["decision_stroke"]),
-        ("Resume Tailor", "Per-job customization", C["secondary_fill"], C["secondary_stroke"]),
-        ("Interview Coach", "Role-specific prep", C["ai_fill"], C["ai_stroke"]),
+        ("Profile Analyst", "Skills and strengths", "start"),
+        ("Market Researcher", "Model-generated job ideas", "primary"),
+        ("Match Scorer", "Skill, exp, edu, culture", "decision"),
+        ("Resume Tailor", "Resume and ATS suggestions", "secondary"),
+        ("Interview Coach", "Topics and questions", "ai"),
     ]
-    for i, (name, detail, fill, stroke) in enumerate(agents):
-        ay = 120 + i * 60
-        rid = f"agent_{i}"
-        tid = f"agent_t_{i}"
-        did = f"agent_d_{i}"
-        els.append(rect(rid, 545, ay, 180, 45, fill, stroke, tid))
-        els.append(text(tid, 555, ay + 5, 160, 35, name, 12, C["on_light"], rid))
-        els.append(text(did, 740, ay + 12, 180, 20, detail, 10, C["body_color"], align="left"))
-        els.append(arrow(f"a_agent_{i}", 480, 162, [[0, 0], [65, ay - 120 + 22]], C["ai_stroke"], "lang", rid))
+    for i, (name, detail, kind) in enumerate(agents):
+        y = 122 + i * 53
+        d.box(345, y, 190, 40, name, kind, 12)
+        d.note(555, y + 13, 225, detail)
+        if i:
+            d.link(440, y - 13, 440, y, "ai")
+    d.code(320, 385, 450, 40, "Match output: 0-100 scores, skillGaps, strengths, reasoning")
+    d.link(240, 150, 345, 142, "start")
 
-    els += code_block("cb_agent", 545, 425 - 90, 280, 55, "Match Score Output:\n  { skills: 0.85, experience: 0.72,\n    education: 0.91, culture: 0.67 }")
+    d.section(810, 300, "OUTPUT")
+    d.box(850, 125, 220, 50, "SSE Event Stream", "end")
+    d.box(850, 195, 220, 50, "Zustand Store +\nReact Dashboard", "end")
+    d.code(830, 265, 260, 70, "Fills the Jobs, Matches and\nInterview Prep pages.\nData kept in localStorage")
+    d.note(830, 355, 260, "Job listings come from the model;\nno job board is queried")
+    d.link(790, 150, 850, 150, "end")
+    d.link(960, 175, 960, 195, "end")
 
-    # Section: Output
-    els += section_boundary("sec_out", 1060, 95, 280, 340, "OUTPUT STREAM")
-    els.append(rect("sse", 1080, 125, 180, 50, C["end_fill"], C["end_stroke"], "sse_t"))
-    els.append(text("sse_t", 1090, 130, 160, 40, "SSE Event\nStream", 13, C["on_light"], "sse"))
-    els.append(rect("dash", 1080, 195, 180, 50, C["end_fill"], C["end_stroke"], "dash_t"))
-    els.append(text("dash_t", 1090, 200, 160, 40, "React\nDashboard", 13, C["on_light"], "dash"))
-    els += code_block("cb_sse", 1080, 265, 240, 65, "SSE Event Format:\n  event: agent_update\n  data: { agent, status,\n    progress, result }")
-    for i in range(5):
-        ay = 120 + i * 60 + 22
-        els.append(arrow(f"a_out_{i}", 725, ay, [[0, 0], [355, 150 - ay + 120]], C["end_stroke"], f"agent_{i}"))
-
-    return els
+    d.section(1130, 420, "ALSO IN THE REPO (APP DOES NOT CALL THESE)")
+    d.box(1150, 125, 240, 50, "LangGraph Graph\n(used by its tests)", "ai")
+    d.code(1150, 185, 380, 55, "router → agent node → router → end\nOllama by default, Anthropic optional")
+    d.box(1150, 265, 240, 50, "MCP Servers (stdio)\n5 agents + project-tools", "secondary", 12)
+    d.code(1150, 325, 380, 55, "The five agent servers call the\nAnthropic API (not local)")
+    return d.els
 
 
 def llm_gateway():
-    """Router with provider detail cards: OpenAI-compat request, cache config, circuit breaker states."""
-    els = []
+    """Auth, cache, weighted router, five providers, breakers and fallback."""
+    d = Diagram(
+        "LLM Gateway — Multi-Provider Routing Engine",
+        "OpenAI-style Request  →  Key Budget + Rate Limit  →  Similarity Cache  →  Weighted Router  →  5 Providers  →  Circuit Breakers + Fallback",
+        bottom=375,
+    )
+    d.section(40, 230, "INGRESS")
+    d.box(60, 125, 190, 50, "API Request\nOpenAI-style", "start")
+    d.code(60, 190, 190, 80, "POST\n/v1/chat/completions\n{ model: \"auto\",\n  messages: [...] }")
+    d.box(60, 285, 190, 45, "Semantic Cache", "secondary", 12)
+    d.note(60, 336, 190, "non-streaming, cosine 0.95")
 
-    els.append(text("title", 50, 15, 1500, 35, "LLM Gateway — Multi-Provider Routing Engine", 26, C["title_color"], align="left"))
-    els += summary_bar("sum", 50, 55, 1500, 28, "OpenAI-compat Request  →  Semantic Cache  →  Budget Check  →  Smart Router  →  5 Providers  →  Circuit Breaker  →  Response + Metrics")
+    d.section(290, 290, "CONTROL PLANE")
+    d.box(320, 122, 230, 45, "Per-key Budget\n+ Rate Limit", "decision", 12)
+    d.box(370, 182, 130, 90, "Smart\nRouter", "decision", 12, shape=diamond)
+    d.code(310, 287, 250, 75, "balanced (default):\n  cost .40, quality .35,\n  latency .25\nalso: cost | quality | latency")
+    d.link(250, 150, 320, 145, "start")
+    d.link(435, 167, 435, 182, "decision")
 
-    # Section: Ingress
-    els += section_boundary("sec_in", 40, 95, 220, 280, "INGRESS")
-    els.append(rect("req", 60, 125, 170, 50, C["start_fill"], C["start_stroke"], "req_t"))
-    els.append(text("req_t", 70, 130, 150, 40, "API Request\nOpenAI-compat", 13, C["on_light"], "req"))
-    els += code_block("cb_req", 60, 190, 185, 75, "POST /v1/chat/completions\n{ model: \"auto\",\n  messages: [...],\n  temperature: 0.7,\n  max_tokens: 2048 }")
-    els.append(rect("cache", 60, 280, 170, 45, C["secondary_fill"], C["secondary_stroke"], "cache_t"))
-    els.append(text("cache_t", 70, 285, 150, 35, "Semantic\nCache", 12, C["on_light"], "cache"))
-
-    # Section: Control Plane
-    els += section_boundary("sec_ctrl", 280, 95, 280, 280, "CONTROL PLANE")
-    els.append(rect("budget", 300, 125, 150, 45, C["decision_fill"], C["decision_stroke"], "budget_t"))
-    els.append(text("budget_t", 310, 130, 130, 35, "Budget\nController", 12, C["on_light"], "budget"))
-    els.append(diamond("router", 320, 195, 130, 90, C["decision_fill"], C["decision_stroke"], "router_t"))
-    els.append(text("router_t", 338, 218, 95, 40, "Smart\nRouter", 12, C["on_light"], "router"))
-    els += code_block("cb_ctrl", 300, 300, 240, 50, "Routing: cost-opt | perf-opt\nBudget: $X/day per-model cap")
-    els.append(arrow("a_in_budget", 230, 150, [[0, 0], [70, 0]], C["start_stroke"], "req", "budget"))
-    els.append(arrow("a_budget_route", 375, 170, [[0, 0], [10, 25]], C["decision_stroke"], "budget", "router"))
-
-    # Section: Providers
-    els += section_boundary("sec_prov", 580, 95, 420, 280, "PROVIDERS")
+    d.section(600, 480, "PROVIDERS  (model used for \"auto\")")
     providers = [
-        ("Ollama (local)", C["ai_fill"], C["ai_stroke"], "Qwen 14B, 37 tok/s"),
-        ("Groq", C["primary_fill"], C["primary_stroke"], "Llama 3.1, 800 tok/s"),
-        ("Together AI", C["secondary_fill"], C["secondary_stroke"], "Mixtral, pool"),
-        ("OpenAI", C["tertiary_fill"], C["tertiary_stroke"], "GPT-4o, o1"),
-        ("Anthropic", C["tertiary_fill"], C["tertiary_stroke"], "Claude 4, Haiku"),
+        ("Ollama (local)", "ai", "llama3.2"),
+        ("Groq", "primary", "openai/gpt-oss-120b"),
+        ("Together AI", "secondary", "zai-org/GLM-5.3-Flash"),
+        ("OpenAI", "tertiary", "gpt-4o"),
+        ("Anthropic", "tertiary", "claude-sonnet-5-6"),
     ]
-    for i, (name, fill, stroke, detail) in enumerate(providers):
-        py = 118 + i * 48
-        pid = f"prov_{i}"
-        ptid = f"prov_t_{i}"
-        els.append(rect(pid, 600, py, 160, 38, fill, stroke, ptid))
-        els.append(text(ptid, 610, py + 4, 140, 30, name, 11, C["on_light"] if i != 1 else C["on_dark"], pid))
-        els.append(text(f"prov_d_{i}", 775, py + 9, 200, 20, detail, 10, C["body_color"], align="left"))
-        els.append(arrow(f"a_prov_{i}", 450, 240, [[0, 0], [150, py + 19 - 240]], C["decision_stroke"], "router", pid))
+    for i, (name, kind, model) in enumerate(providers):
+        y = 118 + i * 48
+        d.box(660, y, 180, 38, name, kind, 11)
+        d.note(860, y + 12, 210, model)
+        d.link(500, 227, 660, y + 19, "decision")
 
-    # Section: Resilience
-    els += section_boundary("sec_res", 1020, 95, 280, 280, "RESILIENCE + OUTPUT")
-    els.append(rect("cb_node", 1040, 125, 160, 45, C["error_fill"], C["error_stroke"], "cb_node_t"))
-    els.append(text("cb_node_t", 1050, 130, 140, 35, "Circuit\nBreaker", 12, C["on_light"], "cb_node"))
-    els.append(rect("resp", 1040, 195, 160, 50, C["end_fill"], C["end_stroke"], "resp_t"))
-    els.append(text("resp_t", 1050, 200, 140, 40, "Response\n+ Metrics", 13, C["on_light"], "resp"))
-    els += code_block("cb_res", 1040, 265, 240, 55, "Circuit Breaker States:\n  CLOSED → HALF_OPEN → OPEN\n  Threshold: 5 fails / 60s")
-    for i in range(5):
-        py = 118 + i * 48 + 19
-        els.append(arrow(f"a_out_{i}", 760, py, [[0, 0], [280, 150 - py + 118]], C["end_stroke"], f"prov_{i}"))
-
-    return els
+    d.section(1100, 450, "RESILIENCE + OUTPUT")
+    d.box(1120, 125, 180, 50, "Circuit Breaker\n+ Fallback", "error", 12)
+    d.code(1120, 190, 210, 90, "CLOSED → OPEN → HALF_OPEN\n5 failures open it,\nretry after 30 s.\nOpen providers are\nskipped")
+    d.box(1350, 125, 180, 50, "Response\n+ Metrics", "end")
+    d.code(1350, 190, 180, 70, "Prometheus metrics\n+ Grafana dashboard\n\nRequest logs in\nPostgreSQL")
+    d.link(1080, 150, 1120, 150, "error")
+    d.link(1300, 150, 1350, 150, "end")
+    return d.els
 
 
 def rag_eval_engine():
-    """Pipeline with eval metrics: Hybrid retrieval formula, 5-metric scoring, chunk config."""
-    els = []
+    """Ingestion, weighted RRF retrieval, generation, 4 judged + 1 heuristic metrics."""
+    d = Diagram(
+        "RAG Eval Engine — Hybrid Retrieval + Built-in Evaluation",
+        "Documents  →  Chunk + Embed  →  BM25 + Qdrant (RRF)  →  LLM Generation  →  Evaluation  →  SQLite + Dashboard",
+    )
+    d.section(40, 280, "DOCUMENT INGESTION")
+    d.box(60, 125, 200, 50, "Document\nIngestion", "start", 14)
+    d.box(60, 195, 200, 45, "Chunking\n(recursive default)", "start", 12)
+    d.code(60, 260, 240, 90, "PDF, DOCX, TXT, MD, code\nfixed | recursive | semantic\n512 tokens, 50 overlap\nall-MiniLM-L6-v2")
+    d.link(160, 175, 160, 195, "start")
 
-    els.append(text("title", 50, 15, 1500, 35, "RAG Eval Engine — Hybrid Retrieval + 5-Metric Evaluation", 26, C["title_color"], align="left"))
-    els += summary_bar("sum", 50, 55, 1500, 28, "15+ Doc Formats  →  Chunking + Embedding  →  BM25 + Qdrant Hybrid  →  LLM Generation  →  5-Metric Eval  →  Dashboard")
+    d.section(340, 290, "HYBRID RETRIEVAL")
+    d.box(360, 125, 120, 45, "BM25\nSparse", "primary", 12)
+    d.box(495, 125, 120, 45, "Qdrant\nDense", "primary", 12)
+    d.box(395, 195, 180, 50, "Weighted RRF\nFusion", "secondary")
+    d.code(360, 260, 250, 65, "RRF k=60\nalpha=0.7 toward vector\ntop_k=5 (default)")
+    d.link(260, 217, 360, 148, "primary")
+    d.link(420, 170, 460, 195, "primary")
+    d.link(555, 170, 515, 195, "primary")
 
-    # Section: Ingestion
-    els += section_boundary("sec_ingest", 40, 95, 280, 310, "DOCUMENT INGESTION")
-    els.append(rect("ingest", 60, 125, 160, 50, C["start_fill"], C["start_stroke"], "ingest_t"))
-    els.append(text("ingest_t", 70, 130, 140, 40, "Document\nIngestion", 14, C["on_light"], "ingest"))
-    els.append(rect("chunk", 60, 195, 160, 45, C["start_fill"], C["start_stroke"], "chunk_t"))
-    els.append(text("chunk_t", 70, 200, 140, 35, "Semantic\nChunking", 12, C["on_light"], "chunk"))
-    els += code_block("cb_ingest", 60, 255, 240, 65, "Formats: PDF, DOCX, MD,\n  HTML, CSV, JSON, code...\nChunk: 512 tokens, 50 overlap\nEmbedding: all-MiniLM-L6")
-    els.append(arrow("a_ing_ch", 140, 175, [[0, 0], [0, 20]], C["start_stroke"], "ingest", "chunk"))
+    d.section(650, 260, "LLM GENERATION")
+    d.box(670, 130, 220, 55, "Ollama / OpenAI /\nAnthropic", "ai")
+    d.box(670, 205, 220, 40, "Semantic Query Cache", "secondary", 12)
+    d.code(670, 260, 220, 90, "threshold 0.95\nTTL 1 hour\nA hit skips retrieval,\ngeneration and judging")
+    d.link(575, 220, 670, 160, "ai")
 
-    # Section: Retrieval
-    els += section_boundary("sec_ret", 340, 95, 280, 310, "HYBRID RETRIEVAL")
-    els.append(rect("bm25", 360, 125, 130, 45, C["primary_fill"], C["primary_stroke"], "bm25_t"))
-    els.append(text("bm25_t", 370, 130, 110, 35, "BM25\nSparse", 12, C["on_dark"], "bm25"))
-    els.append(rect("qdrant", 505, 125, 130, 45, C["primary_fill"], C["primary_stroke"], "qdrant_t"))
-    els.append(text("qdrant_t", 515, 130, 110, 35, "Qdrant\nDense", 12, C["on_dark"], "qdrant"))
-    els.append(rect("rrf", 395, 195, 180, 50, C["secondary_fill"], C["secondary_stroke"], "rrf_t"))
-    els.append(text("rrf_t", 405, 200, 160, 40, "RRF Fusion\nReranking", 13, C["on_light"], "rrf"))
-    els += code_block("cb_ret", 360, 260, 250, 60, "score = a*BM25 + (1-a)*dense\nRRF: 1/(k+rank), k=60\nRerank: cross-encoder top-5")
-    els.append(arrow("a_ch_bm", 220, 217, [[0, 0], [140, -72]], C["primary_stroke"], "chunk"))
-    els.append(arrow("a_bm_rrf", 425, 170, [[0, 0], [60, 25]], C["primary_stroke"], "bm25", "rrf"))
-    els.append(arrow("a_qd_rrf", 570, 170, [[0, 0], [-85, 25]], C["primary_stroke"], "qdrant", "rrf"))
+    d.section(930, 340, "EVALUATION")
+    metrics = [
+        ("Faithfulness", "end", "LLM judge"),
+        ("Relevance", "end", "LLM judge"),
+        ("Hallucination", "error", "LLM judge"),
+        ("Context Recall", "decision", "LLM judge"),
+        ("Context Precision", "decision", "word overlap"),
+    ]
+    for i, (name, kind, method) in enumerate(metrics):
+        y = 120 + i * 37
+        d.box(950, y, 180, 30, name, kind, 11)
+        d.note(1145, y + 9, 115, method)
+    d.code(950, 312, 300, 80, "Queries (streamed or not):\n  faithfulness + relevance\nBatch test sets: all five\n  (recall needs ground truth)")
+    d.link(890, 157, 950, 135, "ai")
 
-    # Section: Generation
-    els += section_boundary("sec_gen", 640, 95, 240, 310, "LLM GENERATION")
-    els.append(rect("llm", 660, 130, 180, 55, C["ai_fill"], C["ai_stroke"], "llm_t"))
-    els.append(text("llm_t", 670, 135, 160, 45, "Ollama / API\nGeneration", 14, C["on_light"], "llm"))
-    els.append(rect("sem_cache", 660, 205, 180, 40, C["secondary_fill"], C["secondary_stroke"], "sc_t"))
-    els.append(text("sc_t", 670, 210, 160, 30, "Semantic Cache", 11, C["on_light"], "sem_cache"))
-    els += code_block("cb_gen", 660, 260, 200, 55, "Models: qwen2.5, llama3\nCache hit rate: ~34%\nAvg latency: 1.8s")
-    els.append(arrow("a_rrf_llm", 575, 220, [[0, 0], [85, -55]], C["ai_stroke"], "rrf", "llm"))
-
-    # Section: Evaluation
-    els += section_boundary("sec_eval", 900, 95, 280, 310, "5-METRIC EVALUATION")
-    metrics_list = ["Faithfulness", "Relevance", "Hallucination", "Context Precision", "Context Recall"]
-    for i, m in enumerate(metrics_list):
-        my = 120 + i * 38
-        mid = f"met_{i}"
-        mtid = f"met_t_{i}"
-        fill = [C["end_fill"], C["end_fill"], C["error_fill"], C["decision_fill"], C["decision_fill"]][i]
-        stroke = [C["end_stroke"], C["end_stroke"], C["error_stroke"], C["decision_stroke"], C["decision_stroke"]][i]
-        els.append(rect(mid, 920, my, 160, 30, fill, stroke, mtid))
-        els.append(text(mtid, 930, my + 3, 140, 24, m, 11, C["on_light"], mid))
-    els += code_block("cb_eval", 920, 315, 240, 50, "Scoring: 0.0-1.0 per metric\nAggregate: weighted mean\nThreshold: 0.7 minimum")
-    els.append(arrow("a_llm_eval", 840, 157, [[0, 0], [80, 0]], C["ai_stroke"], "llm"))
-
-    # Section: Dashboard
-    els += section_boundary("sec_dash", 1200, 95, 200, 310, "DASHBOARD")
-    els.append(rect("dash", 1220, 130, 160, 55, C["end_fill"], C["end_stroke"], "dash_t"))
-    els.append(text("dash_t", 1230, 135, 140, 45, "Next.js 14\nDashboard", 13, C["on_light"], "dash"))
-    els.append(text("dash_d", 1220, 200, 160, 80, "6 pages:\nIngestion, Search,\nChat, Eval,\nSettings, History", 11, C["body_color"], align="left"))
-    els.append(arrow("a_eval_dash", 1080, 170, [[0, 0], [140, -10]], C["end_stroke"]))
-
-    return els
+    d.section(1290, 260, "DASHBOARD")
+    d.box(1310, 130, 220, 55, "Next.js 16\nDashboard", "end")
+    d.note(1310, 200, 220, "6 pages:\nQuery, Documents,\nRetrieval, Eval,\nTest Sets, Settings")
+    d.code(1310, 285, 220, 55, "Scores stored in\nSQLite and charted")
+    d.link(1270, 157, 1310, 157, "end")
+    return d.els
 
 
 def ml_portfolio():
-    """Fan-out with model detail cards: Transformer config, PPO hyperparams, BPE tokenizer."""
-    els = []
+    """Three learning projects: GPT with SFT/DPO, PPO agent, hybrid retrieval."""
+    d = Diagram(
+        "ML Portfolio — Hand-Written PyTorch Projects",
+        "PyTorch  →  GPT with SFT + DPO  |  PPO Game Agent  |  Hybrid Retrieval + Feedback  —  three learning projects",
+        bottom=395,
+    )
+    d.section(40, 280, "SHARED STACK")
+    d.box(60, 125, 200, 60, "PyTorch", "ai", 14)
+    d.code(60, 205, 240, 120, "Hand-written: model,\n  DPO, PPO, rank fusion\nLibraries: tiktoken,\n  datasets, FAISS,\n  rank-bm25,\n  sentence-transformers")
 
-    els.append(text("title", 50, 15, 1500, 35, "ML Portfolio — From-Scratch PyTorch Implementations", 26, C["title_color"], align="left"))
-    els += summary_bar("sum", 50, 55, 1500, 28, "PyTorch Core (RTX 4090 / CUDA 12.1)  →  GPT Transformer  |  PPO RL Agent  |  RAG + DPO  |  BPE Tokenizer  →  Production-grade ML")
+    d.section(340, 390, "GPT TRANSFORMER")
+    d.box(360, 125, 200, 55, "GPT Transformer\nGPT-2 Small shape", "ai")
+    d.box(360, 200, 200, 45, "SFT → DPO", "secondary", 12)
+    d.code(360, 265, 350, 110, "n_layer=12, n_head=12\nvocab=50257, context=1024\nPretraining: TinyStories\nBPE tokenizer written by hand\n  (training uses tiktoken)")
+    d.link(460, 180, 460, 200, "ai")
 
-    # Section: Core
-    els += section_boundary("sec_core", 40, 95, 250, 300, "CORE FRAMEWORK")
-    els.append(rect("pytorch", 60, 125, 200, 60, C["ai_fill"], C["ai_stroke"], "pytorch_t"))
-    els.append(text("pytorch_t", 70, 130, 180, 50, "PyTorch Core\nRTX 4090 / CUDA", 14, C["on_light"], "pytorch"))
-    els += code_block("cb_core", 60, 205, 210, 75, "Hardware:\n  GPU: RTX 4090 16GB\n  CUDA: 12.1\n  cuDNN: 8.9\n  Mixed precision: FP16")
+    d.section(750, 380, "PPO GAME AGENT")
+    d.box(770, 125, 200, 55, "PPO Agent\nMiniGrid", "primary")
+    d.box(770, 200, 200, 45, "CNN Encoder + GAE", "secondary", 12)
+    d.code(770, 265, 340, 90, "clip=0.2, gamma=0.99\nGAE lambda=0.95\nbatch=256, epochs=4\nlr=2.5e-4")
+    d.link(870, 180, 870, 200, "primary")
 
-    # Section: GPT
-    els += section_boundary("sec_gpt", 310, 95, 300, 300, "GPT TRANSFORMER")
-    els.append(rect("gpt", 330, 125, 180, 55, C["ai_fill"], C["ai_stroke"], "gpt_t"))
-    els.append(text("gpt_t", 340, 130, 160, 45, "GPT Transformer\n125M-350M params", 13, C["on_light"], "gpt"))
-    els.append(rect("rlhf", 330, 195, 180, 40, C["secondary_fill"], C["secondary_stroke"], "rlhf_t"))
-    els.append(text("rlhf_t", 340, 200, 160, 30, "RLHF + DPO", 11, C["on_light"], "rlhf"))
-    els += code_block("cb_gpt", 330, 250, 260, 65, "Config: d_model=768,\n  n_heads=12, n_layers=12\n  vocab=50257 (BPE)\n  context: 1024 tokens")
-    els.append(arrow("a_core_gpt", 260, 155, [[0, 0], [70, 0]], C["ai_stroke"], "pytorch", "gpt"))
-
-    # Section: PPO
-    els += section_boundary("sec_ppo", 630, 95, 300, 300, "PPO RL AGENT")
-    els.append(rect("ppo", 650, 125, 180, 55, C["primary_fill"], C["primary_stroke"], "ppo_t"))
-    els.append(text("ppo_t", 660, 130, 160, 45, "PPO Agent\nMiniGrid Env", 13, C["on_dark"], "ppo"))
-    els.append(rect("gae", 650, 195, 180, 40, C["secondary_fill"], C["secondary_stroke"], "gae_t"))
-    els.append(text("gae_t", 660, 200, 160, 30, "GAE + Language-cond", 11, C["on_light"], "gae"))
-    els += code_block("cb_ppo", 650, 250, 260, 65, "PPO Hyperparams:\n  clip=0.2, gamma=0.99\n  GAE lambda=0.95\n  batch=64, epochs=4")
-    els.append(arrow("a_core_ppo", 260, 155, [[0, 0], [70, 100], [390, 0]], C["primary_stroke"], "pytorch"))
-
-    # Section: RAG + BPE
-    els += section_boundary("sec_rag", 950, 95, 300, 300, "RAG + BPE")
-    els.append(rect("rag", 970, 125, 170, 50, C["secondary_fill"], C["secondary_stroke"], "rag_t"))
-    els.append(text("rag_t", 980, 130, 150, 40, "RAG + Feedback\nBM25 + Dense", 12, C["on_light"], "rag"))
-    els.append(rect("bpe", 970, 195, 170, 45, C["tertiary_fill"], C["tertiary_stroke"], "bpe_t"))
-    els.append(text("bpe_t", 980, 200, 150, 35, "Custom BPE\nTokenizer", 12, C["on_light"], "bpe"))
-    els += code_block("cb_rag", 970, 260, 260, 65, "BPE Tokenizer:\n  From scratch, 50k vocab\n  Byte-level fallback\nDPO: pair generation pipeline")
-    els.append(arrow("a_core_rag", 260, 155, [[0, 0], [70, 180], [710, 0]], C["secondary_stroke"], "pytorch"))
-
-    return els
+    d.section(1150, 400, "HYBRID RETRIEVAL")
+    d.box(1170, 125, 220, 55, "BM25 + FAISS (flat)\nRank Fusion", "secondary")
+    d.box(1170, 200, 220, 45, "Feedback → DPO Pairs", "tertiary", 12)
+    d.code(1170, 265, 360, 90, "all-MiniLM-L6-v2, RRF k=60\nDPO-style encoder fine-tuning\nEval: MRR, NDCG, Recall, Precision\nRetrieval only, no answer generation")
+    d.link(1280, 180, 1280, 200, "secondary")
+    return d.els
 
 
 def nosce():
-    """Convergence with entity detail: Knowledge graph schema, entity extraction, pattern types."""
-    els = []
+    """Learner context -> analogy engine -> LLM -> analogy, quiz -> SM-2 review API."""
+    d = Diagram(
+        "Nosce — Personalized Analogy Engine",
+        "Learner Profile + Concept  →  Prompt Builder  →  LLM  →  Analogy + Explanation + Quiz  →  Spaced-Repetition API",
+    )
+    d.section(40, 280, "INPUTS")
+    d.box(60, 125, 210, 45, "Learner Profile", "start", 14)
+    d.box(60, 182, 210, 45, "Concept\n(library or custom)", "start", 12)
+    d.code(60, 240, 240, 100, "knownDomains, expertise,\nprofession, location,\neducationLevel, interests,\npreferredStyle,\ndifficultyLevel")
+    d.note(60, 350, 240, "Optional aptSALT import\nadds to known domains")
 
-    els.append(text("title", 50, 15, 1500, 35, "Nosce — Personal Knowledge Graph Engine", 26, C["title_color"], align="left"))
-    els += summary_bar("sum", 50, 55, 1500, 28, "Notes + Docs + Bookmarks + Conversations  →  NLP Entity Extraction  →  Graph Construction  →  Pattern Discovery  →  Insights")
+    d.section(340, 280, "ANALOGY ENGINE")
+    d.box(360, 125, 220, 50, "POST /api/v1/\nanalogies/generate", "decision", 12)
+    d.box(360, 195, 220, 50, "buildPrompt()\nprofile + concept", "ai")
+    d.code(360, 260, 240, 90, "Daily limit by tier:\n  free 5, pro 100, api 1000\nStyles: storytelling,\n  technical, visual,\n  conversational")
+    d.link(270, 147, 360, 150, "start")
+    d.link(270, 204, 360, 214, "start")
+    d.link(470, 175, 470, 195, "ai")
 
-    # Section: Sources
-    els += section_boundary("sec_src", 40, 95, 250, 310, "DATA SOURCES")
-    sources = [
-        ("Notes & Docs", C["start_fill"], C["start_stroke"]),
-        ("Bookmarks", C["start_fill"], C["start_stroke"]),
-        ("Highlights", C["start_fill"], C["start_stroke"]),
-        ("Conversations", C["start_fill"], C["start_stroke"]),
-    ]
-    for i, (name, fill, stroke) in enumerate(sources):
-        sy = 125 + i * 55
-        sid = f"src_{i}"
-        stid = f"src_t_{i}"
-        els.append(rect(sid, 60, sy, 160, 40, fill, stroke, stid))
-        els.append(text(stid, 70, sy + 5, 140, 30, name, 12, C["on_light"], sid))
-    els += code_block("cb_src", 60, 350, 210, 40, "Input: markdown, HTML,\nJSON, plain text")
+    d.section(640, 260, "LLM")
+    d.box(660, 125, 220, 50, "Anthropic Claude", "ai")
+    d.box(660, 200, 220, 50, "OpenAI\ngpt-4o-mini", "secondary", 12)
+    d.box(660, 275, 220, 50, "Template\nFallback", "tertiary", 12)
+    d.note(660, 340, 220, "Each is tried only if the\none above returns nothing")
+    d.link(580, 220, 660, 150, "ai")
+    d.link(770, 175, 770, 200, "secondary", dashed=True)
+    d.link(770, 250, 770, 275, "secondary", dashed=True)
 
-    # Section: NLP
-    els += section_boundary("sec_nlp", 310, 95, 280, 310, "NLP PROCESSING")
-    els.append(rect("ner", 330, 130, 180, 55, C["ai_fill"], C["ai_stroke"], "ner_t"))
-    els.append(text("ner_t", 340, 135, 160, 45, "Entity\nExtraction", 14, C["on_light"], "ner"))
-    els.append(rect("rel", 330, 205, 180, 45, C["ai_fill"], C["ai_stroke"], "rel_t"))
-    els.append(text("rel_t", 340, 210, 160, 35, "Relation\nMapping", 12, C["on_light"], "rel"))
-    els += code_block("cb_nlp", 330, 265, 240, 65, "Entities: Person, Concept,\n  Tool, Project, Topic\nRelations: uses, related_to,\n  created_by, part_of")
-    for i in range(4):
-        sy = 125 + i * 55 + 20
-        els.append(arrow(f"a_src_{i}", 220, sy, [[0, 0], [110, 157 - sy + 125]], C["ai_stroke"], f"src_{i}", "ner"))
-    els.append(arrow("a_ner_rel", 420, 185, [[0, 0], [0, 20]], C["ai_stroke"], "ner", "rel"))
+    d.section(920, 320, "ANALOGY RESULT")
+    d.box(940, 125, 220, 50, "Analogy +\nExplanation", "end", 14)
+    d.box(940, 195, 220, 50, "Quiz +\nFollow-up Questions", "end", 12)
+    d.code(940, 260, 280, 105, "{ analogy,\n  sourceDomain,\n  explanation,\n  followUp: [ ... ],\n  quiz: { question, options,\n    correctIdx, explanation } }")
+    d.link(880, 150, 940, 150, "end")
+    d.link(1050, 175, 1050, 195, "end")
 
-    # Section: Graph
-    els += section_boundary("sec_graph", 610, 95, 280, 310, "KNOWLEDGE GRAPH")
-    els.append(rect("kg", 630, 130, 180, 55, C["primary_fill"], C["primary_stroke"], "kg_t"))
-    els.append(text("kg_t", 640, 135, 160, 45, "Graph\nConstruction", 14, C["on_dark"], "kg"))
-    els.append(rect("store", 630, 205, 180, 45, C["primary_fill"], C["primary_stroke"], "store_t"))
-    els.append(text("store_t", 640, 210, 160, 35, "Neo4j /\nGraph Store", 12, C["on_dark"], "store"))
-    els += code_block("cb_graph", 630, 265, 240, 65, "Schema:\n  Node: {id, type, name,\n    embedding, metadata}\n  Edge: {type, weight, ctx}")
-    els.append(arrow("a_rel_kg", 510, 227, [[0, 0], [120, -70]], C["primary_stroke"], "rel", "kg"))
-    els.append(arrow("a_kg_store", 720, 185, [[0, 0], [0, 20]], C["primary_stroke"], "kg", "store"))
-
-    # Section: Insights
-    els += section_boundary("sec_ins", 910, 95, 280, 310, "PATTERN DISCOVERY")
-    els.append(rect("pattern", 930, 130, 180, 55, C["end_fill"], C["end_stroke"], "pat_t"))
-    els.append(text("pat_t", 940, 135, 160, 45, "Pattern\nDetection", 14, C["on_light"], "pattern"))
-    els.append(rect("insights", 930, 205, 180, 50, C["end_fill"], C["end_stroke"], "ins_t"))
-    els.append(text("ins_t", 940, 210, 160, 40, "Insights &\nConnections", 13, C["on_light"], "insights"))
-    els += code_block("cb_ins", 930, 275, 240, 55, "Patterns: clusters,\n  bridges, recurring themes\nOutput: graph viz + timeline")
-    els.append(arrow("a_store_pat", 810, 227, [[0, 0], [120, -70]], C["end_stroke"], "store", "pattern"))
-    els.append(arrow("a_pat_ins", 1020, 185, [[0, 0], [0, 20]], C["end_stroke"], "pattern", "insights"))
-
-    return els
+    d.section(1260, 290, "SAVE + REVIEW")
+    d.box(1280, 125, 220, 50, "Postgres (Prisma)\nhistory + progress", "primary", 12)
+    d.box(1280, 195, 220, 50, "SM-2 Schedule\n(review API)", "secondary")
+    d.code(1280, 260, 250, 80, "GET  /api/v1/review\n  due items\nPOST /api/v1/review\n  review quality")
+    d.note(1280, 355, 250, "The UI does not yet submit\nreviews")
+    d.link(1160, 150, 1280, 150, "primary")
+    d.link(1390, 175, 1390, 195, "secondary")
+    return d.els
 
 
 def tech_deep_dive():
-    """Tree with category breakdowns: MDX config, category counts, search config."""
-    els = []
+    """TypeScript content files rendered as a static site across 8 projects."""
+    d = Diagram(
+        "Tech Deep Dive — Interactive Knowledge Base",
+        "TypeScript Data Files  →  8 Projects  →  51 Technologies (67 write-ups)  →  Next.js 16 Static Export",
+        bottom=395,
+    )
+    d.section(40, 300, "CONTENT + BUILD")
+    d.box(60, 125, 220, 55, "Project Data\n(TypeScript)", "primary", 14)
+    d.box(60, 200, 220, 50, "Next.js 16\nStatic Export", "secondary")
+    d.code(60, 265, 260, 80, "src/data/projects/*.ts\noutput: \"export\"\nReact 19, Tailwind 4,\nshadcn/ui")
+    d.link(170, 180, 170, 200, "primary")
 
-    els.append(text("title", 50, 15, 1500, 35, "Tech Deep Dive — Interactive Knowledge Base", 26, C["title_color"], align="left"))
-    els += summary_bar("sum", 50, 55, 1500, 28, "MDX Content (54 articles)  →  Next.js 15 SSG  →  6 Category Trees  →  Prism.js Syntax  →  Full-Text Search  →  Interactive Playground")
-
-    # Section: Content Engine
-    els += section_boundary("sec_engine", 40, 95, 300, 300, "CONTENT ENGINE")
-    els.append(rect("mdx", 60, 125, 180, 55, C["primary_fill"], C["primary_stroke"], "mdx_t"))
-    els.append(text("mdx_t", 70, 130, 160, 45, "MDX Engine\nNext.js 15", 14, C["on_dark"], "mdx"))
-    els.append(rect("prism", 60, 200, 180, 40, C["secondary_fill"], C["secondary_stroke"], "prism_t"))
-    els.append(text("prism_t", 70, 205, 160, 30, "Prism.js Syntax", 12, C["on_light"], "prism"))
-    els += code_block("cb_engine", 60, 255, 260, 65, "MDX Config:\n  rehypePlugins: [highlight]\n  remarkPlugins: [gfm, math]\n  Static paths: 54 articles\n  ISR: revalidate 3600")
-
-    # Section: Categories (tree)
-    els += section_boundary("sec_cat", 360, 95, 520, 300, "6 CATEGORIES — 54 DEEP-DIVES")
-    categories = [
-        ("Systems", "12 articles", C["primary_fill"], C["primary_stroke"]),
-        ("ML / AI", "10 articles", C["ai_fill"], C["ai_stroke"]),
-        ("Web", "9 articles", C["secondary_fill"], C["secondary_stroke"]),
-        ("Data", "8 articles", C["tertiary_fill"], C["tertiary_stroke"]),
-        ("Infrastructure", "8 articles", C["start_fill"], C["start_stroke"]),
-        ("Security", "7 articles", C["error_fill"], C["error_stroke"]),
+    d.section(360, 720, "8 PROJECTS — TECHNOLOGY WRITE-UPS PER PROJECT")
+    projects = [
+        ("LLM Gateway", 12, "primary"), ("RAG Eval Engine", 8, "ai"),
+        ("AgentHire", 8, "secondary"), ("Enterprise Playground", 10, "tertiary"),
+        ("Mole World", 8, "start"), ("WebGL Library", 4, "error"),
+        ("CE Academy", 7, "decision"), ("CE for Agent Systems", 10, "end"),
     ]
-    for i, (name, count, fill, stroke) in enumerate(categories):
-        col = i % 3
-        row = i // 3
-        cx = 385 + col * 165
-        cy = 125 + row * 100
-        cid = f"cat_{i}"
-        ctid = f"cat_t_{i}"
-        cdid = f"cat_d_{i}"
-        els.append(rect(cid, cx, cy, 145, 40, fill, stroke, ctid))
-        els.append(text(ctid, cx + 5, cy + 4, 135, 32, name, 12, C["on_light"] if i != 1 else C["on_light"], cid))
-        els.append(text(cdid, cx, cy + 44, 145, 18, count, 10, C["body_color"], align="center"))
-        els.append(arrow(f"a_cat_{i}", 240, 152, [[0, 0], [cx - 240, cy + 20 - 152]], C["primary_stroke"], "mdx"))
+    for i, (name, count, kind) in enumerate(projects):
+        x = 380 + (i % 4) * 173
+        y = 135 + (i // 4) * 100
+        d.box(x, y, 160, 40, name, kind, 11)
+        d.note(x, y + 46, 160, f"{count} write-ups", align="center")
+    d.code(380, 340, 680, 40, "67 write-ups covering 51 distinct technologies and concepts")
 
-    els += code_block("cb_cat", 385, 345, 300, 35, "Topics: OS, networking, transformers, React, SQL, Docker, OWASP...")
-
-    # Section: Search + Output
-    els += section_boundary("sec_search", 900, 95, 280, 300, "SEARCH + INTERACTION")
-    els.append(rect("search", 920, 125, 180, 50, C["end_fill"], C["end_stroke"], "search_t"))
-    els.append(text("search_t", 930, 130, 160, 40, "Full-Text\nSearch", 13, C["on_light"], "search"))
-    els.append(rect("play", 920, 195, 180, 50, C["end_fill"], C["end_stroke"], "play_t"))
-    els.append(text("play_t", 930, 200, 160, 40, "Interactive\nPlayground", 13, C["on_light"], "play"))
-    els += code_block("cb_search", 920, 265, 240, 55, "Search: Fuse.js client-side\nIndex: title + content + tags\nPlayground: sandpack embeds")
-
-    return els
+    d.section(1110, 440, "VIEWS PER PROJECT")
+    views = ["Overview + Core Concepts", "Architecture + CI/CD", "Design Patterns", "Technology Deep Dives"]
+    for i, name in enumerate(views):
+        d.box(1130, 122 + i * 45, 260, 36, name, "end", 12)
+    d.code(1130, 312, 400, 70, "Each technology: ELI10, analogy,\norigin story, code examples,\npros and cons, alternatives, reading")
+    d.link(1080, 210, 1130, 210, "end")
+    return d.els
 
 
 def claude_dashboard():
-    """Event stream pipeline: WebSocket event schema, Canvas node types, hook API."""
-    els = []
+    """Hooks post events; the page polls Next.js routes over ~/.claude data."""
+    d = Diagram(
+        "Claude Dashboard — Claude Code Mission Control",
+        "Claude Code Hooks  →  POST /api/events  →  In-Memory Store  →  Page Polls API Routes (10 s)  →  Canvas Ecosystem View + Charts",
+    )
+    d.section(40, 260, "EVENT SOURCE")
+    d.box(60, 125, 200, 55, "Claude Code", "ai", 14)
+    d.box(60, 200, 200, 45, "Hooks", "ai")
+    d.code(60, 265, 220, 110, "Reads ~/.claude/:\n  agents/\n  commands/\n  teams/\n  stats-cache.json\nand .claude.json")
+    d.link(160, 180, 160, 200, "ai")
 
-    els.append(text("title", 50, 15, 1500, 35, "Claude Dashboard — Real-Time Observability Platform", 26, C["title_color"], align="left"))
-    els += summary_bar("sum", 50, 55, 1500, 28, "Claude Code Events  →  Hook System  →  WebSocket Stream  →  Event Processing  →  3D Canvas + Timeline  →  Cost Analytics")
+    d.section(320, 280, "INGEST")
+    d.box(340, 125, 220, 55, "POST /api/events", "primary")
+    d.box(340, 200, 220, 50, "Events Store\n(in memory, max 500)", "secondary", 12)
+    d.code(340, 270, 240, 55, "Daily receipt log:\n~/.claude/receipts/\n  YYYY-MM-DD.md")
+    d.link(260, 222, 340, 152, "primary")
+    d.link(450, 180, 450, 200, "secondary")
 
-    # Section: Source
-    els += section_boundary("sec_src", 40, 95, 240, 310, "EVENT SOURCE")
-    els.append(rect("claude", 60, 125, 180, 55, C["ai_fill"], C["ai_stroke"], "claude_t"))
-    els.append(text("claude_t", 70, 130, 160, 45, "Claude Code\nProcess", 14, C["on_light"], "claude"))
-    els.append(rect("hooks", 60, 200, 180, 45, C["ai_fill"], C["ai_stroke"], "hooks_t"))
-    els.append(text("hooks_t", 70, 205, 160, 35, "Hook System\nExtensible", 12, C["on_light"], "hooks"))
-    els += code_block("cb_src", 60, 260, 200, 65, "Hook API:\n  PreToolUse\n  PostToolUse\n  Notification\n  SessionStart/Stop")
-    els.append(arrow("a_cl_hook", 150, 180, [[0, 0], [0, 20]], C["ai_stroke"], "claude", "hooks"))
+    d.section(620, 300, "API ROUTES")
+    d.box(640, 130, 220, 55, "Next.js Route\nHandlers", "secondary", 14)
+    d.code(640, 205, 260, 110, "GET /api/registry\nGET /api/mcp\nGET /api/stats\nGET /api/events\nGET /api/agents\nfetched every 10 s")
+    d.link(560, 222, 640, 160, "secondary")
 
-    # Section: Transport
-    els += section_boundary("sec_ws", 300, 95, 260, 310, "TRANSPORT")
-    els.append(rect("ws", 320, 130, 180, 55, C["primary_fill"], C["primary_stroke"], "ws_t"))
-    els.append(text("ws_t", 330, 135, 160, 45, "WebSocket\nBidirectional", 13, C["on_dark"], "ws"))
-    els += code_block("cb_ws", 320, 205, 220, 80, "WebSocket Event:\n{ type: \"tool_use\",\n  tool: \"Edit\",\n  file: \"src/app.tsx\",\n  timestamp: 1709312400,\n  tokens: { in: 340, out: 89 }\n}")
-    els.append(arrow("a_hook_ws", 240, 222, [[0, 0], [80, -60]], C["primary_stroke"], "hooks", "ws"))
+    d.section(940, 300, "VISUALIZATION")
+    d.box(960, 125, 220, 55, "Canvas Ecosystem\nView", "end")
+    d.box(960, 200, 220, 50, "Recharts\nDashboard", "end")
+    d.code(960, 265, 260, 90, "Nodes: agents, MCP\n  servers, skills, teams\nCharts: tools, cost,\n  sessions, model tokens")
+    d.link(860, 155, 960, 152, "end")
 
-    # Section: Processing
-    els += section_boundary("sec_proc", 580, 95, 260, 310, "PROCESSING")
-    els.append(rect("proc", 600, 130, 180, 50, C["secondary_fill"], C["secondary_stroke"], "proc_t"))
-    els.append(text("proc_t", 610, 135, 160, 40, "Event\nProcessor", 13, C["on_light"], "proc"))
-    els.append(rect("store", 600, 200, 180, 45, C["secondary_fill"], C["secondary_stroke"], "store_t"))
-    els.append(text("store_t", 610, 205, 160, 35, "Session\nStore", 12, C["on_light"], "store"))
-    els += code_block("cb_proc", 600, 260, 220, 60, "Tracks: tool calls,\n  file edits, token usage,\n  cost per session,\n  error rates")
-    els.append(arrow("a_ws_proc", 500, 157, [[0, 0], [100, 0]], C["primary_stroke"], "ws", "proc"))
-    els.append(arrow("a_proc_store", 690, 180, [[0, 0], [0, 20]], C["secondary_stroke"], "proc", "store"))
-
-    # Section: Visualization
-    els += section_boundary("sec_viz", 860, 95, 280, 310, "VISUALIZATION")
-    els.append(rect("canvas", 880, 125, 170, 50, C["end_fill"], C["end_stroke"], "canvas_t"))
-    els.append(text("canvas_t", 890, 130, 150, 40, "3D Canvas\nSession Graph", 13, C["on_light"], "canvas"))
-    els.append(rect("timeline", 880, 195, 170, 45, C["end_fill"], C["end_stroke"], "timeline_t"))
-    els.append(text("timeline_t", 890, 200, 150, 35, "Timeline +\nCost Tracking", 12, C["on_light"], "timeline"))
-    els += code_block("cb_viz", 880, 260, 240, 65, "Canvas Nodes:\n  FileNode, ToolNode,\n  ErrorNode, SessionNode\nRendering: Three.js / React")
-    els.append(arrow("a_store_viz", 780, 222, [[0, 0], [100, -70]], C["end_stroke"], "store", "canvas"))
-
-    # Section: Analytics
-    els += section_boundary("sec_analytics", 1160, 95, 200, 310, "ANALYTICS")
-    els.append(rect("cost", 1180, 125, 160, 50, C["decision_fill"], C["decision_stroke"], "cost_t"))
-    els.append(text("cost_t", 1190, 130, 140, 40, "Token &\nCost Analytics", 12, C["on_light"], "cost"))
-    els.append(rect("export", 1180, 195, 160, 45, C["decision_fill"], C["decision_stroke"], "export_t"))
-    els.append(text("export_t", 1190, 200, 140, 35, "Export &\nReports", 12, C["on_light"], "export"))
-    els.append(arrow("a_viz_cost", 1050, 150, [[0, 0], [130, 0]], C["decision_stroke"], "canvas", "cost"))
-
-    return els
+    d.section(1260, 290, "MANAGE + MONITOR")
+    d.box(1280, 125, 220, 45, "Agent Kanban", "decision", 12)
+    d.box(1280, 182, 220, 45, "MCP Server Toggles", "decision", 12)
+    d.box(1280, 239, 220, 45, "Skills + Teams", "decision", 12)
+    d.box(1280, 296, 220, 45, "Live Event Feed", "decision", 12)
+    return d.els
 
 
 def claude_pilot():
-    """Cycle with safety checkpoints: MCP tool schema, git checkpoint format, workflow config."""
-    els = []
+    """Hook scripts -> API routes -> SQLite -> SSE -> views; MCP server and CLI."""
+    d = Diagram(
+        "Claude Pilot — Mission Control for Claude Code",
+        "Claude Code  →  Hook Scripts  →  Next.js API Routes  →  SQLite  →  SSE  →  Dashboard Views  |  run from source",
+    )
+    d.section(40, 270, "SOURCE")
+    d.box(60, 125, 200, 50, "Claude Code", "ai", 14)
+    d.box(60, 195, 200, 50, "7 Hook Scripts", "start")
+    d.code(60, 265, 230, 80, "From a clone:\nnpm ci\nnpm run build\nnode bin/cli.js setup")
+    d.link(160, 175, 160, 195, "ai")
 
-    els.append(text("title", 50, 15, 1500, 35, "Claude Pilot — Autonomous IDE Agent with Safety Net", 26, C["title_color"], align="left"))
-    els += summary_bar("sum", 50, 55, 1500, 28, "Task Input  →  Multi-Step Planning  →  MCP Tool Execution  →  Safety Checkpoints  →  Git Verify  →  100% Reversible Output")
+    d.section(330, 290, "API")
+    d.box(350, 125, 220, 55, "Next.js Route\nHandlers", "secondary", 14)
+    d.code(350, 200, 250, 110, "POST /api/events\nPOST /api/v2/receipts\nPOST /api/v2/handoffs\nPOST /api/v2/channels/\n  1/messages")
+    d.link(260, 220, 350, 152, "start")
 
-    # Section: Planning
-    els += section_boundary("sec_plan", 40, 95, 260, 310, "PLANNING")
-    els.append(rect("task", 60, 125, 180, 50, C["start_fill"], C["start_stroke"], "task_t"))
-    els.append(text("task_t", 70, 130, 160, 40, "Task Input\nMulti-Step", 13, C["on_light"], "task"))
-    els.append(rect("plan", 60, 195, 180, 50, C["start_fill"], C["start_stroke"], "plan_t"))
-    els.append(text("plan_t", 70, 200, 160, 40, "Plan\nDecomposition", 13, C["on_light"], "plan"))
-    els += code_block("cb_plan", 60, 260, 220, 65, "Workflow Config:\n  max_steps: 20\n  checkpoint_interval: 3\n  dry_run_first: true\n  auto_rollback: true")
-    els.append(arrow("a_task_plan", 150, 175, [[0, 0], [0, 20]], C["start_stroke"], "task", "plan"))
+    d.section(640, 280, "STORAGE")
+    d.box(660, 125, 220, 55, "SQLite\n~/.claude/pilot.db", "primary", 13)
+    d.code(660, 200, 240, 95, "17 tables, including\n  events, sessions, alerts,\n  handoffs, channels,\n  receipts, phase_gates")
+    d.box(660, 320, 220, 45, "SSE Event Stream", "secondary", 12)
+    d.link(570, 152, 660, 152, "primary")
 
-    # Section: MCP Tools
-    els += section_boundary("sec_mcp", 320, 95, 320, 310, "MCP TOOL INTEGRATION")
-    els.append(rect("mcp", 340, 130, 190, 55, C["ai_fill"], C["ai_stroke"], "mcp_t"))
-    els.append(text("mcp_t", 350, 135, 170, 45, "MCP Server\nTool Router", 14, C["on_light"], "mcp"))
-    tools = [
-        ("File System", C["primary_fill"], C["primary_stroke"]),
-        ("Git Operations", C["secondary_fill"], C["secondary_stroke"]),
-        ("Database", C["tertiary_fill"], C["tertiary_stroke"]),
-        ("Terminal", C["start_fill"], C["start_stroke"]),
-    ]
-    for i, (name, fill, stroke) in enumerate(tools):
-        ty = 205 + i * 40
-        tid_r = f"tool_{i}"
-        tid_t = f"tool_t_{i}"
-        els.append(rect(tid_r, 345, ty, 130, 30, fill, stroke, tid_t))
-        els.append(text(tid_t, 355, ty + 3, 110, 24, name, 11, C["on_light"], tid_r))
-    els += code_block("cb_mcp", 495, 205, 130, 100, "MCP Schema:\n  tool: string\n  input: JSON\n  timeout: 30s\n  sandbox: true")
-    els.append(arrow("a_plan_mcp", 240, 220, [[0, 0], [100, -63]], C["ai_stroke"], "plan", "mcp"))
-    els.append(arrow("a_mcp_tools", 435, 185, [[0, 0], [0, 20]], C["ai_stroke"], "mcp"))
+    d.section(940, 310, "DASHBOARD (13 VIEWS)")
+    d.box(960, 125, 210, 45, "Live + Sessions", "end", 12)
+    d.box(960, 182, 210, 45, "Projects + Costs", "end", 12)
+    d.box(960, 239, 210, 45, "Agents, MCP, Hooks", "end", 12)
+    d.box(960, 296, 210, 45, "Alerts + Webhooks", "end", 12)
+    d.link(880, 342, 960, 148, "end")
 
-    # Section: Safety
-    els += section_boundary("sec_safe", 660, 95, 280, 310, "SAFETY LAYER")
-    els.append(rect("dry", 680, 125, 170, 50, C["decision_fill"], C["decision_stroke"], "dry_t"))
-    els.append(text("dry_t", 690, 130, 150, 40, "Dry-Run\nValidation", 13, C["on_light"], "dry"))
-    els.append(rect("git_cp", 680, 195, 170, 50, C["decision_fill"], C["decision_stroke"], "git_cp_t"))
-    els.append(text("git_cp_t", 690, 200, 150, 40, "Git\nCheckpoint", 13, C["on_light"], "git_cp"))
-    els += code_block("cb_safe", 680, 265, 240, 60, "Checkpoint Format:\n  branch: pilot/cp-{n}\n  stash: auto-created\n  rollback: git reset --soft\n  verify: diff review")
-    els.append(arrow("a_mcp_dry", 530, 157, [[0, 0], [150, 0]], C["ai_stroke"], "mcp", "dry"))
-    els.append(arrow("a_dry_git", 765, 175, [[0, 0], [0, 20]], C["decision_stroke"], "dry", "git_cp"))
-
-    # Section: Output
-    els += section_boundary("sec_out", 960, 95, 260, 310, "VERIFIED OUTPUT")
-    els.append(rect("verify", 980, 125, 180, 55, C["end_fill"], C["end_stroke"], "verify_t"))
-    els.append(text("verify_t", 990, 130, 160, 45, "Verified\nOutput", 14, C["on_light"], "verify"))
-    els.append(rect("report", 980, 200, 180, 45, C["end_fill"], C["end_stroke"], "report_t"))
-    els.append(text("report_t", 990, 205, 160, 35, "Execution\nReport", 12, C["on_light"], "report"))
-    els += code_block("cb_out", 980, 265, 220, 55, "Output:\n  100% reversible\n  Full audit trail\n  Diff summary + metrics")
-    els.append(arrow("a_git_ver", 850, 220, [[0, 0], [130, -68]], C["end_stroke"], "git_cp", "verify"))
-    els.append(arrow("a_ver_rep", 1070, 180, [[0, 0], [0, 20]], C["end_stroke"], "verify", "report"))
-
-    return els
+    d.section(1270, 280, "COORDINATION + ACCESS")
+    d.box(1290, 125, 220, 45, "Handoff Pipeline", "decision", 12)
+    d.code(1290, 180, 240, 70, "Task → Claim → Act →\nReceipt → Verify\nPhases: PLAN, ACT, VERIFY")
+    d.box(1290, 265, 220, 45, "MCP Server: 6 tools", "ai", 12)
+    d.box(1290, 320, 220, 45, "CLI: claude-pilot", "tertiary", 12)
+    return d.els
 
 
 def animated_webgl():
-    """Fan-out with shader detail: GLSL shader snippet, particle config, audio FFT."""
-    els = []
+    """Standalone Three.js pages, their collections, shared scripts and embedding."""
+    d = Diagram(
+        "Animated WebGL Library — 130 Visualization Pages",
+        "Plain HTML + JavaScript  →  Three.js r128 from a CDN  →  WebGL  →  Standalone Pages  →  Iframe or Canvas Embed  |  no build step",
+    )
+    d.section(40, 300, "RENDERING CORE")
+    d.box(60, 125, 220, 55, "Three.js r128\n(cdnjs)", "primary", 14)
+    d.box(60, 200, 220, 45, "Standalone HTML Page", "secondary", 12)
+    d.code(60, 265, 260, 90, "new THREE.WebGLRenderer({\n  canvas,\n  antialias: true,\n  alpha: true\n})")
+    d.link(170, 180, 170, 200, "primary")
 
-    els.append(text("title", 50, 15, 1500, 35, "Animated WebGL Library — 86+ GPU Visual Scenes", 26, C["title_color"], align="left"))
-    els += summary_bar("sum", 50, 55, 1500, 28, "Three.js Core + WebGL 2.0 + GLSL Shaders  →  Particles | Fractals | Audio-Reactive | Custom Shaders  →  60fps GPU-accelerated")
+    d.section(360, 560, "COLLECTIONS")
+    d.box(380, 130, 250, 55, "50 Journeys\nambient scenes", "ai")
+    d.box(650, 130, 250, 55, "Human Figure\nMotion Studies", "decision")
+    d.box(380, 210, 250, 55, "Life Journey\nSeries", "start")
+    d.box(650, 210, 250, 55, "Aesthetic Figure\nCompositions", "tertiary")
+    d.code(380, 290, 520, 65, "Examples: breathing-circle, ink-flow, phoenix-rise,\nconstellation-beings, river-flow, metamorphosis,\nlone-wanderer, memory-constellation")
+    d.link(280, 222, 380, 158, "secondary")
 
-    # Section: Core
-    els += section_boundary("sec_core", 40, 95, 280, 310, "RENDERING CORE")
-    els.append(rect("three", 60, 125, 200, 60, C["primary_fill"], C["primary_stroke"], "three_t"))
-    els.append(text("three_t", 70, 130, 180, 50, "Three.js Core\nWebGL 2.0", 14, C["on_dark"], "three"))
-    els.append(rect("glsl", 60, 205, 200, 45, C["secondary_fill"], C["secondary_stroke"], "glsl_t"))
-    els.append(text("glsl_t", 70, 210, 180, 35, "GLSL Pipeline\nVertex + Fragment", 12, C["on_light"], "glsl"))
-    els += code_block("cb_core", 60, 265, 240, 65, "// Vertex shader\nuniform float uTime;\nvoid main() {\n  vec3 p = position;\n  p.y += sin(p.x + uTime);\n}")
+    d.section(940, 300, "SHARED SCRIPTS")
+    d.box(960, 130, 260, 45, "particle-being-library.js", "secondary", 12)
+    d.box(960, 187, 260, 45, "theme-system.js", "secondary", 12)
+    d.box(960, 244, 260, 45, "shaders.js", "secondary", 12)
+    d.box(960, 301, 260, 45, "audio-engine.js", "secondary", 12)
+    d.note(960, 360, 260, "Loaded only by some pages")
 
-    # Section: Particles
-    els += section_boundary("sec_part", 340, 95, 280, 310, "PARTICLE SYSTEMS")
-    els.append(rect("part", 360, 125, 180, 50, C["ai_fill"], C["ai_stroke"], "part_t"))
-    els.append(text("part_t", 370, 130, 160, 40, "GPU Instanced\nParticles", 13, C["on_light"], "part"))
-    els.append(rect("emit", 360, 195, 180, 40, C["ai_fill"], C["ai_stroke"], "emit_t"))
-    els.append(text("emit_t", 370, 200, 160, 30, "Emitter System", 11, C["on_light"], "emit"))
-    els += code_block("cb_part", 360, 250, 240, 65, "Particle Config:\n  count: 1M+ instances\n  update: GPU compute\n  render: instanced mesh\n  fps: 60 @ 1080p")
-    els.append(arrow("a_core_part", 260, 155, [[0, 0], [100, 0]], C["primary_stroke"], "three", "part"))
-
-    # Section: Fractals
-    els += section_boundary("sec_frac", 640, 95, 260, 310, "FRACTAL GENERATORS")
-    els.append(rect("mandel", 660, 125, 170, 50, C["decision_fill"], C["decision_stroke"], "mandel_t"))
-    els.append(text("mandel_t", 670, 130, 150, 40, "Mandelbrot\n/ Julia", 13, C["on_light"], "mandel"))
-    els.append(rect("zoom", 660, 195, 170, 40, C["decision_fill"], C["decision_stroke"], "zoom_t"))
-    els.append(text("zoom_t", 670, 200, 150, 30, "Infinite Zoom", 11, C["on_light"], "zoom"))
-    els += code_block("cb_frac", 660, 250, 220, 55, "z = z^2 + c\nIterations: 500-2000\nDouble precision emulation")
-    els.append(arrow("a_core_frac", 260, 155, [[0, 0], [100, 60], [400, 0]], C["decision_stroke"], "three"))
-
-    # Section: Audio
-    els += section_boundary("sec_audio", 920, 95, 260, 310, "AUDIO-REACTIVE")
-    els.append(rect("audio", 940, 125, 170, 50, C["secondary_fill"], C["secondary_stroke"], "audio_t"))
-    els.append(text("audio_t", 950, 130, 150, 40, "Web Audio\nAPI", 13, C["on_light"], "audio"))
-    els.append(rect("fft", 940, 195, 170, 40, C["secondary_fill"], C["secondary_stroke"], "fft_t"))
-    els.append(text("fft_t", 950, 200, 150, 30, "FFT Analysis", 11, C["on_light"], "fft"))
-    els += code_block("cb_audio", 940, 250, 220, 65, "Audio FFT Config:\n  fftSize: 2048\n  smoothing: 0.8\n  freq → uniform float\n  Bands: bass/mid/treble")
-    els.append(arrow("a_core_audio", 260, 155, [[0, 0], [100, 120], [680, 0]], C["secondary_stroke"], "three"))
-
-    # Section: Shaders
-    els += section_boundary("sec_shaders", 1200, 95, 250, 310, "CUSTOM SHADERS")
-    els.append(rect("noise", 1220, 125, 160, 40, C["tertiary_fill"], C["tertiary_stroke"], "noise_t"))
-    els.append(text("noise_t", 1230, 128, 140, 34, "Noise & SDF", 12, C["on_light"], "noise"))
-    els.append(rect("ray", 1220, 180, 160, 40, C["tertiary_fill"], C["tertiary_stroke"], "ray_t"))
-    els.append(text("ray_t", 1230, 183, 140, 34, "Ray Marching", 12, C["on_light"], "ray"))
-    els.append(rect("post", 1220, 235, 160, 40, C["tertiary_fill"], C["tertiary_stroke"], "post_t"))
-    els.append(text("post_t", 1230, 238, 140, 34, "Post Processing", 12, C["on_light"], "post"))
-    els += code_block("cb_shaders", 1220, 290, 210, 40, "Effects: bloom, DOF,\nchromatic aberration")
-
-    return els
+    d.section(1260, 290, "EMBEDDING")
+    d.box(1280, 125, 220, 45, "Iframe Background", "end", 12)
+    d.box(1280, 182, 220, 45, "Corner Element", "end", 12)
+    d.box(1280, 239, 220, 45, "Copy the Canvas", "end", 12)
+    d.code(1280, 300, 250, 65, "<iframe\n  src=\"50-journeys/\n  drift-patterns.html\">")
+    return d.els
 
 
 def mole_world():
-    """Convergence to 3D viz: Supabase schema, Three.js scene config, pipeline stages."""
-    els = []
+    """Private pipeline -> JSON job files -> API routes and SSE -> dashboard pages."""
+    d = Diagram(
+        "Mole World Dashboard — AI Film Production Dashboard",
+        "WhatsApp Message  →  Pipeline Workers  →  JSON Job Files  →  Next.js API Routes + SSE  →  Dashboard  |  demo JSON on GitHub Pages",
+    )
+    d.section(40, 360, "PIPELINE (SEPARATE PRIVATE REPO)")
+    d.box(60, 125, 220, 50, "WhatsApp Bridge", "start", 14)
+    d.box(60, 195, 220, 50, "Pipeline Workers", "ai", 14)
+    d.code(60, 265, 320, 90, "Higgsfield.ai: images and video\nOllama: qwen3:14b, minicpm-v\nF5-TTS + OpenVoice narration\nFFmpeg compositing")
+    d.link(170, 175, 170, 195, "start")
 
-    els.append(text("title", 50, 15, 1500, 35, "Mole World Dashboard — AI Film Production Analytics", 26, C["title_color"], align="left"))
-    els += summary_bar("sum", 50, 55, 1500, 28, "216 Claude Sessions  →  12-Stage Film Pipeline  →  Supabase Realtime  →  Data Processing  →  3D Globe + Timeline  →  Analytics")
+    d.section(420, 300, "FILE-BASED IPC")
+    d.box(440, 125, 240, 50, "whatsapp-jobs.json", "secondary")
+    d.box(440, 195, 240, 50, "Demo Snapshots\ndata/demo-*.json", "tertiary", 12)
+    d.code(440, 265, 260, 65, "Without the pipeline, the\ndashboard shows the\nsample data")
+    d.link(280, 220, 440, 152, "secondary")
 
-    # Section: Data Sources
-    els += section_boundary("sec_src", 40, 95, 280, 310, "DATA SOURCES")
-    els.append(rect("sessions", 60, 125, 180, 50, C["ai_fill"], C["ai_stroke"], "sess_t"))
-    els.append(text("sess_t", 70, 130, 160, 40, "216 Claude\nSessions", 13, C["on_light"], "sessions"))
-    els.append(rect("pipeline", 60, 195, 180, 45, C["primary_fill"], C["primary_stroke"], "pipe_t"))
-    els.append(text("pipe_t", 70, 200, 160, 35, "Film Pipeline\n12 Stages", 12, C["on_dark"], "pipeline"))
-    els.append(rect("assets", 60, 260, 180, 40, C["secondary_fill"], C["secondary_stroke"], "assets_t"))
-    els.append(text("assets_t", 70, 265, 160, 30, "Asset Tracker", 11, C["on_light"], "assets"))
-    els += code_block("cb_src", 60, 315, 240, 45, "Pipeline: concept → script →\n  storyboard → ... → final cut")
+    d.section(740, 300, "API")
+    d.box(760, 125, 240, 55, "Next.js Route\nHandlers (43)", "primary", 14)
+    d.box(760, 200, 240, 45, "SSE Status Stream", "primary", 12)
+    d.code(760, 265, 260, 65, "The GitHub Pages build\nremoves API routes and\nserves demo JSON only")
+    d.link(680, 150, 760, 152, "primary")
+    d.link(880, 180, 880, 200, "primary")
 
-    # Section: Supabase
-    els += section_boundary("sec_supa", 340, 95, 280, 310, "SUPABASE BACKEND")
-    els.append(rect("supa", 360, 130, 190, 55, C["start_fill"], C["start_stroke"], "supa_t"))
-    els.append(text("supa_t", 370, 135, 170, 45, "Supabase\nRealtime", 14, C["on_light"], "supa"))
-    els.append(rect("rls", 360, 205, 190, 40, C["start_fill"], C["start_stroke"], "rls_t"))
-    els.append(text("rls_t", 370, 210, 170, 30, "RLS + Auth", 11, C["on_light"], "rls"))
-    els += code_block("cb_supa", 360, 260, 240, 70, "Supabase Schema:\n  sessions: {id, tokens,\n    cost, tools_used[]}\n  pipeline_stages: {id,\n    status, progress, assets}")
-    for i in range(3):
-        sy = [150, 217, 280][i]
-        els.append(arrow(f"a_src_{i}", 240, sy, [[0, 0], [120, 157 - sy + 40]], C["start_stroke"]))
-
-    # Section: Processing
-    els += section_boundary("sec_proc", 640, 95, 260, 310, "DATA PROCESSING")
-    els.append(rect("agg", 660, 130, 180, 50, C["secondary_fill"], C["secondary_stroke"], "agg_t"))
-    els.append(text("agg_t", 670, 135, 160, 40, "Aggregation\nEngine", 13, C["on_light"], "agg"))
-    els.append(rect("geo", 660, 200, 180, 45, C["secondary_fill"], C["secondary_stroke"], "geo_t"))
-    els.append(text("geo_t", 670, 205, 160, 35, "Geo-mapping\nSession → Location", 11, C["on_light"], "geo"))
-    els += code_block("cb_proc", 660, 265, 220, 55, "Aggregates: cost/session,\n  tokens/stage, completion%,\n  asset coverage")
-    els.append(arrow("a_supa_agg", 550, 157, [[0, 0], [110, 0]], C["start_stroke"], "supa", "agg"))
-
-    # Section: Visualization
-    els += section_boundary("sec_viz", 920, 95, 280, 310, "3D VISUALIZATION")
-    els.append(rect("globe", 940, 125, 180, 55, C["end_fill"], C["end_stroke"], "globe_t"))
-    els.append(text("globe_t", 950, 130, 160, 45, "3D Globe\nThree.js", 14, C["on_light"], "globe"))
-    els.append(rect("tl", 940, 200, 180, 45, C["end_fill"], C["end_stroke"], "tl_t"))
-    els.append(text("tl_t", 950, 205, 160, 35, "Timeline\nVisualization", 12, C["on_light"], "tl"))
-    els += code_block("cb_viz", 940, 265, 240, 60, "Three.js Scene Config:\n  globe: OrbitControls\n  points: InstancedMesh\n  connections: LineSegments\n  animation: requestAnimFrame")
-    els.append(arrow("a_proc_viz", 840, 155, [[0, 0], [100, 0]], C["secondary_stroke"], "agg", "globe"))
-    els.append(arrow("a_proc_tl", 840, 222, [[0, 0], [100, 0]], C["secondary_stroke"], "geo", "tl"))
-
-    return els
+    d.section(1060, 490, "DASHBOARD (28 PAGE ROUTES)")
+    pages = ["Clips + Compose", "Storyboard", "Voice Lab", "Queue + Production", "Content + Research", "Analytics"]
+    for i, name in enumerate(pages):
+        d.box(1080 + (i % 2) * 230, 125 + (i // 2) * 60, 215, 45, name, "end", 12)
+    d.code(1080, 310, 445, 50, "Next.js 16, React 19, TypeScript,\nTailwind 4, Zustand 5, Recharts")
+    d.link(1000, 222, 1080, 148, "end")
+    return d.els
 
 
 def context_academy():
-    """Tree with academy breakdown: Module schema, exercise types, progress tracking."""
-    els = []
+    """Static site: six academies and their scenario playgrounds."""
+    d = Diagram(
+        "Context Engineering Academy — 6 Interactive Academies",
+        "TypeScript Content Files  →  Next.js 16 Static Export  →  6 Academies (74 chapters)  →  Interactive Playgrounds  →  GitHub Pages",
+    )
+    d.section(40, 280, "PLATFORM CORE")
+    d.box(60, 125, 220, 55, "Content Files\nsrc/lib/", "secondary", 13)
+    d.box(60, 200, 220, 55, "Next.js 16\nStatic Export", "primary", 14)
+    d.code(60, 275, 240, 80, "App Router\nReact 19, TypeScript\nTailwind 4, shadcn/ui\nState: React hooks")
+    d.link(170, 180, 170, 200, "primary")
 
-    els.append(text("title", 50, 15, 1500, 35, "Context Engineering Academy — 6 Interactive Academies", 26, C["title_color"], align="left"))
-    els += summary_bar("sum", 50, 55, 1500, 28, "Next.js 15 + MDX + Sandpack  →  6 Academy Tracks  →  70+ Modules  →  Code Sandboxes  →  Progress Tracking  →  Supabase Auth")
-
-    # Section: Platform
-    els += section_boundary("sec_plat", 40, 95, 260, 310, "PLATFORM CORE")
-    els.append(rect("next", 60, 125, 200, 55, C["primary_fill"], C["primary_stroke"], "next_t"))
-    els.append(text("next_t", 70, 130, 180, 45, "Next.js 15\nApp Router", 14, C["on_dark"], "next"))
-    els.append(rect("mdx", 60, 200, 200, 40, C["secondary_fill"], C["secondary_stroke"], "mdx_t"))
-    els.append(text("mdx_t", 70, 205, 180, 30, "MDX + Sandpack", 12, C["on_light"], "mdx"))
-    els += code_block("cb_plat", 60, 260, 220, 65, "Module Schema:\n  { id, title, track,\n    difficulty: 1-5,\n    exercises: Exercise[],\n    prerequisites: string[] }")
-
-    # Section: Academies (tree — 2x3 grid)
-    els += section_boundary("sec_acad", 320, 95, 520, 310, "6 ACADEMY TRACKS — 70+ MODULES")
+    d.section(340, 740, "6 ACADEMIES — 74 CHAPTERS")
     academies = [
-        ("Foundation", "Core concepts", C["start_fill"], C["start_stroke"]),
-        ("Retrieval", "RAG patterns", C["primary_fill"], C["primary_stroke"]),
-        ("Memory", "Persistence", C["ai_fill"], C["ai_stroke"]),
-        ("Tools", "Function calling", C["secondary_fill"], C["secondary_stroke"]),
-        ("Orchestration", "Multi-agent", C["decision_fill"], C["decision_stroke"]),
-        ("Evaluation", "Quality scoring", C["end_fill"], C["end_stroke"]),
+        ("Context Engineering", "11 chapters", "start"),
+        ("Agent Observability", "13 chapters", "primary"),
+        ("LLM Evals", "13 chapters", "ai"),
+        ("Agentic RAG", "13 chapters", "secondary"),
+        ("Multi-Agent", "12 chapters", "decision"),
+        ("Tool Use & MCP", "12 chapters", "end"),
     ]
-    for i, (name, desc, fill, stroke) in enumerate(academies):
-        col = i % 3
-        row = i // 3
-        ax = 345 + col * 165
-        ay = 125 + row * 100
-        aid = f"acad_{i}"
-        atid = f"acad_t_{i}"
-        adid = f"acad_d_{i}"
-        els.append(rect(aid, ax, ay, 145, 40, fill, stroke, atid))
-        els.append(text(atid, ax + 5, ay + 4, 135, 32, name, 12, C["on_light"], aid))
-        els.append(text(adid, ax, ay + 44, 145, 18, desc, 10, C["body_color"], align="center"))
-        els.append(arrow(f"a_acad_{i}", 260, 152, [[0, 0], [ax - 260, ay + 20 - 152]], C["primary_stroke"], "next"))
+    for i, (name, chapters, kind) in enumerate(academies):
+        x = 365 + (i % 3) * 235
+        y = 130 + (i // 3) * 100
+        d.box(x, y, 210, 40, name, kind, 12)
+        d.note(x, y + 46, 210, chapters, align="center")
+    d.code(365, 335, 680, 50, "Each academy: code examples (bad vs good), anti-patterns,\nbest-practice checklists, curated resources")
+    d.link(280, 228, 365, 150, "primary")
 
-    els += code_block("cb_acad", 345, 340, 320, 45, "Exercise Types: code-sandbox, quiz, drag-drop, diagram-builder")
-
-    # Section: Progress + Auth
-    els += section_boundary("sec_prog", 860, 95, 280, 310, "PROGRESS + AUTH")
-    els.append(rect("supa", 880, 125, 180, 50, C["end_fill"], C["end_stroke"], "supa_t"))
-    els.append(text("supa_t", 890, 130, 160, 40, "Supabase\nAuth + DB", 13, C["on_light"], "supa"))
-    els.append(rect("progress", 880, 195, 180, 50, C["end_fill"], C["end_stroke"], "prog_t"))
-    els.append(text("prog_t", 890, 200, 160, 40, "Progress\nTracking", 13, C["on_light"], "progress"))
-    els += code_block("cb_prog", 880, 265, 240, 55, "Progress:\n  { user, module, status,\n    score, completedAt,\n    exercises_passed: 12/15 }")
-    els.append(arrow("a_supa_prog", 970, 175, [[0, 0], [0, 20]], C["end_stroke"], "supa", "progress"))
-
-    return els
+    d.section(1100, 450, "PLAYGROUNDS")
+    d.box(1120, 125, 240, 55, "Toggle Context\nComponents", "end")
+    d.box(1120, 200, 240, 55, "Quality Score\n0-100", "end")
+    d.code(1120, 275, 410, 70, "Context Engineering: 5 scenarios\nThe other five academies: 3 each")
+    d.link(1240, 180, 1240, 200, "end")
+    return d.els
 
 
 # ============ PROJECT REGISTRY ============
