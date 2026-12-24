@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback, type ReactNode, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
 
 /** Hook: returns 0->1 as element scrolls through viewport */
 export function useScrollProgress(offset = 0) {
