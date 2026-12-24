@@ -17,7 +17,7 @@ const project: ProjectData = {
     problem:
       "Enterprise UI development is paradoxically both the most standardized and most tedious work in software. Every company has a design system. Every developer rebuilds the same patterns — data tables, form layouts, dashboard grids — against that system. LLMs can generate generic UI code, but they don't know your specific design tokens, component APIs, or layout conventions.",
     approach:
-      "Enterprise Playground closes the loop: Playwright scrapes real banking UIs to build training data, QLoRA fine-tunes a local 14B model on your design system, and the generation engine produces domain-specific UI code using RAG-enhanced context. Two models run simultaneously — a 14B coder for HTML/CSS/JS generation and a 3B model for routing, chat, and context compression.",
+      "Enterprise Playground closes the loop: Playwright scrapes real banking UIs to build training data, QLoRA scripts fine-tune a local model on your design system (the recorded run used a 7B model), and the generation engine produces domain-specific UI code using RAG-enhanced context. Two models run simultaneously — a 14B coder for HTML/CSS/JS generation and a 3B model for routing, chat, and context compression.",
     insight:
       "The dual-model architecture is the secret. The 3B model compresses RAG context by 30-50% before feeding it to the 14B generator — reducing input tokens without losing domain knowledge. Smart routing sends text tasks to the fast 3B model and code generation to the capable 14B model. Total VRAM: 10.5 GB out of 16 GB. One consumer GPU runs the entire pipeline.",
   },
@@ -38,7 +38,7 @@ const project: ProjectData = {
       icon: <Layers size={20} />,
       title: "QLoRA Fine-Tuning",
       description:
-        "LoRA r=32 fine-tuning on scraped design system data. Training loss: 2.85 → 0.42 (85% reduction over 3 epochs). Adapter deploys directly to Ollama.",
+        "LoRA r=32 fine-tuning scripts for scraped design system data; the recorded run used a 7B model. Training loss: 2.85 → 0.42 (85% reduction over 3 epochs). Adapter deploys directly to Ollama.",
     },
     {
       icon: <Building2 size={20} />,
@@ -48,9 +48,9 @@ const project: ProjectData = {
     },
     {
       icon: <BarChart3 size={20} />,
-      title: "Smart Routing (95.8%)",
+      title: "Smart Routing",
       description:
-        "Keyword + LLM classifier routes queries to the optimal model. 95.8% routing accuracy. Text questions go fast (3B), code generation goes capable (14B).",
+        "Keyword + LLM classifier routes queries to the optimal model. Text questions go fast (3B), code generation goes capable (14B).",
     },
     {
       icon: <Microscope size={20} />,
@@ -60,7 +60,7 @@ const project: ProjectData = {
     },
   ],
   metrics: [
-    { value: "95.8%", label: "Router Accuracy" },
+    { value: "2", label: "Local Models" },
     { value: "85%", label: "Loss Reduction" },
     { value: "10.5GB", label: "Total VRAM" },
     { value: "~35%", label: "Cache Hit Rate" },

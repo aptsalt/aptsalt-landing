@@ -15,7 +15,7 @@ const project: ProjectData = {
   slug: "git-sentry",
   name: "Git Sentry",
   tagline:
-    "An AI git guardian that reviews every commit for free locally, then spends premium API tokens only where the diff actually demands them.",
+    "An AI git guardian that reviews your changes for free locally, then can spend premium API tokens only where the diff actually demands them.",
   accentClass: "accent-red",
   accentColor: "#ef4444",
   narrative: {
@@ -23,22 +23,22 @@ const project: ProjectData = {
     problem:
       "Sending every diff to a frontier model for review is slow and expensive, and the bill scales linearly with how often you commit. But skipping review is worse: a leaked API key, an unguarded eval(), or a SQL injection sails straight into main. Most teams pick one failure mode or the other — either they pay on every push, or they trust the author and hope.",
     approach:
-      "Git Sentry splits review into two cost layers. Layer 1 runs four local Ollama agents in parallel on every git add and git push — zero API cost, instant feedback at the keyboard. Layer 2 lives in GitHub Actions CI and calls Claude Sonnet only on the files Layer 1 flagged as complex (roughly 25% of a typical diff), so the expensive model touches a quarter of the code and skips the boilerplate.",
+      "Git Sentry splits review into two cost layers. Layer 1 runs three local Ollama reviewers plus a rule-based gatekeeper on git add and git push — zero API cost, feedback at the keyboard, and only the push can be blocked. Layer 2 lives in GitHub Actions CI and can call Claude Sonnet on just the files Layer 1 flagged as complex; by default it reviews the whole diff.",
     insight:
-      "Treating model spend as an architectural decision instead of a config value changed the economics entirely: routing only complex files to the API cut review tokens by about 75% while the security bar went up, not down. The local pass also gives the dual-phase scanner a free first look — instant regex catches the obvious leaks before a single token is spent, and the LLM phase reserves its budget for the OWASP and auth reasoning that regex can't do.",
+      "Treating model spend as an architectural decision instead of a config value changes the economics: CI can send only the flagged files to the API and skip the boilerplate. The local pass also gives the dual-phase scanner a free first look — instant regex catches the obvious leaks before a single token is spent, and the LLM phase reserves its budget for the OWASP and auth reasoning that regex can't do.",
   },
   features: [
     {
       icon: <Cpu size={20} />,
-      title: "Four Parallel Local Agents",
+      title: "Three Local Reviewers + Gatekeeper",
       description:
-        "Every git add and git push triggers four Ollama agents (qwen2.5-coder:14b) running in parallel — fully local, $0 in API cost, with feedback fast enough to live in the commit loop.",
+        "git add and git push trigger three Ollama reviewers (qwen2.5-coder:14b) and a rule-based gatekeeper — fully local, $0 in API cost.",
     },
     {
       icon: <Workflow size={20} />,
       title: "Two-Layer Cost Architecture",
       description:
-        "Layer 1 reviews everything for free locally; Layer 2 in GitHub Actions invokes Claude Sonnet only on files marked complex — about 25% of the diff — for a measured ~75% reduction in API tokens.",
+        "Layer 1 reviews for free locally; Layer 2 in GitHub Actions invokes Claude Sonnet, and can limit it to files marked complex. By default CI reviews the whole diff.",
     },
     {
       icon: <ScanLine size={20} />,
@@ -56,7 +56,7 @@ const project: ProjectData = {
       icon: <ShieldAlert size={20} />,
       title: "Zero-Tolerance Push Block",
       description:
-        "Any critical-severity finding blocks the push outright. The dangerous classes — leaked secrets, injection, broken auth — never reach the remote, no override by default.",
+        "Any critical-severity finding blocks the push outright — leaked secrets, injection, broken auth. git add and commits are not blocked.",
     },
     {
       icon: <Activity size={20} />,
@@ -66,8 +66,8 @@ const project: ProjectData = {
     },
   ],
   metrics: [
-    { value: "~75%", label: "API Token Cut" },
-    { value: "4", label: "Local Agents" },
+    { value: "Push", label: "Block Point" },
+    { value: "3", label: "Local Reviewers" },
     { value: "$0", label: "Local Review Cost" },
     { value: "2", label: "Scanner Phases" },
   ],

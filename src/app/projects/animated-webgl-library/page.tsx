@@ -17,7 +17,7 @@ const project: ProjectData = {
     problem:
       "Creative coding is often dismissed as 'not real engineering.' But the math behind particle systems, fractal geometry, and real-time audio analysis is some of the most demanding programming there is. GPU programming requires thinking in parallel. Shader math requires thinking in gradients. And making it all run at 60fps requires thinking in constraints.",
     approach:
-      "Built a library of 86+ WebGL/Three.js visualizations spanning particles, fractals, audio-reactive scenes, fluid dynamics, and geometric art. Each experiment is a self-contained scene with configurable parameters. Custom GLSL shaders handle the heavy math on the GPU. Web Audio API drives the audio-reactive pieces.",
+      "Built a library of 86+ WebGL/Three.js visualizations spanning particles, fractals, audio-reactive scenes, fluid dynamics, and geometric art. Each experiment is a standalone page with configurable parameters — no build step, three.js from a CDN. Custom GLSL shaders handle the heavy math on the GPU. Web Audio API drives the audio-reactive pieces.",
     insight:
       "The constraint of real-time rendering forces elegant solutions. When you have 16.6ms per frame, you can't brute-force anything. Every visualization taught a different optimization lesson: spatial hashing for particles, LOD for fractals, texture ping-pong for fluid simulation. The beauty is a byproduct of the engineering.",
   },
@@ -69,10 +69,10 @@ const project: ProjectData = {
     "Three.js",
     "WebGL 2.0",
     "GLSL",
-    "TypeScript",
+    "JavaScript",
     "Canvas API",
     "Web Audio API",
-    "React",
+    "HTML",
   ],
   githubUrl: "https://github.com/aptsalt/animated-webgl-library",
 };

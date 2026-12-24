@@ -7,19 +7,19 @@ import type { ProjectData } from "../../components/project-layout";
 const project: ProjectData = {
   slug: "tech-deep-dive",
   name: "Tech Deep Dive",
-  tagline: "54 deep-dives across 6 categories — because understanding compounds and surface-level knowledge decays.",
+  tagline: "50+ technologies across 8 projects — because understanding compounds and surface-level knowledge decays.",
   accentClass: "accent-amber",
   accentColor: "#F59E0B",
   heroImage: "/aptsalt-landing/images/tech-deep-dive-hero.jpg",
   architectureDiagram: "/aptsalt-landing/images/diagrams/tech-deep-dive.png",
   narrative: {
-    hook: "54 deep-dives. Because understanding compounds.",
+    hook: "51 technologies. Because understanding compounds.",
     problem:
       "The tech industry has a depth problem. Developers know the API but not the protocol. They use the framework but can't explain the runtime. Blog posts skim the surface, tutorials copy-paste solutions, and Stack Overflow answers solve symptoms. Real understanding requires going deep — repeatedly.",
     approach:
-      "Built an interactive knowledge base with 54 deep-dives organized across 6 categories: Systems, ML/AI, Web, Data, Infrastructure, and Security. Each article is a full technical exploration — not a tutorial, but an investigation. MDX-powered with live code playgrounds, progress tracking, and spaced-repetition cues.",
+      "Built an interactive knowledge base covering 51 technologies across 8 projects, organized into 6 categories: Systems, ML/AI, Web, Data, Infrastructure, and Security. Each article is a full technical exploration — not a tutorial, but an investigation. MDX-powered with live code playgrounds, progress tracking, and spaced-repetition cues.",
     insight:
-      "Knowledge compounds, but only if you revisit it. The progress tracking isn't a gamification trick — it's the core feature. When you can see which deep-dives you've completed and which need review, learning becomes systematic instead of scattered. 54 articles is a curriculum, not a blog.",
+      "Knowledge compounds, but only if you revisit it. The progress tracking isn't a gamification trick — it's the core feature. When you can see which deep-dives you've completed and which need review, learning becomes systematic instead of scattered. 51 technologies is a curriculum, not a blog.",
   },
   features: [
     {
@@ -32,7 +32,7 @@ const project: ProjectData = {
       icon: <BarChart3 size={20} />,
       title: "Progress Tracking",
       description:
-        "Track completion across all 54 articles with visual progress bars, last-visited timestamps, and spaced-repetition review reminders.",
+        "Track completion across all deep-dives with visual progress bars, last-visited timestamps, and spaced-repetition review reminders.",
     },
     {
       icon: <Layers size={20} />,
@@ -44,7 +44,7 @@ const project: ProjectData = {
       icon: <Search size={20} />,
       title: "Full-Text Search",
       description:
-        "Search across all 54 articles instantly. Fuzzy matching, tag filtering, and category scoping help you find exactly what you need.",
+        "Search across all deep-dives instantly. Fuzzy matching, tag filtering, and category scoping help you find exactly what you need.",
     },
     {
       icon: <FileText size={20} />,
@@ -60,7 +60,7 @@ const project: ProjectData = {
     },
   ],
   metrics: [
-    { value: "54", label: "Deep-Dives" },
+    { value: "51", label: "Technologies" },
     { value: "6", label: "Categories" },
     { value: "Interactive", label: "Visualizations" },
     { value: "Searchable", label: "Full Corpus" },

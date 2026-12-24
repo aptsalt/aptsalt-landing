@@ -8,13 +8,13 @@ Personal portfolio site showcasing 12 AI/ML engineering projects with comprehens
 
 | Project | Focus |
 |---------|-------|
-| Enterprise Playground | QLoRA fine-tuned AI UI generator on RTX 4090 |
+| Enterprise Playground | Local AI UI generator on RTX 4090, with QLoRA scripts |
 | AgentHire | Multi-agent hiring platform with LangGraph |
 | LLM Gateway | Multi-provider routing with budget control & circuit breakers |
-| RAG Eval Engine | Hybrid retrieval (BM25 + dense) with 5-metric evaluation |
-| ML Portfolio | From-scratch PyTorch: GPT, PPO, BPE tokenizer, RLHF |
-| Nosce | Personal knowledge graph with NLP entity extraction |
-| Tech Deep Dive | Interactive knowledge base — 54 deep-dive articles |
+| RAG Eval Engine | Hybrid retrieval (BM25 + dense), 4 LLM-judged metrics + 1 heuristic |
+| ML Portfolio | Hand-written PyTorch GPT, DPO and PPO; BPE tokenizer |
+| Nosce | Analogy engine: learn anything through your world |
+| Tech Deep Dive | Interactive knowledge base — 51 technologies, 8 projects |
 | Claude Dashboard | Real-time Claude Code observability with 3D canvas |
 | Claude Pilot | Autonomous IDE agent with git safety checkpoints |
 | Animated WebGL | 86+ GPU-accelerated visual scenes (Three.js + GLSL) |

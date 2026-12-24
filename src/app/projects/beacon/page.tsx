@@ -15,7 +15,7 @@ const project: ProjectData = {
   slug: "beacon",
   name: "Beacon",
   tagline:
-    "A 65 KB agentic RAG workspace — grounded, verifiable citations and human-approved actions, with zero runtime UI libraries. Built for air-gapped enterprise where every npm dependency is a liability.",
+    "An agentic RAG workspace in about 74 KB gzipped — grounded, verifiable citations and human-approved actions, with no UI, markdown or streaming libraries. Built for air-gapped enterprise where every npm dependency is a liability.",
   accentClass: "accent-amber",
   accentColor: "#f59e0b",
   narrative: {
@@ -25,7 +25,7 @@ const project: ProjectData = {
     approach:
       "Beacon is a homage to Cohere's North — an agentic RAG workspace with grounded citations, human-in-the-loop action approval, and span-level feedback. The front end ships zero runtime UI, markdown, or streaming libraries. The SSE reader is hand-built over fetch, the citation renderer is bespoke, and there's a mini-markdown parser written from scratch. Cohere v2 (Command for generation, Embed for retrieval, Rerank for relevance) drives the backend over FastAPI, streaming ten typed event kinds to a React 19 client.",
     insight:
-      "The interesting engineering isn't the model — it's treating the model's output as untrusted input. Citation spans arrive as raw character offsets; Beacon clamps them to valid ranges, snaps them to word boundaries, and drops overlaps before a single character is highlighted. Streamed tokens are batched with requestAnimationFrame so React commits once per frame instead of once per token. Hand-building these primitives wasn't nostalgia — it's what makes a 65 KB gzipped bundle, and an auditable one, possible.",
+      "The interesting engineering isn't the model — it's treating the model's output as untrusted input. Citation spans arrive as raw character offsets; Beacon clamps them to valid ranges, snaps them to word boundaries, and drops overlaps before a single character is highlighted. Streamed tokens are batched with requestAnimationFrame so React commits once per frame instead of once per token. Hand-building these primitives wasn't nostalgia — it's what keeps the bundle at about 74 KB gzipped, and auditable.",
   },
   features: [
     {
@@ -66,8 +66,8 @@ const project: ProjectData = {
     },
   ],
   metrics: [
-    { value: "65 KB", label: "Gzipped Bundle" },
-    { value: "0", label: "Runtime UI Libs" },
+    { value: "74 KB", label: "Gzipped Bundle" },
+    { value: "0", label: "Markdown/Stream Libs" },
     { value: "10", label: "Typed SSE Events" },
     { value: "3", label: "Cohere v2 Models" },
   ],

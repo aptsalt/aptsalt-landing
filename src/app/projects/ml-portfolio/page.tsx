@@ -17,40 +17,40 @@ const project: ProjectData = {
     problem:
       "The ML ecosystem is drowning in wrappers. Engineers pip-install their way to a demo, call it a project, and move on. But when something breaks in production — when the loss curve plateaus, when the reward signal is sparse, when retrieval quality degrades — you need to understand every layer of the stack.",
     approach:
-      "I built three complete ML systems from scratch in PyTorch: a GPT transformer with full RLHF alignment pipeline, a PPO game agent that learns from language instructions, and a RAG system that improves through user feedback. No HuggingFace Trainer. No LangChain. Raw tensors, manual backprop, custom training loops.",
+      "I built three ML systems in PyTorch: a GPT transformer with DPO preference tuning, a PPO game agent, and a hybrid BM25 + FAISS retriever with feedback collection. The model, DPO and PPO are hand-written; tokenizing and retrieval use libraries. No HuggingFace Trainer. No LangChain.",
     insight:
       "The gap between a tutorial and production is understanding why each architectural decision exists. BPE tokenization isn't just an algorithm — it's the interface between human language and tensor math. DPO isn't just an alternative to PPO — it removes the reward model bottleneck entirely. These aren't abstractions to learn; they're engineering tradeoffs to internalize.",
   },
   features: [
     {
       icon: <Brain size={20} />,
-      title: "GPT Transformer + RLHF",
+      title: "GPT Transformer + DPO",
       description:
-        "125M-350M parameter decoder-only transformer with BPE tokenizer from scratch, pre-training, SFT, and DPO alignment. Cosine LR schedule, gradient checkpointing, mixed precision.",
+        "Hand-written decoder-only transformer with pre-training, SFT, and DPO preference tuning. Cosine LR schedule, mixed precision.",
     },
     {
       icon: <Target size={20} />,
       title: "PPO Game Agent",
       description:
-        "Proximal Policy Optimization with GAE and clipped surrogate for MiniGrid. CNN observation encoder + GRU instruction encoder for language-conditioned policies.",
+        "Hand-written Proximal Policy Optimization with GAE and clipped surrogate for MiniGrid, with a CNN observation encoder.",
     },
     {
       icon: <GitBranch size={20} />,
-      title: "RAG with Feedback Learning",
+      title: "Hybrid Retrieval + Feedback",
       description:
-        "Hybrid retriever combining BM25 + dense vectors with Reciprocal Rank Fusion. Feedback collection system generates DPO pairs for continuous improvement.",
+        "Retriever combining BM25 + an exact flat FAISS index with Reciprocal Rank Fusion. Retrieval only; a feedback collection system generates DPO pairs.",
     },
     {
       icon: <Cpu size={20} />,
       title: "Custom BPE Tokenizer",
       description:
-        "Byte-Pair Encoding built from first principles — merge rules, vocabulary building, special tokens. The foundation that makes everything else possible.",
+        "Byte-Pair Encoding written by hand — merge rules, vocabulary building, special tokens. A study piece: the training runs use a library tokenizer.",
     },
     {
       icon: <Zap size={20} />,
       title: "Mixed Precision Training",
       description:
-        "FP16 training with gradient checkpointing to fit larger models in GPU memory. Careful numerical stability for transformer attention and loss computation.",
+        "FP16 mixed-precision training, with careful numerical stability for transformer attention and loss computation.",
     },
     {
       icon: <BarChart3 size={20} />,
@@ -60,10 +60,10 @@ const project: ProjectData = {
     },
   ],
   metrics: [
-    { value: "350M", label: "Max Parameters" },
+    { value: "DPO", label: "Preference Tuning" },
     { value: "3", label: "Complete Systems" },
-    { value: "40min", label: "DoorKey Solve Time" },
-    { value: "0", label: "External ML Libraries" },
+    { value: "PPO", label: "Hand-Written Agent" },
+    { value: "BM25+FAISS", label: "Hybrid Retrieval" },
   ],
   techStack: [
     "Python",
@@ -71,7 +71,7 @@ const project: ProjectData = {
     "CUDA",
     "BPE Tokenizer",
     "GPT Architecture",
-    "RLHF / DPO",
+    "DPO",
     "PPO + GAE",
     "FAISS",
     "BM25",

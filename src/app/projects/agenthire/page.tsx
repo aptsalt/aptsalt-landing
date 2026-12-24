@@ -7,7 +7,7 @@ import type { ProjectData } from "../../components/project-layout";
 const project: ProjectData = {
   slug: "agenthire",
   name: "AgentHire",
-  tagline: "Five AI agents. One pipeline. Your entire job search — from profile analysis to interview prep — automated by a local LLM swarm.",
+  tagline: "Five AI agents. One pipeline. Your entire job search — from profile analysis to interview prep — with a web app that runs on local models.",
   accentClass: "accent-red",
   accentColor: "#EF4444",
   heroImage: "/aptsalt-landing/images/agenthire-hero.jpg",
@@ -17,28 +17,28 @@ const project: ProjectData = {
     problem:
       "The job search is broken. You write one resume, blast it to 200 companies, and pray. No one analyzes their own strengths objectively. No one researches companies deeply enough. No one tailors their resume for each role. Not because they don't want to — because it takes 40 hours per company to do it right.",
     approach:
-      "AgentHire deploys five specialized AI agents orchestrated by LangGraph: a Profile Analyst, Market Researcher, Match Scorer, Resume Tailor, and Interview Coach. Each agent has a focused role and returns structured JSON. The full pipeline runs in 20-25 seconds on a single GPU, powered entirely by local Ollama inference at zero API cost.",
+      "AgentHire splits the work across five specialized agents: a Profile Analyst, Market Researcher, Match Scorer, Resume Tailor, and Interview Coach. Each has a focused role and returns structured JSON. The web app runs the five as local Ollama calls in a fixed order. They also exist as MCP servers that call Claude, and there is a LangGraph graph that does not call those servers yet.",
     insight:
-      "The key wasn't making one agent smarter — it was making five agents specialized. A Market Researcher that only finds jobs produces better results than a general-purpose agent asked to do everything. LangGraph coordinates the handoffs, Zustand manages the reactive state, and SSE streams every token to the UI in real-time. The swarm is greater than its parts.",
+      "The key wasn't making one agent smarter — it was making five agents specialized. A Market Researcher that only finds jobs produces better results than a general-purpose agent asked to do everything. A fixed order keeps the handoffs predictable, Zustand manages the reactive state, and SSE streams every token to the UI in real-time. The swarm is greater than its parts.",
   },
   features: [
     {
       icon: <Users size={20} />,
       title: "5 Specialized Agents",
       description:
-        "Profile Analyst, Market Researcher, Match Scorer, Resume Tailor, Interview Coach. Each returns structured JSON through MCP servers. Focused expertise, composable pipeline.",
+        "Profile Analyst, Market Researcher, Match Scorer, Resume Tailor, Interview Coach. Each returns structured JSON and has its own MCP server. Focused expertise, composable pipeline.",
     },
     {
       icon: <Workflow size={20} />,
-      title: "LangGraph Orchestration",
+      title: "LangGraph Graph",
       description:
-        "Directed acyclic graph coordinates agent execution with conditional edges and state management. Pipeline runs end-to-end or agent-by-agent.",
+        "A LangGraph graph models the agent flow with conditional edges and state management. The web app does not run through it: it calls the five steps in a fixed order.",
     },
     {
       icon: <Bot size={20} />,
-      title: "100% Local Inference",
+      title: "Local Inference in the App",
       description:
-        "qwen2.5-coder:14b on RTX 4090. 37-40 tok/s throughput. Full pipeline in 20-25 seconds. Zero cloud API costs — your job data never leaves your machine.",
+        "The web app runs qwen2.5-coder:14b through Ollama on an RTX 4090. The MCP servers are the exception: they call Claude.",
     },
     {
       icon: <MessageSquare size={20} />,
@@ -61,9 +61,9 @@ const project: ProjectData = {
   ],
   metrics: [
     { value: "5", label: "AI Agents" },
-    { value: "~25s", label: "Full Pipeline" },
-    { value: "37-40", label: "Tokens/sec" },
-    { value: "$0", label: "API Costs" },
+    { value: "MCP", label: "Agent Servers" },
+    { value: "Ollama", label: "Web App Inference" },
+    { value: "SSE", label: "Live Streaming" },
   ],
   techStack: [
     "Next.js 15",
