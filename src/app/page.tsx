@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from "react";
+import { useEffect, useRef, type ReactNode, type PointerEvent } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  Github,
   Brain,
   Route,
   Search,
@@ -18,7 +17,6 @@ import {
   Sparkles,
   GraduationCap,
   BarChart3,
-  Linkedin,
   Mail,
   Award,
   ShieldCheck,
@@ -36,28 +34,17 @@ import {
   Database,
   Network,
   Scale,
+  Lock,
 } from "lucide-react";
+import { Github, Linkedin } from "./components/brand-icons";
 import { Navbar } from "./components/navbar";
 import { Reveal } from "./components/reveal";
 import { EraTimeline } from "./components/era-timeline";
 import { ClusterFragment } from "./components/cluster-fragment";
+import { Constellation, type ConstellationCluster } from "./components/constellation";
+import { PRIVATE_REPOS } from "./lib/private-repos";
 
 const BASE = "/aptsalt-landing";
-
-/* ============================================
-   MOTION GUARD — prefers-reduced-motion
-   ============================================ */
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-  return reduced;
-}
 
 /* ============================================
    MAGNETIC — pull an element toward the cursor
@@ -471,6 +458,19 @@ const clusters: Cluster[] = [
   },
 ];
 
+/** Where a project card leads: its detail page, else its live site, else its public repo. */
+const projectHref = (p: Project): string | undefined => {
+  if (!p.noPage) return `/projects/${p.slug}`;
+  return p.live ?? (PRIVATE_REPOS.has(p.slug) ? undefined : p.github);
+};
+
+const constellationClusters: ConstellationCluster[] = clusters.map((c) => ({
+  label: c.label,
+  name: c.name,
+  accent: c.accent,
+  projects: c.projects.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagline, href: projectHref(p) })),
+}));
+
 const experience = [
   {
     role: "Senior Consultant — Frontend Lead",
@@ -552,6 +552,8 @@ const skillCategories = [
 function ProjectCard({ project, accent }: { project: Project; accent?: string }) {
   const acc = accent ?? project.accent;
   const accentVars = { ["--card-accent" as string]: acc };
+  const repoPrivate = PRIVATE_REPOS.has(project.slug);
+  const href = projectHref(project);
   const cardRef = useRef<HTMLDivElement>(null);
   const tiltFrame = useRef<number>(0);
 
@@ -623,12 +625,17 @@ function ProjectCard({ project, accent }: { project: Project; accent?: string })
 
         <div className="flex items-center justify-between gap-3">
           <span className="flex items-center gap-1.5 text-xs font-medium text-muted group-hover:text-foreground transition-colors">
-            {project.noPage ? "Open project" : "View details"}
-            <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-200" />
+            {!href ? "Source private" : project.noPage ? "Open project" : "View details"}
+            {href && <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-200" />}
           </span>
           {(project.github || project.live) && (
             <span className="flex items-center gap-2">
-              {project.github && (
+              {project.github && repoPrivate && (
+                <span className="repo-pill" style={{ cursor: "default" }}>
+                  <Lock size={11} /> Private
+                </span>
+              )}
+              {project.github && !repoPrivate && (
                 <span
                   role="link"
                   tabIndex={0}
@@ -660,8 +667,8 @@ function ProjectCard({ project, accent }: { project: Project; accent?: string })
     </div>
   );
 
+  if (!href) return <div className="block h-full">{Inner}</div>;
   if (project.noPage) {
-    const href = project.live || project.github || "#";
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className="block h-full">
         {Inner}
@@ -679,7 +686,6 @@ function ProjectCard({ project, accent }: { project: Project; accent?: string })
    PAGE
    ============================================ */
 export default function Home() {
-  usePrefersReducedMotion();
   const totalProjects = clusters.reduce((n, c) => n + c.projects.length, 0);
 
   return (
@@ -731,6 +737,8 @@ export default function Home() {
           Seventy years of engineering converge into four clusters of work.
         </p>
       </header>
+
+      <Constellation clusters={constellationClusters} />
 
       {/* ============================================
           THE FOUR CLUSTERS — C1 → C4
