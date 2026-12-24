@@ -25,7 +25,7 @@ const project: ProjectData = {
     approach:
       "I built a stateful LangGraph loop: plan, then retrieve across both a vector store and a knowledge graph, grade the retrieval and rewrite-and-retry if it's thin, pull live market context, run a compliance pass, and draft with citations. Before anything finalizes, the graph hits a LangGraph interrupt() — a real human-in-the-loop gate — and resumes only on an explicit Command(resume) decision. Every node writes to a tamper-evident, hash-chained audit log. The graph is stateless over a pluggable checkpointer (InMemory or Postgres), so any replica can resume any paused run.",
     insight:
-      "The knowledge graph earned its place by finding what vectors couldn't: traversing client → holding → issuer → sector surfaced 78% multi-hop issuer concentration that semantic search never connected. The deeper lesson is that the human gate isn't a bottleneck to optimize away — it's the product. Making the interrupt durable, the audit hash-chained, and the providers swappable (mock | ollama | azure) is what turns a clever demo into something a compliance officer would actually sign off on.",
+      "The knowledge graph earned its place by finding what vectors couldn't: traversing client → holding → issuer → sector surfaced 78% multi-hop issuer concentration that semantic search never connected. The deeper lesson is that the human gate isn't a bottleneck to optimize away — it's the product. Making the interrupt durable, the audit hash-chained, and the providers swappable (mock | ollama, Azure OpenAI-ready) is what turns a clever demo into something a compliance officer would actually sign off on.",
   },
   features: [
     {
@@ -56,7 +56,7 @@ const project: ProjectData = {
       icon: <Layers size={20} />,
       title: "Provider-Portable & Resumable",
       description:
-        "Swap providers (mock | ollama | azure) with no graph changes. A stateless graph over a pluggable checkpointer (InMemory | Postgres) lets any replica resume any paused run.",
+        "Swap providers (mock | ollama, Azure OpenAI-ready) with no graph changes. A stateless graph over a pluggable checkpointer (InMemory | Postgres) lets any replica resume any paused run.",
     },
     {
       icon: <Activity size={20} />,
@@ -67,14 +67,14 @@ const project: ProjectData = {
   ],
   metrics: [
     { value: "78%", label: "Hidden Concentration Found" },
-    { value: "3", label: "Swappable Providers" },
+    { value: "3", label: "Provider Clients" },
     { value: "HITL", label: "Governance Gate" },
     { value: "Audit", label: "Tamper-Evident" },
   ],
   techStack: [
     "Python",
     "LangGraph",
-    "Azure OpenAI",
+    "Azure OpenAI-ready",
     "networkx (GraphRAG)",
     "FastAPI",
     "Server-Sent Events",

@@ -32,13 +32,13 @@ const project: ProjectData = {
       icon: <Zap size={20} />,
       title: "Semantic Caching",
       description:
-        "Redis cosine similarity at 0.95 threshold. Catches rephrased queries without exact match. 20-40% cache hit rates reduce costs and latency dramatically.",
+        "Redis cosine similarity over Ollama embeddings at a 0.95 threshold. Catches rephrased queries without exact match, for non-streaming requests.",
     },
     {
       icon: <Shield size={20} />,
       title: "Circuit Breakers",
       description:
-        "Per-provider state machine with automatic failover. When a provider goes down, traffic routes to alternatives with exponential backoff. Zero downtime routing.",
+        "Per-provider state machine with provider fallback. A provider whose breaker is open is skipped among the fallbacks, so requests move on to an alternative.",
     },
     {
       icon: <DollarSign size={20} />,
@@ -54,15 +54,15 @@ const project: ProjectData = {
     },
     {
       icon: <Gauge size={20} />,
-      title: "Full Observability",
+      title: "Metrics & Dashboards",
       description:
-        "Prometheus metrics + Grafana dashboards. 7-page dashboard with real-time latency charts, provider health, cache stats, and budget usage.",
+        "Prometheus metrics + a Grafana dashboard. 7-page dashboard with latency charts, provider health, cache stats, and budget usage.",
     },
   ],
   metrics: [
     { value: "111", label: "Tests Passing" },
     { value: "5", label: "LLM Providers" },
-    { value: "20-40%", label: "Cache Hit Rate" },
+    { value: "Semantic", label: "Response Caching" },
     { value: "7", label: "Dashboard Pages" },
   ],
   techStack: [

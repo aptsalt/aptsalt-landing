@@ -7,7 +7,7 @@ import type { ProjectData } from "../../components/project-layout";
 const project: ProjectData = {
   slug: "nosce",
   name: "Nosce",
-  tagline: "γνῶθι σεαυτόν — Know thyself. An AI system that builds a knowledge graph of you, surfacing patterns you can't see alone.",
+  tagline: "γνῶθι σεαυτόν — Know thyself. Then learn anything through your world, with an analogy engine that explains new ideas in terms you already know.",
   accentClass: "accent-cyan",
   accentColor: "#06B6D4",
   heroImage: "/aptsalt-landing/images/nosce-hero.jpg",
@@ -15,65 +15,62 @@ const project: ProjectData = {
   narrative: {
     hook: "The ancient Greeks carved it above the Oracle at Delphi. Two thousand years later, we still don't have good tools for it.",
     problem:
-      "We generate terabytes of digital exhaust — notes, conversations, decisions, projects — but none of it connects. Your journal doesn't talk to your bookmarks. Your meeting notes don't link to your research. The patterns in your thinking are invisible to you because no tool models you as a graph.",
+      "Most explanations are written for nobody in particular. The same paragraph is handed to a nurse, a chef and an accountant, and each has to do the translation work alone. New ideas stick when they attach to something you already understand, and a generic textbook has no idea what that is.",
     approach:
-      "Nosce ingests your digital footprint and builds a living knowledge graph. It identifies recurring themes, maps conceptual connections, tracks how your thinking evolves over time, and surfaces blind spots. It's not a note-taking app — it's a mirror that shows you your own cognitive patterns.",
+      "Nosce starts with you: what you already know and the world you work in. When you ask about a new concept, its analogy engine explains it through that world, so the unfamiliar arrives in familiar terms. Spaced repetition is there at the API level for coming back to what you learned.",
     insight:
-      "Self-knowledge isn't about storing more information — it's about seeing the connections between what you already know. When your ideas, interests, and decisions are modeled as a graph, emergent patterns become visible: which topics you avoid, which assumptions you never question, which threads of thought keep appearing across years of unrelated work.",
+      "Self-knowledge turns out to be a learning tool. The same concept needs a different door for different people, and the best one is usually built from things they already know well. Personalizing the analogy matters more than polishing one explanation for everyone.",
   },
   features: [
     {
       icon: <Network size={20} />,
-      title: "Personal Knowledge Graph",
+      title: "Analogy Engine",
       description:
-        "Entities, relationships, and observations modeled as a living graph. Your ideas aren't files — they're nodes in a network of meaning that grows with you.",
+        "The core of the product: a new concept goes in, and an explanation comes back built as an analogy to something you already understand.",
     },
     {
       icon: <Search size={20} />,
-      title: "Pattern Discovery",
+      title: "Your World as the Lens",
       description:
-        "AI-powered analysis surfaces recurring themes, conceptual clusters, and evolution of thought across time. See what your conscious mind misses.",
+        "Learn anything through your world. The things you already know become the reference points for the things you don't.",
     },
     {
       icon: <BarChart3 size={20} />,
-      title: "Cognitive Analytics",
+      title: "Personalized Explanations",
       description:
-        "Track how your interests shift, which ideas persist, and where your thinking has gaps. Quantified self-reflection backed by graph metrics.",
+        "Two people asking about the same idea can get two different analogies, because the explanation is written for the person asking.",
     },
     {
       icon: <Lightbulb size={20} />,
-      title: "Insight Generation",
+      title: "Cross-Domain Bridges",
       description:
-        "Semantic similarity and graph traversal connect ideas across domains. Yesterday's research note links to a conversation from three months ago.",
+        "An analogy is a bridge between domains: it carries the structure of a familiar idea over to an unfamiliar one.",
     },
     {
       icon: <BookOpen size={20} />,
-      title: "Multi-Source Ingestion",
+      title: "Learn Anything",
       description:
-        "Notes, bookmarks, highlights, conversations, journal entries. Nosce meets your data where it lives and unifies it into one coherent model.",
+        "Not tied to one subject. Bring the concept you are stuck on and get it explained from where you stand.",
     },
     {
       icon: <Sparkles size={20} />,
-      title: "Temporal Awareness",
+      title: "Spaced Repetition (API)",
       description:
-        "Your knowledge graph isn't static. Nosce tracks when ideas emerge, evolve, and fade — giving you a timeline of your own intellectual development.",
+        "Review scheduling with spaced repetition is available through the API, so what you learn can come back before it fades.",
     },
   ],
   metrics: [
-    { value: "∞", label: "Graph Depth" },
-    { value: "NLP", label: "Entity Extraction" },
-    { value: "Live", label: "Pattern Detection" },
-    { value: "Yours", label: "Data Ownership" },
+    { value: "Yours", label: "World as the Lens" },
+    { value: "Analogy", label: "Core Engine" },
+    { value: "Personal", label: "Explanations" },
+    { value: "API", label: "Spaced Repetition" },
   ],
   techStack: [
-    "Knowledge Graphs",
-    "NLP",
-    "Entity Extraction",
-    "Semantic Similarity",
-    "Graph Analytics",
-    "Vector Embeddings",
-    "Temporal Modeling",
-    "Python",
+    "Analogy Engine",
+    "Personalization",
+    "Spaced Repetition API",
+    "Next.js",
+    "TypeScript",
   ],
   githubUrl: "https://github.com/aptsalt/nosce",
 };
