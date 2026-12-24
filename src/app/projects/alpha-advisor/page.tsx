@@ -23,9 +23,9 @@ const project: ProjectData = {
     problem:
       "Advisory copilots fail in two ways. They retrieve plausible-but-shallow context and miss the risk that actually matters, and they auto-generate client-facing language with no governance gate and no defensible trail. A vector store will happily surface the right-sounding paragraph while completely missing that a portfolio's true exposure is hidden three hops away across issuers and sectors. And when a regulator asks 'who approved this, and on what basis?', a black-box generation has no answer.",
     approach:
-      "I built a stateful LangGraph loop: plan, then retrieve across both a vector store and a knowledge graph, grade the retrieval and rewrite-and-retry if it's thin, pull live market context, run a compliance pass, and draft with citations. Before anything finalizes, the graph hits a LangGraph interrupt() — a real human-in-the-loop gate — and resumes only on an explicit Command(resume) decision. Every node writes to a tamper-evident, hash-chained audit log. The graph is stateless over a pluggable checkpointer (InMemory or Postgres), so any replica can resume any paused run.",
+      "I built a stateful LangGraph loop: plan, then retrieve across both a vector store and a knowledge graph, grade the retrieval and rewrite-and-retry if it's thin, pull live market context, run a compliance pass, and draft with citations. Before anything finalizes, the graph hits a LangGraph interrupt() — a real human-in-the-loop gate — and resumes only on an explicit Command(resume) decision. Every node writes to a SHA-256 hash-chained audit log. The graph is stateless over a pluggable checkpointer (InMemory or Postgres), so any replica can resume any paused run.",
     insight:
-      "The knowledge graph earned its place by finding what vectors couldn't: traversing client → holding → issuer → sector surfaced 78% multi-hop issuer concentration that semantic search never connected. The deeper lesson is that the human gate isn't a bottleneck to optimize away — it's the product. Making the interrupt durable, the audit hash-chained, and the providers swappable (mock | ollama, Azure OpenAI-ready) is what turns a clever demo into something a compliance officer would actually sign off on.",
+      "The knowledge graph earned its place by finding what vectors couldn't: traversing client → holding → issuer → sector surfaced a 78% multi-hop issuer concentration in the synthetic demo portfolio that semantic search never connected. The deeper lesson is that the human gate isn't a bottleneck to optimize away — it's the product. Making the interrupt durable, the audit hash-chained, and the providers swappable (mock | ollama, Azure OpenAI-ready) is what turns a clever demo into something a compliance officer would actually sign off on.",
   },
   features: [
     {
@@ -48,9 +48,9 @@ const project: ProjectData = {
     },
     {
       icon: <ShieldCheck size={20} />,
-      title: "Tamper-Evident Audit Trail",
+      title: "Hash-Chained Audit Trail",
       description:
-        "Every node appends to a hash-chained audit log, so the full reasoning and approval path is reconstructable and any after-the-fact edit is detectable.",
+        "Every node appends to a SHA-256 hash-chained log, so the reasoning and approval path is reconstructable and the chain can be verified.",
     },
     {
       icon: <Layers size={20} />,
@@ -66,10 +66,10 @@ const project: ProjectData = {
     },
   ],
   metrics: [
-    { value: "78%", label: "Hidden Concentration Found" },
+    { value: "78%", label: "Concentration (Demo Data)" },
     { value: "3", label: "Provider Clients" },
     { value: "HITL", label: "Governance Gate" },
-    { value: "Audit", label: "Tamper-Evident" },
+    { value: "SHA-256", label: "Hash-Chained Audit" },
   ],
   techStack: [
     "Python",

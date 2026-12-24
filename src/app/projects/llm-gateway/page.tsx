@@ -38,7 +38,7 @@ const project: ProjectData = {
       icon: <Shield size={20} />,
       title: "Circuit Breakers",
       description:
-        "Per-provider state machine with provider fallback. A provider whose breaker is open is skipped among the fallbacks, so requests move on to an alternative.",
+        "Per-provider state machine with circuit-breaker failover. When a provider's breaker is open it is skipped, even as the primary, and the request goes to another provider.",
     },
     {
       icon: <DollarSign size={20} />,
@@ -60,7 +60,7 @@ const project: ProjectData = {
     },
   ],
   metrics: [
-    { value: "111", label: "Tests Passing" },
+    { value: "137", label: "Tests Passing" },
     { value: "5", label: "LLM Providers" },
     { value: "Semantic", label: "Response Caching" },
     { value: "7", label: "Dashboard Pages" },

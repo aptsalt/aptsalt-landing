@@ -7,73 +7,73 @@ import type { ProjectData } from "../../components/project-layout";
 const project: ProjectData = {
   slug: "mole-world-dashboard",
   name: "Mole World Dashboard",
-  tagline: "216 Claude sessions orchestrated into a film production studio — 3D globe, real-time analytics, and AI pipeline management.",
+  tagline: "216+ Claude sessions built a film production studio — a dashboard for AI content pipelines, from WhatsApp message to finished clip.",
   accentClass: "accent-pink",
   accentColor: "#EC4899",
   heroImage: "/aptsalt-landing/images/mole-world-dashboard-hero.jpg",
   architectureDiagram: "/aptsalt-landing/images/diagrams/mole-world-dashboard.png",
   narrative: {
-    hook: "216 Claude sessions made a film production studio.",
+    hook: "216+ Claude sessions made a film production studio.",
     problem:
-      "Producing an animated film with AI means coordinating hundreds of Claude sessions — characters, scenes, dialogue, music, art direction. Without a dashboard, you're flying blind through a creative tornado. Sessions overlap, context gets lost, and no one knows which pipeline stage each asset is in.",
+      "Producing films with AI means juggling prompts, images, videos, narration and compositing across many tools. Without a dashboard, you're flying blind through a creative tornado. Jobs overlap, context gets lost, and no one knows where each asset is.",
     approach:
-      "Built a full production dashboard: a 3D globe visualizing session activity worldwide, real-time analytics on token usage and costs, a 12-stage film pipeline tracker, and Supabase-backed auth with role-based access. Every session is tracked, every asset is categorized, and the entire production state is visible at a glance.",
+      "Built a production dashboard over a file-based pipeline: WhatsApp messages become jobs that workers process, job state lives in JSON files, and Next.js API routes read them and stream status to the browser over Server-Sent Events. It covers the queue, storyboard, clips and composing, a voice lab, research and analytics. The pipeline workers live in a separate private repo; without them the dashboard shows demo data.",
     insight:
-      "The magic wasn't the 3D globe or the analytics — it was making the invisible visible. When you can see 216 sessions mapped across a timeline, patterns emerge: which creative decisions clustered together, where bottlenecks formed, and how the story evolved through iteration. The dashboard became the production's memory.",
+      "The magic wasn't any single screen — it was making the invisible visible. When every job has a status you can watch, you see where the bottlenecks are and what needs a retry. Plain JSON files were enough to connect the pipeline to the dashboard. The dashboard became the production's memory.",
   },
   features: [
     {
       icon: <Globe2 size={20} />,
-      title: "3D Globe Visualization",
+      title: "Production Queue",
       description:
-        "Three.js-powered globe showing session activity with real-time data points, orbital controls, and animated connections between related sessions.",
+        "Queue and production views show each job as it moves through the pipeline, with a queue editor for what runs next.",
     },
     {
       icon: <BarChart3 size={20} />,
-      title: "Session Analytics",
+      title: "Content Analytics",
       description:
-        "Token usage, cost tracking, session duration heatmaps, and trend analysis across all 216 Claude sessions with filterable views.",
+        "Performance insights across the content pipeline, charted with Recharts.",
     },
     {
       icon: <Film size={20} />,
-      title: "Film Pipeline Tracker",
+      title: "Storyboard & Compose",
       description:
-        "12-stage pipeline from concept to final render. Each asset tracked through storyboard, dialogue, animation, music, and post-production stages.",
+        "Storyboard view, clip browser and a timeline composition editor for assembling finished shots.",
     },
     {
       icon: <Lock size={20} />,
-      title: "Auth & Role-Based Access",
+      title: "Voice Lab",
       description:
-        "Supabase auth with admin, editor, and viewer roles. Row-level security ensures each team member sees only what they need.",
+        "A voice library for playing reference clips and marking voices to keep or replace.",
     },
     {
       icon: <Radio size={20} />,
-      title: "Real-Time Updates",
+      title: "Live Status Stream",
       description:
-        "Supabase Realtime subscriptions push session updates, pipeline changes, and analytics refreshes to all connected clients instantly.",
+        "A Server-Sent Events route pushes job status changes to the browser as the workers update the JSON files.",
     },
     {
       icon: <MapPin size={20} />,
-      title: "Asset Tracker",
+      title: "Demo Mode",
       description:
-        "Every character, scene, and audio asset cataloged with metadata, version history, and pipeline stage. Nothing gets lost in production.",
+        "The GitHub Pages build drops the API routes and serves demo JSON, so anyone can look around without the pipeline.",
     },
   ],
   metrics: [
-    { value: "216", label: "Claude Sessions" },
-    { value: "3D", label: "Globe Visualization" },
-    { value: "Real-time", label: "Live Updates" },
-    { value: "12", label: "Pipeline Stages" },
+    { value: "216+", label: "Claude Sessions" },
+    { value: "43", label: "API Routes" },
+    { value: "SSE", label: "Live Updates" },
+    { value: "28", label: "Page Routes" },
   ],
   techStack: [
-    "Next.js 15",
-    "Three.js",
-    "React Three Fiber",
-    "Supabase",
+    "Next.js 16",
+    "React 19",
     "TypeScript",
     "Tailwind CSS",
     "Zustand",
-    "Supabase Realtime",
+    "Recharts",
+    "Server-Sent Events",
+    "JSON Job Files",
   ],
   githubUrl: "https://github.com/aptsalt/mole-world-dashboard",
 };

@@ -15,13 +15,13 @@ const project: ProjectData = {
   slug: "beacon",
   name: "Beacon",
   tagline:
-    "An agentic RAG workspace in about 74 KB gzipped — grounded, verifiable citations and human-approved actions, with no UI, markdown or streaming libraries. Built for air-gapped enterprise where every npm dependency is a liability.",
+    "An agentic RAG workspace in about 74 KB gzipped — grounded, verifiable citations and human-approved actions, with no UI, markdown or streaming libraries. Built as if every npm dependency is a liability someone has to audit.",
   accentClass: "accent-amber",
   accentColor: "#f59e0b",
   narrative: {
-    hook: "In an air-gapped enterprise, every dependency you ship is a dependency someone has to audit.",
+    hook: "In a locked-down enterprise, every dependency you ship is a dependency someone has to audit.",
     problem:
-      "Agentic copilots in regulated environments live or die on two things: can you trust what the model says, and can you trust what it does. A hallucinated citation is a compliance incident. An unapproved action is a breach. And the typical answer — pulling in a streaming library, a markdown renderer, a UI framework — is exactly the wrong move when the deployment target is air-gapped and every transitive package is a supply-chain question someone has to answer.",
+      "Agentic copilots in regulated environments live or die on two things: can you trust what the model says, and can you trust what it does. A hallucinated citation is a compliance incident. An unapproved action is a breach. And the typical answer — pulling in a streaming library, a markdown renderer, a UI framework — is exactly the wrong move when the deployment target is locked down and every transitive package is a supply-chain question someone has to answer.",
     approach:
       "Beacon is a homage to Cohere's North — an agentic RAG workspace with grounded citations, human-in-the-loop action approval, and span-level feedback. The front end ships zero runtime UI, markdown, or streaming libraries. The SSE reader is hand-built over fetch, the citation renderer is bespoke, and there's a mini-markdown parser written from scratch. Cohere v2 (Command for generation, Embed for retrieval, Rerank for relevance) drives the backend over FastAPI, streaming ten typed event kinds to a React 19 client.",
     insight:

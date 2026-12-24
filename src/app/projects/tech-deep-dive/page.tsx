@@ -17,62 +17,61 @@ const project: ProjectData = {
     problem:
       "The tech industry has a depth problem. Developers know the API but not the protocol. They use the framework but can't explain the runtime. Blog posts skim the surface, tutorials copy-paste solutions, and Stack Overflow answers solve symptoms. Real understanding requires going deep — repeatedly.",
     approach:
-      "Built an interactive knowledge base covering 51 technologies across 8 projects, organized into 6 categories: Systems, ML/AI, Web, Data, Infrastructure, and Security. Each article is a full technical exploration — not a tutorial, but an investigation. MDX-powered with live code playgrounds, progress tracking, and spaced-repetition cues.",
+      "Built a static knowledge base from TypeScript data files: 67 write-ups covering 51 distinct technologies and concepts across 8 of my projects. Each project has an overview with core concepts, its architecture and CI/CD, design patterns, and technology deep dives that go from a plain-language explanation to code and trade-offs.",
     insight:
-      "Knowledge compounds, but only if you revisit it. The progress tracking isn't a gamification trick — it's the core feature. When you can see which deep-dives you've completed and which need review, learning becomes systematic instead of scattered. 51 technologies is a curriculum, not a blog.",
+      "Knowledge compounds, but only if you write it down where the work happened. Tying every technology to a project I built keeps the explanations honest: why it was chosen, what it costs, and what I could have used instead. 51 technologies is a curriculum, not a blog.",
   },
   features: [
     {
       icon: <BookOpen size={20} />,
-      title: "6 Knowledge Categories",
+      title: "8 Projects",
       description:
-        "Systems, ML/AI, Web, Data, Infrastructure, Security. Each category is a learning path with ordered deep-dives building on previous concepts.",
+        "Write-ups are organized by the project that uses them, from LLM Gateway and RAG Eval Engine to the WebGL library.",
     },
     {
       icon: <BarChart3 size={20} />,
-      title: "Progress Tracking",
+      title: "67 Write-Ups",
       description:
-        "Track completion across all deep-dives with visual progress bars, last-visited timestamps, and spaced-repetition review reminders.",
+        "67 technology write-ups covering 51 distinct technologies and concepts.",
     },
     {
       icon: <Layers size={20} />,
-      title: "Interactive Visualizations",
+      title: "Architecture & Design Patterns",
       description:
-        "Complex concepts explained with interactive diagrams — data flow visualizations, architecture diagrams, and algorithm step-throughs.",
+        "Each project gets its overview, core concepts, architecture, CI/CD and design patterns.",
     },
     {
       icon: <Search size={20} />,
-      title: "Full-Text Search",
+      title: "Layered Explanations",
       description:
-        "Search across all deep-dives instantly. Fuzzy matching, tag filtering, and category scoping help you find exactly what you need.",
+        "Each technology starts with an ELI10 and an analogy, then its origin story and how it works.",
     },
     {
       icon: <FileText size={20} />,
-      title: "MDX Content Engine",
+      title: "Typed Content",
       description:
-        "Rich content with embedded React components, syntax-highlighted code blocks, and custom callouts. Technical writing that breathes.",
+        "Content lives in TypeScript data files and is built into a Next.js static export.",
     },
     {
       icon: <Code2 size={20} />,
-      title: "Code Playground",
+      title: "Code & Trade-Offs",
       description:
-        "Live code execution for JavaScript, TypeScript, and Python examples. Edit, run, and experiment without leaving the article.",
+        "Code examples, pros and cons, alternatives and further reading for every technology.",
     },
   ],
   metrics: [
     { value: "51", label: "Technologies" },
-    { value: "6", label: "Categories" },
-    { value: "Interactive", label: "Visualizations" },
-    { value: "Searchable", label: "Full Corpus" },
+    { value: "8", label: "Projects" },
+    { value: "67", label: "Write-Ups" },
+    { value: "Static", label: "Next.js Export" },
   ],
   techStack: [
-    "Next.js 15",
-    "MDX",
+    "Next.js 16",
+    "React 19",
     "TypeScript",
     "Tailwind CSS",
-    "Prism.js",
-    "React",
-    "Fuse.js",
+    "shadcn/ui",
+    "Static Export",
   ],
   githubUrl: "https://github.com/aptsalt/tech-deep-dive",
 };

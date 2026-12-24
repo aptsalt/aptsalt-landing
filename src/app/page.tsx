@@ -202,7 +202,7 @@ const clusters: Cluster[] = [
       {
         slug: "llm-gateway",
         name: "LLM Gateway",
-        tagline: "One OpenAI-compatible API across five providers — cost-routing, semantic caching, and circuit breakers with provider fallback, plus Prometheus metrics and a Grafana dashboard.",
+        tagline: "One OpenAI-compatible API across five providers — cost-routing, semantic caching, and circuit-breaker failover, plus Prometheus metrics and a Grafana dashboard.",
         accent: "#3B82F6",
         icon: <Route size={20} />,
         tags: ["Hono", "Redis", "Semantic Cache", "5 Providers"],
@@ -214,7 +214,7 @@ const clusters: Cluster[] = [
         tagline: "A RAG pipeline with evaluation baked in — hybrid BM25 + dense via RRF, adaptive retrieval, and 4 LLM-judged metrics plus 1 heuristic so quality regressions show up.",
         accent: "#10B981",
         icon: <BarChart3 size={20} />,
-        tags: ["Qdrant", "RRF", "LLM-as-Judge", "68 Tests"],
+        tags: ["Qdrant", "RRF", "LLM-as-Judge", "88 Tests"],
         github: gh("rag-eval-engine"),
       },
       {
@@ -277,10 +277,10 @@ const clusters: Cluster[] = [
       {
         slug: "claude-dashboard",
         name: "Claude Dashboard",
-        tagline: "Real-time monitoring for the Claude Code ecosystem — see everything, miss nothing.",
+        tagline: "Live monitoring for the Claude Code ecosystem — see everything, miss nothing.",
         accent: "#84CC16",
         icon: <Activity size={20} />,
-        tags: ["WebSocket", "Canvas 3D", "Real-time"],
+        tags: ["Hooks", "Canvas", "Polling"],
         github: gh("claude-dashboard"),
       },
       {
@@ -298,7 +298,7 @@ const clusters: Cluster[] = [
         tagline: "Deep technical breakdowns of the projects and the technologies behind them — because understanding compounds.",
         accent: "#F59E0B",
         icon: <BookOpen size={20} />,
-        tags: ["MDX", "50+ Technologies", "Interactive"],
+        tags: ["TypeScript", "50+ Technologies", "Static Export"],
         github: gh("tech-deep-dive"),
       },
     ],
@@ -337,7 +337,7 @@ const clusters: Cluster[] = [
       {
         slug: "beacon",
         name: "Beacon",
-        tagline: "A 74 KB agentic workspace with no UI, markdown or streaming libraries — grounded citations, human-approved actions, span feedback. Built for air-gapped enterprise.",
+        tagline: "A 74 KB agentic workspace with no UI, markdown or streaming libraries — grounded citations, human-approved actions, span feedback. Built for dependency-conscious enterprise.",
         accent: "#f59e0b",
         icon: <Search size={20} />,
         tags: ["React 19", "Cohere v2", "SSE", "74 KB"],
@@ -428,10 +428,10 @@ const clusters: Cluster[] = [
       {
         slug: "animated-webgl-library",
         name: "Animated WebGL Library",
-        tagline: "86+ standalone WebGL/Canvas visualizations — no build step, three.js from a CDN. Pure browser craft.",
+        tagline: "130 standalone WebGL visualization pages — no build step, three.js from a CDN. Pure browser craft.",
         accent: "#6366F1",
         icon: <Sparkles size={20} />,
-        tags: ["WebGL", "GLSL", "Canvas", "No Build"],
+        tags: ["WebGL", "GLSL", "Three.js", "No Build"],
         github: gh("animated-webgl-library"),
         live: "https://aptsalt.github.io/animated-webgl-library/",
       },
@@ -441,7 +441,7 @@ const clusters: Cluster[] = [
         tagline: "216 Claude sessions became a film-production studio — real-time pipeline monitoring, storyboard viewer, and a voice lab.",
         accent: "#EC4899",
         icon: <Globe2 size={20} />,
-        tags: ["Three.js", "Supabase", "Real-time"],
+        tags: ["Next.js", "SSE", "JSON Jobs"],
         github: gh("mole-world-dashboard"),
       },
       {

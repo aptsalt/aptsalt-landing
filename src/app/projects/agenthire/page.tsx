@@ -19,7 +19,7 @@ const project: ProjectData = {
     approach:
       "AgentHire splits the work across five specialized agents: a Profile Analyst, Market Researcher, Match Scorer, Resume Tailor, and Interview Coach. Each has a focused role and returns structured JSON. The web app runs the five as local Ollama calls in a fixed order. They also exist as MCP servers that call Claude, and there is a LangGraph graph that does not call those servers yet.",
     insight:
-      "The key wasn't making one agent smarter — it was making five agents specialized. A Market Researcher that only finds jobs produces better results than a general-purpose agent asked to do everything. A fixed order keeps the handoffs predictable, Zustand manages the reactive state, and SSE streams every token to the UI in real-time. The swarm is greater than its parts.",
+      "The key wasn't making one agent smarter — it was making five agents specialized. A Market Researcher that only suggests job ideas produces better results than a general-purpose agent asked to do everything. A fixed order keeps the handoffs predictable, Zustand manages the reactive state, and SSE streams every token to the UI in real-time. The swarm is greater than its parts.",
   },
   features: [
     {
