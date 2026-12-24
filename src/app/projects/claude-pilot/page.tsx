@@ -7,73 +7,73 @@ import type { ProjectData } from "../../components/project-layout";
 const project: ProjectData = {
   slug: "claude-pilot",
   name: "Claude Pilot",
-  tagline: "An autonomous development copilot that doesn't just suggest code — it orchestrates entire engineering workflows through Claude and MCP.",
+  tagline: "Mission control for Claude Code — a dashboard for live activity, token costs, agents and handoffs, run from source.",
   accentClass: "accent-orange",
   accentColor: "#F97316",
   heroImage: "/aptsalt-landing/images/claude-pilot-hero.jpg",
   architectureDiagram: "/aptsalt-landing/images/diagrams/claude-pilot.png",
   narrative: {
-    hook: "What if your IDE didn't just autocomplete — what if it thought?",
+    hook: "Your coding agent is busy. Do you know with what?",
     problem:
-      "Copilots today are glorified autocomplete. They see one file, suggest one line, and move on. They don't understand your project architecture, your testing patterns, your deployment pipeline. They can't reason about the relationship between a failing test and a database migration three files away.",
+      "A coding agent reads files, runs commands and spends tokens faster than you can follow in a terminal. Which tools did it call, what did the session cost, which agents and MCP servers are switched on, where did a handoff stall? Without a dashboard those answers are scattered across log files.",
     approach:
-      "Claude Pilot connects Claude's reasoning capabilities with Model Context Protocol servers to build a copilot that understands your entire development context. It reads your codebase, understands your patterns, runs your tests, and orchestrates multi-step engineering tasks autonomously — from bug triage to feature implementation.",
+      "Claude Pilot installs hook scripts into Claude Code that send events to Next.js API routes. They are stored in SQLite and streamed to the dashboard over Server-Sent Events, with views for sessions, projects and costs, agents, MCP servers, hooks and alerts. It runs from source: clone, build and start it locally.",
     insight:
-      "The breakthrough isn't smarter autocomplete — it's giving an LLM agency over your development tools. When Claude can read files, run tests, check git history, and query databases through MCP, it stops being a text generator and becomes an engineering partner. The protocol is the product.",
+      "You can only steer what you can see. Once every tool call leaves a receipt, a session stops being a scroll of terminal output and becomes something you can replay, price and hand off. The dashboard watches and organizes the work; Claude Code still does it.",
   },
   features: [
     {
       icon: <Compass size={20} />,
-      title: "Autonomous Orchestration",
+      title: "Live Activity Tracking",
       description:
-        "Multi-step task execution — Claude plans, executes, validates, and iterates. Not a chatbot. An autonomous engineering agent that drives workflows end-to-end.",
+        "Hook scripts report tool calls, session starts and ends, and errors. Events appear in the dashboard over Server-Sent Events.",
     },
     {
       icon: <Workflow size={20} />,
-      title: "MCP Integration",
+      title: "MCP Server",
       description:
-        "Deep Model Context Protocol integration gives Claude real tool access — file systems, git, databases, test runners, deployment pipelines. Context without copy-paste.",
+        "An MCP server with 6 tools lets Claude Code query the dashboard itself: stats, events, agents, MCP servers, tool stats and receipts.",
     },
     {
       icon: <Terminal size={20} />,
-      title: "Development Workflows",
+      title: "Handoff Pipeline",
       description:
-        "Pre-built workflows for common tasks: bug investigation, feature scaffolding, code review, refactoring. Each one is a structured multi-agent pipeline.",
+        "A typed Task, Claim, Act, Receipt, Verify pipeline with PLAN, ACT and VERIFY phase gates for coordinating work between agents.",
     },
     {
       icon: <Brain size={20} />,
-      title: "Context-Aware Reasoning",
+      title: "Sessions & Costs",
       description:
-        "Understands your project structure, coding conventions, test patterns, and architectural decisions. Every suggestion is grounded in your actual codebase.",
+        "Session replay with a tool call timeline and cost per step, plus per-project cost tracking read from local Claude Code data.",
     },
     {
       icon: <Shield size={20} />,
-      title: "Safety-First Execution",
+      title: "Alerts & Webhooks",
       description:
-        "Every action is reversible. Git-backed checkpoints, dry-run mode, human-in-the-loop for destructive operations. Trust through transparency.",
+        "Configurable rules for cost thresholds, error spikes and long sessions, with browser notifications and Slack or Discord webhooks.",
     },
     {
       icon: <Layers size={20} />,
-      title: "Extensible Architecture",
+      title: "Manage From the UI",
       description:
-        "Plugin-based tool system. Add new MCP servers, custom workflows, and specialized agents. The framework adapts to your stack, not the other way around.",
+        "Activate agents, toggle MCP servers and build Claude Code hooks from templates or from scratch.",
     },
   ],
   metrics: [
-    { value: "MCP", label: "Protocol-Native" },
-    { value: "Multi", label: "Agent Pipeline" },
-    { value: "100%", label: "Reversible Actions" },
-    { value: "0", label: "Copy-Paste Context" },
+    { value: "13", label: "Dashboard Views" },
+    { value: "7", label: "Hook Scripts" },
+    { value: "317", label: "Tests" },
+    { value: "SQLite", label: "Local Storage" },
   ],
   techStack: [
     "TypeScript",
-    "Claude API",
+    "Next.js 16",
+    "Claude Code Hooks",
     "Model Context Protocol",
     "Node.js",
-    "Git Integration",
-    "AST Parsing",
-    "Streaming SSE",
-    "Zod",
+    "SQLite",
+    "Server-Sent Events",
+    "Vitest",
   ],
   githubUrl: "https://github.com/aptsalt/claude-pilot",
 };

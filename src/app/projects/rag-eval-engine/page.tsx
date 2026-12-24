@@ -7,7 +7,7 @@ import type { ProjectData } from "../../components/project-layout";
 const project: ProjectData = {
   slug: "rag-eval-engine",
   name: "RAG Eval Engine",
-  tagline: "Most RAG systems guess if they're working. This one measures. Non-streamed queries are scored for faithfulness, relevance, and hallucination rate.",
+  tagline: "Most RAG systems guess if they're working. This one measures. Generated answers are scored for faithfulness and relevance, streamed or not.",
   accentClass: "accent-emerald",
   accentColor: "#10B981",
   heroImage: "/aptsalt-landing/images/rag-eval-engine-hero.jpg",
@@ -17,7 +17,7 @@ const project: ProjectData = {
     problem:
       "RAG is everywhere now. Every startup has a 'chat with your docs' feature. But almost none of them can answer a simple question: is the retrieval actually good? When your system hallucinates, how do you know? When relevance degrades after ingesting 10,000 more documents, who notices?",
     approach:
-      "Non-streamed queries run through an evaluation pipeline. Faithfulness, relevance, hallucination rate, and context recall are scored by an LLM judge, and context precision by a word-overlap heuristic. The system doesn't just retrieve — it shows how far each answer can be trusted.",
+      "Every generated answer, streamed or not, is judged by an LLM for faithfulness and relevance, then logged and cached. Batch test sets run all five metrics: faithfulness, relevance, hallucination rate and context recall by LLM judge, and context precision by a word-overlap heuristic. The system doesn't just retrieve — it shows how far each answer can be trusted.",
     insight:
       "The FACT pattern — Fetch, Assess, Cache, Track — turns evaluation from an afterthought into infrastructure. Semantic caching with a 0.95 similarity threshold catches rephrased queries. Adaptive retrieval auto-tunes the BM25/vector alpha and top-k based on historical scores. The system literally gets better the more you use it.",
   },
@@ -32,7 +32,7 @@ const project: ProjectData = {
       icon: <BarChart3 size={20} />,
       title: "5-Metric Evaluation",
       description:
-        "Faithfulness, relevance, hallucination rate, and context recall judged by an LLM, plus context precision from a word-overlap heuristic.",
+        "Live queries are scored for faithfulness and relevance. Batch test sets add hallucination rate, context recall (with ground truth) and a word-overlap context precision.",
     },
     {
       icon: <Zap size={20} />,
@@ -60,7 +60,7 @@ const project: ProjectData = {
     },
   ],
   metrics: [
-    { value: "68", label: "Tests Passing" },
+    { value: "88", label: "Tests Passing" },
     { value: "5", label: "Eval Metrics" },
     { value: "RRF", label: "Hybrid Fusion" },
     { value: "6", label: "Dashboard Pages" },

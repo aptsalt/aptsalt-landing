@@ -38,7 +38,7 @@ const project: ProjectData = {
       icon: <Layers size={20} />,
       title: "QLoRA Fine-Tuning",
       description:
-        "LoRA r=32 fine-tuning scripts for scraped design system data; the recorded run used a 7B model. Training loss: 2.85 → 0.42 (85% reduction over 3 epochs). Adapter deploys directly to Ollama.",
+        "LoRA fine-tuning scripts for scraped design system data. The recorded run used a 7B model at r=16: train loss 0.891 → 0.164 over 3 epochs. The adapter merges into an Ollama model.",
     },
     {
       icon: <Building2 size={20} />,
@@ -61,9 +61,9 @@ const project: ProjectData = {
   ],
   metrics: [
     { value: "2", label: "Local Models" },
-    { value: "85%", label: "Loss Reduction" },
+    { value: "81.6%", label: "Train Loss Drop (7B)" },
     { value: "10.5GB", label: "Total VRAM" },
-    { value: "~35%", label: "Cache Hit Rate" },
+    { value: "7B", label: "Recorded Fine-Tune" },
   ],
   techStack: [
     "Python 3.11",

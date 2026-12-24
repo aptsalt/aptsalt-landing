@@ -17,62 +17,62 @@ const project: ProjectData = {
     problem:
       "Prompt engineering is a buzzword. Context engineering is a discipline. Most AI education teaches you to write clever prompts — but production AI systems fail because of bad context management, not bad prompts. Missing retrieval, overloaded windows, lost instructions, hallucinated tool calls — these are context problems, not prompt problems.",
     approach:
-      "Built 6 structured academies covering the full context engineering stack: Foundation (how context windows work), Retrieval (RAG and search), Memory (conversation and knowledge management), Tools (function calling and MCP), Orchestration (multi-agent systems), and Evaluation (measuring what matters). 70+ interactive modules with exercises, sandboxes, and real-world case studies.",
+      "Built 6 academies as one static site: Context Engineering, Agent Observability, LLM Evals, Agentic RAG, Multi-Agent, and Tool Use & MCP. 74 chapters with bad-versus-good code examples, anti-patterns, best-practice checklists and curated resources, plus playgrounds where you toggle context components and watch a quality score move.",
     insight:
-      "The best teaching tool turned out to be failure. Each module includes a 'context failure' exercise where you deliberately break an AI system by mismanaging its context — then fix it. When you see a $50 API call fail because the context window overflowed, you learn context budgeting faster than any lecture could teach.",
+      "The best teaching tool turned out to be contrast. In the playgrounds you switch context components on and off and watch the quality score change, and the chapters put bad code next to good. Seeing what goes missing teaches context budgeting faster than any lecture could.",
   },
   features: [
     {
       icon: <GraduationCap size={20} />,
       title: "6 Structured Academies",
       description:
-        "Foundation, Retrieval, Memory, Tools, Orchestration, Evaluation. Each academy builds on the previous, creating a complete learning path from basics to advanced.",
+        "Context Engineering, Agent Observability, LLM Evals, Agentic RAG, Multi-Agent, and Tool Use & MCP. Each one is its own track of chapters.",
     },
     {
       icon: <BookOpen size={20} />,
-      title: "70+ Interactive Modules",
+      title: "74 Chapters",
       description:
-        "Each module combines theory, code examples, interactive exercises, and real-world case studies. No passive reading — every concept has a hands-on component.",
+        "From 11 to 13 chapters per academy, each written as TypeScript content and built into the static site.",
     },
     {
       icon: <Dumbbell size={20} />,
-      title: "Hands-On Exercises",
+      title: "Quality-Scored Playgrounds",
       description:
-        "Context failure exercises, prompt debugging challenges, retrieval optimization tasks, and multi-agent coordination problems. Learn by breaking, then fixing.",
+        "Toggle context components and see a 0-100 quality score. Five scenarios for Context Engineering, three for each other academy.",
     },
     {
       icon: <TrendingUp size={20} />,
-      title: "Progress Tracking",
+      title: "Bad vs Good Code",
       description:
-        "Per-module completion, quiz scores, exercise results, and streak tracking. Visual progress across all 6 academies with suggested review schedules.",
+        "Code examples show the failing pattern next to the working one, so the difference is concrete.",
     },
     {
       icon: <Terminal size={20} />,
-      title: "Code Sandboxes",
+      title: "Anti-Patterns & Checklists",
       description:
-        "In-browser environments for experimenting with context patterns. Test RAG configurations, prompt templates, and tool schemas without local setup.",
+        "Each academy collects common anti-patterns and best-practice checklists you can apply to your own system.",
     },
     {
       icon: <Award size={20} />,
-      title: "Completion Certificates",
+      title: "Curated Resources",
       description:
-        "Shareable certificates for each completed academy. Verified through exercise completion and quiz performance, not just reading time.",
+        "Each academy ends with a curated reading list for going further than the chapters.",
     },
   ],
   metrics: [
     { value: "6", label: "Academies" },
-    { value: "70+", label: "Modules" },
-    { value: "Interactive", label: "Exercises" },
+    { value: "74", label: "Chapters" },
+    { value: "Interactive", label: "Playgrounds" },
     { value: "Open Source", label: "Free Forever" },
   ],
   techStack: [
-    "Next.js 15",
-    "MDX",
+    "Next.js 16",
+    "React 19",
     "TypeScript",
     "Tailwind CSS",
-    "Supabase",
-    "React 19",
-    "Sandpack",
+    "shadcn/ui",
+    "Static Export",
+    "GitHub Pages",
   ],
   githubUrl: "https://github.com/aptsalt/context-engineering-academy",
 };
