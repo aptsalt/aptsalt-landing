@@ -37,6 +37,9 @@ const STATUS: Record<Mode, string> = {
   live: "Live splat · scroll to move, point to look",
 };
 
+/** How long the reader must stay near the section before the 14 MB download starts. */
+const DWELL_MS = 1000;
+
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 export function WorldsSplat() {
@@ -56,12 +59,13 @@ export function WorldsSplat() {
       window.matchMedia("(min-width: 761px)").matches &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
       !saveData &&
-      !!document.createElement("canvas").getContext("webgl2");
+      "WebGL2RenderingContext" in window;
     if (!capable) return;
     section.dataset.walk = "on";
 
     let cancelled = false;
     let frame = 0;
+    let dwell = 0;
 
     const measure = () => {
       frame = 0;
@@ -79,25 +83,31 @@ export function WorldsSplat() {
       sceneRef.current?.setPointer((event.clientX / window.innerWidth) * 2 - 1, (event.clientY / window.innerHeight) * 2 - 1);
     };
 
-    const loader = new IntersectionObserver(
-      async (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        loader.disconnect();
-        setMode("loading");
-        try {
-          const { createWorld } = await import("./worlds-scene");
-          const scene = await createWorld(canvas, SPLAT_URL);
-          if (cancelled) {
-            scene.dispose();
-            return;
-          }
-          sceneRef.current = scene;
-          setMode("live");
-          measure();
-        } catch {
-          // The still frame stays if the splat cannot load or draw.
-          setMode("still");
+    const load = async () => {
+      loader.disconnect();
+      setMode("loading");
+      try {
+        const { createWorld } = await import("./worlds-scene");
+        if (cancelled) return;
+        const scene = await createWorld(canvas, SPLAT_URL);
+        if (cancelled) {
+          scene.dispose();
+          return;
         }
+        sceneRef.current = scene;
+        setMode("live");
+        measure();
+      } catch {
+        // The still frame stays if the splat cannot load or draw.
+        setMode("still");
+      }
+    };
+
+    // Jumping past to Road or Contact should not cost the download, so passing by is not enough.
+    const loader = new IntersectionObserver(
+      (entries) => {
+        clearTimeout(dwell);
+        if (entries[entries.length - 1].isIntersecting) dwell = window.setTimeout(load, DWELL_MS);
       },
       { rootMargin: "120% 0px" }
     );
@@ -112,6 +122,7 @@ export function WorldsSplat() {
       cancelled = true;
       delete section.dataset.walk;
       cancelAnimationFrame(frame);
+      clearTimeout(dwell);
       loader.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);

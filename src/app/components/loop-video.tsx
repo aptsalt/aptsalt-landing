@@ -9,9 +9,20 @@ export function LoopVideo({ src, poster, label, width, height }: { src: string; 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    // The poster is fetched only when the clip is within a screen of the viewport,
+    // so six stills far down the page do not load before the first scroll.
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        near.disconnect();
+        video.poster = poster;
+      },
+      { rootMargin: "100% 0px" }
+    );
+    near.observe(video);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       video.controls = true;
-      return;
+      return () => near.disconnect();
     }
     const observer = new IntersectionObserver(
       (entries) => {
@@ -23,8 +34,11 @@ export function LoopVideo({ src, poster, label, width, height }: { src: string; 
       { threshold: 0.25 }
     );
     observer.observe(video);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      near.disconnect();
+      observer.disconnect();
+    };
+  }, [poster]);
 
-  return <video ref={ref} src={src} poster={poster} width={width} height={height} muted loop playsInline preload="none" aria-label={label} />;
+  return <video ref={ref} src={src} width={width} height={height} muted loop playsInline preload="none" aria-label={label} />;
 }
