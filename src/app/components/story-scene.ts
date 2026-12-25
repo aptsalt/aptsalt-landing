@@ -12,6 +12,8 @@ export type StoryState = {
   focus: number;
   /** 0 keeps the sculpture centred, 1 moves it to the right half. */
   side: number;
+  /** 1 when a drawing or a list fills the viewport, so the sculpture steps back behind it. */
+  quiet: number;
 };
 
 export type StoryScene = {
@@ -334,7 +336,7 @@ export const createStory = (canvas: HTMLCanvasElement, opts: { reducedMotion: bo
     uniforms.uColB.value.copy(colours[index + 1]);
   };
 
-  const target: StoryState = { shape: 0, focus: 1, side: 0 };
+  const target: StoryState = { shape: 0, focus: 1, side: 0, quiet: 0 };
   let shown = 0;
   let side = 0;
   let opacity = 0;
@@ -386,7 +388,7 @@ export const createStory = (canvas: HTMLCanvasElement, opts: { reducedMotion: bo
     const narrow = camera.aspect < 1;
     side += ((narrow ? 0 : target.side) - side) * ease;
     const lift = narrow ? 0.5 : 0.36 + 0.44 * target.side;
-    const wantOpacity = (narrow ? 0.16 : 0.2) + target.focus * lift;
+    const wantOpacity = ((narrow ? 0.16 : 0.2) + target.focus * lift) * (1 - 0.72 * target.quiet);
     opacity += (wantOpacity - opacity) * ease;
     uniforms.uOpacity.value = opacity;
 
@@ -428,6 +430,7 @@ export const createStory = (canvas: HTMLCanvasElement, opts: { reducedMotion: bo
       target.shape = s.shape;
       target.focus = s.focus;
       target.side = s.side;
+      target.quiet = s.quiet;
     },
     dispose: () => {
       stop();

@@ -48,6 +48,7 @@ export function StoryStage({ chapters }: { chapters: Chapter[] }) {
 
     const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-scene]"));
     const focuses = Array.from(document.querySelectorAll<HTMLElement>("[data-focus]"));
+    const quiets = Array.from(document.querySelectorAll<HTMLElement>(".cd, .ledger, .workshop, .road-list, .kit"));
     const scrubs = Array.from(document.querySelectorAll<HTMLElement>("[data-scrub]"));
     let frame = 0;
     let lastActive = -2;
@@ -90,7 +91,15 @@ export function StoryStage({ chapters }: { chapters: Chapter[] }) {
       // Through the opening scene the sculpture keeps to the right, clear of the prologue text.
       if (shape < 0.5) side = 1;
       lastShape = shape;
-      sceneRef.current?.setState({ shape, focus, side });
+
+      let covered = 0;
+      for (const el of quiets) {
+        const rect = el.getBoundingClientRect();
+        covered += Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+      }
+      // Starts as the drawing or list enters, complete once it holds half the screen.
+      const quiet = clamp01((covered / vh - 0.05) / 0.45);
+      sceneRef.current?.setState({ shape, focus, side, quiet });
 
       for (const el of scrubs) {
         const rect = el.getBoundingClientRect();

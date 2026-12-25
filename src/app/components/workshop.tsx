@@ -358,15 +358,6 @@ export function Workshop() {
                 height: 1071,
               }}
             />
-            <Frame
-              shot={{
-                src: "cathedral.webp",
-                alt: "A gothic cathedral nave with a rose window, rendered locally from a Blender set built to match a frame of a public Google demo",
-                label: "Not a film: a test set, rebuilt in Blender to match one frame of a public Google demo",
-                width: 1368,
-                height: 768,
-              }}
-            />
           </div>
         }
       >

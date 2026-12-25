@@ -6,7 +6,7 @@ import { projectMetadata } from "../../lib/project-meta";
 const project: ProjectData = {
   slug: "agenthire",
   name: "AgentHire",
-  tagline: "Five AI agents. One pipeline. Your entire job search — from profile analysis to interview prep — with a web app that runs on local models.",
+  tagline: "Five agent roles for a job search, from profile analysis to interview prep, with a web app that runs on local models.",
   accentClass: "accent-red",
   accentColor: "#EF4444",
   heroImage: "/aptsalt-landing/images/agenthire-hero.jpg",
