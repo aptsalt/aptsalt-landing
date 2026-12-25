@@ -737,7 +737,7 @@ a.work-link:hover {
 
 /* ---------- focus and motion preferences ---------- */
 
-.story :where(a):focus-visible {
+.story :where(a, button, video, summary, [tabindex]):focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px #07080a, 0 0 0 4px var(--accent);
   border-radius: 4px;
@@ -808,7 +808,7 @@ a.work-link:hover {
 .worlds-shade {
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(7, 8, 10, 0.94) 0%, rgba(7, 8, 10, 0.82) 30%, rgba(7, 8, 10, 0.35) 52%, rgba(7, 8, 10, 0) 70%),
+    linear-gradient(90deg, rgba(7, 8, 10, 0.95) 0%, rgba(7, 8, 10, 0.9) 36%, rgba(7, 8, 10, 0.55) 54%, rgba(7, 8, 10, 0) 76%),
     linear-gradient(0deg, rgba(7, 8, 10, 0.88) 0%, rgba(7, 8, 10, 0) 30%),
     linear-gradient(180deg, rgba(7, 8, 10, 0.7) 0%, rgba(7, 8, 10, 0) 16%);
 }
@@ -1198,8 +1198,8 @@ a.work-link:hover {
   max-width: 44rem;
 }
 .machines-figure {
-  margin: -2rem auto 0;
-  max-width: 62rem;
+  margin: 2.4rem auto 0;
+  max-width: 46rem;
 }
 .diorama {
   display: block;
@@ -1208,13 +1208,13 @@ a.work-link:hover {
 }
 .dio-name {
   font-family: var(--serif);
-  font-size: 21px;
+  font-size: 19px;
   fill: var(--ink);
 }
 .dio-role {
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
+  font-size: 10px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   fill: var(--dim);
 }
@@ -1323,6 +1323,11 @@ a.work-link:hover {
   padding: 2vh var(--gutter) 8vh;
   align-items: start;
 }
+/* the clips come in three shapes; the strip shows them all through one upright window */
+.strip .plate-frame video {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
 @media (min-width: 901px) {
   .strip {
     padding-right: calc(var(--gutter) + 2rem);
@@ -1417,14 +1422,18 @@ a.work-link:hover {
     border-bottom: 1px solid var(--line);
   }
   .dio-name {
-    font-size: 26px;
+    font-size: 27px;
   }
   .dio-role {
-    font-size: 14px;
+    font-size: 16px;
+    letter-spacing: 0.02em;
   }
-  .strip,
-  .looks-grid {
+  .strip {
     grid-template-columns: 1fr 1fr;
+  }
+  .looks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
   }
   .looks-grid .plate-frame:last-child {
     grid-column: 1 / -1;
