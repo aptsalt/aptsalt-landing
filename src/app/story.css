@@ -359,6 +359,11 @@
   padding: 0 var(--gutter) 16vh;
   max-width: 1500px;
 }
+@media (min-width: 901px) {
+  .ledger {
+    padding-right: calc(var(--gutter) + 6.5rem);
+  }
+}
 .lead {
   position: relative;
   display: grid;
