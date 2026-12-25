@@ -8,6 +8,23 @@ export function LoopVideo({ src, poster, label, width, height }: { src: string; 
   const ref = useRef<HTMLVideoElement>(null);
   const paused = useMotionPaused();
 
+  // The poster is fetched only when the clip is within a screen of the viewport,
+  // so six stills far down the page do not load before the first scroll.
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        near.disconnect();
+        video.poster = poster;
+      },
+      { rootMargin: "100% 0px" }
+    );
+    near.observe(video);
+    return () => near.disconnect();
+  }, [poster]);
+
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
@@ -32,5 +49,14 @@ export function LoopVideo({ src, poster, label, width, height }: { src: string; 
     return () => observer.disconnect();
   }, [paused]);
 
-  return <video ref={ref} src={src} poster={poster} width={width} height={height} muted loop playsInline preload="none" aria-label={label} />;
+  return (
+    <>
+      <video ref={ref} src={src} width={width} height={height} muted loop playsInline preload="none" aria-label={label} />
+      <noscript>
+        <style>{"video{display:none!important}"}</style>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={poster} alt={label} width={width} height={height} loading="lazy" />
+      </noscript>
+    </>
+  );
 }
