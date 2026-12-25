@@ -39,14 +39,19 @@ function Wire({ path, delay }: { path: [number, number][]; delay: number }) {
   );
 }
 
-function Tag({ x, y, z, name, role, anchor = "start" }: { x: number; y: number; z: number; name: string; role: string; anchor?: "start" | "end" }) {
-  const [px, py] = pt(x, y, z).split(",").map(Number);
+/** A label parked in an empty corner of the drawing, with a leader line to the thing it names. */
+function Tag({ lx, ly, to, name, role, anchor = "start" }: { lx: number; ly: number; to: [number, number, number]; name: string; role: string; anchor?: "start" | "end" }) {
+  const [tx, ty] = pt(...to).split(",").map(Number);
+  const inset = anchor === "start" ? 26 : -26;
+  const fromY = ly < 250 ? ly + 30 : ly - 26;
   return (
     <g>
-      <text x={px} y={py} textAnchor={anchor} className="dio-name">
+      <polyline points={`${lx + inset},${fromY} ${tx},${ty}`} fill="none" stroke="rgba(255,182,92,0.5)" strokeWidth="1" strokeDasharray="2 4" />
+      <circle cx={tx} cy={ty} r="3" fill="#ffb65c" />
+      <text x={lx} y={ly} textAnchor={anchor} className="dio-name">
         {name}
       </text>
-      <text x={px} y={py + 17} textAnchor={anchor} className="dio-role">
+      <text x={lx} y={ly + 21} textAnchor={anchor} className="dio-role">
         {role}
       </text>
     </g>
@@ -55,7 +60,7 @@ function Tag({ x, y, z, name, role, anchor = "start" }: { x: number; y: number; 
 
 export function MachinesDiorama() {
   return (
-    <svg className="diorama" viewBox="-70 0 960 515" role="img" aria-label="Isometric drawing of a desk with three machines wired to one shared queue: a small DGX Spark, an open laptop and a Mac mini">
+    <svg className="diorama" viewBox="140 88 600 420" role="img" aria-label="Isometric drawing of a desk with three machines wired to one shared queue: a small DGX Spark, an open laptop and a Mac mini">
       {/* desk */}
       <Box x={0} y={0} z={-0.35} w={8} d={6} h={0.35} tone={DESK} />
       <polygon points={[pt(0, 0, 0), pt(8, 0, 0), pt(8, 6, 0), pt(0, 6, 0)].join(" ")} fill="none" stroke="rgba(236,231,223,0.14)" />
@@ -75,10 +80,10 @@ export function MachinesDiorama() {
       {/* Mac mini: front */}
       <Box x={3.35} y={4.6} z={0} w={1.3} d={1.3} h={0.34} tone={SILVER} />
 
-      <Tag x={0.3} y={0.2} z={1.75} name="DGX Spark" role="128 GB · the big models" />
-      <Tag x={7.4} y={-0.4} z={2.2} name="RTX 4090 laptop" role="16 GB · the fast one" />
-      <Tag x={2.9} y={6.2} z={0.3} name="Mac mini" role="always on · voices, gateway" anchor="end" />
-      <Tag x={6.6} y={4.4} z={0.2} name="One GPU queue" role="tickets, memory guard" />
+      <Tag lx={152} ly={116} to={[1.7, 1.6, 0.55]} name="DGX Spark" role="128 GB · big models" />
+      <Tag lx={728} ly={116} to={[5.5, 0.6, 1.7]} name="RTX 4090 laptop" role="16 GB · the fast one" anchor="end" />
+      <Tag lx={152} ly={452} to={[3.6, 5.6, 0.34]} name="Mac mini" role="always on · voices" />
+      <Tag lx={728} ly={462} to={[4.4, 3.8, 0.14]} name="One GPU queue" role="tickets, memory guard" anchor="end" />
     </svg>
   );
 }
