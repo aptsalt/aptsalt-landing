@@ -1,6 +1,11 @@
 /* Phone and tablet pass (<= 900px). Loaded after story.css; nothing here applies on desktop. */
 
 @media (max-width: 900px) {
+  /* The chapter figures bleed past the gutter; clip (not hidden, which would break the sticky room) so the page never pans sideways. */
+  .story main {
+    overflow-x: clip;
+  }
+
   /* Top bar: solid enough that scrolling text never reads through the name and links. */
   .story-top {
     padding: 1.05rem var(--gutter) 1.5rem;

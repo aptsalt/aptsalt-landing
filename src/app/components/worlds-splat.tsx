@@ -148,7 +148,7 @@ export function WorldsSplat() {
           <div className="worlds-beats">
             {BEATS.map((b, i) => (
               <div key={b.title} className={`worlds-beat ${i === beat ? "is-on" : ""}`}>
-                <h2 className="worlds-title">{b.title}</h2>
+                <h3 className="worlds-title">{b.title}</h3>
                 <p className="worlds-body">{b.body}</p>
               </div>
             ))}

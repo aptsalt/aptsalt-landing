@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useMotionPaused } from "../lib/use-prefers-reduced-motion";
 
 /** A silent looping clip that only plays while it is on screen. */
 export function LoopVideo({ src, poster, label, width, height }: { src: string; poster: string; label: string; width: number; height: number }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const paused = useMotionPaused();
 
+  // The poster is fetched only when the clip is within a screen of the viewport,
+  // so six stills far down the page do not load before the first scroll.
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    // The poster is fetched only when the clip is within a screen of the viewport,
-    // so six stills far down the page do not load before the first scroll.
     const near = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
@@ -20,9 +22,19 @@ export function LoopVideo({ src, poster, label, width, height }: { src: string; 
       { rootMargin: "100% 0px" }
     );
     near.observe(video);
+    return () => near.disconnect();
+  }, [poster]);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       video.controls = true;
-      return () => near.disconnect();
+      return;
+    }
+    if (paused) {
+      video.pause();
+      return;
     }
     const observer = new IntersectionObserver(
       (entries) => {
@@ -34,11 +46,17 @@ export function LoopVideo({ src, poster, label, width, height }: { src: string; 
       { threshold: 0.25 }
     );
     observer.observe(video);
-    return () => {
-      near.disconnect();
-      observer.disconnect();
-    };
-  }, [poster]);
+    return () => observer.disconnect();
+  }, [paused]);
 
-  return <video ref={ref} src={src} width={width} height={height} muted loop playsInline preload="none" aria-label={label} />;
+  return (
+    <>
+      <video ref={ref} src={src} width={width} height={height} muted loop playsInline preload="none" aria-label={label} />
+      <noscript>
+        <style>{"video{display:none}"}</style>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={poster} alt={label} width={width} height={height} loading="lazy" />
+      </noscript>
+    </>
+  );
 }

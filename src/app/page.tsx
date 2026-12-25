@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Lock, Mail } from "lucide-react";
 import { Github, Linkedin } from "./components/brand-icons";
 import { Hero, Prologue } from "./components/hero";
+import { MotionToggle } from "./components/motion-toggle";
 import { StoryStage } from "./components/story-stage";
 import { Workshop } from "./components/workshop";
 import { PRIVATE_REPOS } from "./lib/private-repos";
@@ -21,7 +22,7 @@ const rail = [
 ];
 
 const PROLOGUE =
-  "For thirteen years I built interfaces for regulators, banks and retailers. When language models arrived, I did not want to call an API I could not explain. So I wrote a GPT by hand. Then the serving layer around it. Then agents a compliance team could sign off on. Then products that are live today. This page is that path, in order.";
+  "For thirteen years I built interfaces for regulators, banks and retailers. When language models arrived, I did not want to call an API I could not explain. So I wrote a GPT by hand. Then the serving layer around it. Then agents that stop and ask a person before they act. Then products that are live today. This page is that path, in order.";
 
 function WorkLinks({ work }: { work: Work }) {
   const isPrivate = PRIVATE_REPOS.has(work.slug);
@@ -158,6 +159,7 @@ export default function Home() {
           <a href="#weights">Work</a>
           <a href="#road">Experience</a>
           <a href="#contact">Contact</a>
+          <MotionToggle />
         </nav>
       </header>
 
@@ -186,8 +188,8 @@ export default function Home() {
                 <span className="line" data-rise style={{ ["--d" as string]: "90ms" }}>that led here.</span>
               </h2>
               <p className="chapter-body" data-rise style={{ ["--d" as string]: "200ms" }}>
-                Thirteen years in financial services, regulation and retail. The frontend craft came first; the AI work
-                grew out of it.
+                Citibank now. Before it FINRA, BMO, Home Depot, CIBC and TD. The frontend craft came first; the AI work grew
+                out of it.
               </p>
             </div>
           </header>
@@ -239,8 +241,8 @@ export default function Home() {
               </span>
             </h2>
             <p className="close-body" data-rise style={{ ["--d" as string]: "180ms" }}>
-              I lead frontend architecture and build agentic AI features end to end. If that is the engineer you are
-              looking for, write to me.
+              I build AI features end to end, from the eval to the interface, and lead the frontend they ship in. If
+              that is the engineer you are looking for, write to me.
             </p>
             <div className="close-actions" data-rise style={{ ["--d" as string]: "260ms" }}>
               <a href={`mailto:${EMAIL}`} className="close-mail">
