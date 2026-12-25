@@ -1,6 +1,6 @@
 # aptsalt-landing
 
-Personal portfolio site: 27 AI engineering projects told as one scroll story in four chapters (Weights, Plumbing, Trust, Market), with architecture diagrams and case-study pages for 19 of them.
+Personal portfolio site: 27 AI engineering projects told as one scroll story in four chapters (Weights, Plumbing, Trust, Market), then a second act, The workshop, about the films, sets, models and tools built at home. There are case-study pages under `/projects` for the repos and for five of the workshop tools.
 
 **Live:** [aptsalt.github.io/aptsalt-landing](https://aptsalt.github.io/aptsalt-landing/)
 
@@ -12,6 +12,21 @@ Personal portfolio site: 27 AI engineering projects told as one scroll story in 
 - **Project pages**: `/projects/<slug>` with the architecture diagram, decisions and links.
 
 The project list, experience and skills live in `src/app/lib/work.ts`. Repos that are private on GitHub are listed in `src/app/lib/private-repos.ts`; they show "Private source" instead of a dead link.
+
+## The workshop act
+
+The second half of the home page (`src/app/components/workshop.tsx`) is a record of work done at home on three machines. It runs in ten numbered plates and ends with a list of failures and the rule each one left.
+
+- **Machines**: `machines-diorama.tsx` draws the desk as an isometric SVG. No data behind it.
+- **Worlds**: `worlds-splat.tsx` shows a still frame first. The 14 MB Gaussian splat (`public/splat/ramen-450k.splat`) and its renderer load only when the section is near the viewport, and not at all with reduced motion or data saver on. If it cannot load, the still stays.
+- **Clips**: `loop-video.tsx` plays a silent loop only while it is on screen (`preload="none"`, poster first). With reduced motion the clip gets controls and does not autoplay.
+- **Images**: everything in `public/workshop` is lazy-loaded with fixed width and height, so the page does not jump.
+- **Tools and research**: Rehearsal Studio, Karkhana, ShotLoop, Taste Brain and the token-sparsity study each link to a case-study page. They are local tools, so those pages show "Local tool" and no code link (`localTool` in `project-layout.tsx`).
+- **Without JavaScript** all text and images are visible: the reveal styles only apply once the script has added `story-on`.
+
+Rules for what goes in this act: only the owner's own generated work, no real people other than the owner, no third-party footage or music. Two pieces carry a credit or disclosure in their caption: the rack teardown uses NVIDIA's SimReady model (CC BY 4.0), and the cathedral set was built to match a frame from a public Google demo.
+
+The share image (`public/og.png`, 1200x630) is a rendered card that uses frames from this act.
 
 ## Sculpture notes
 
