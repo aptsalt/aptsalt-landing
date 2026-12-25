@@ -9,8 +9,6 @@ import { Navbar } from "./navbar";
 import { Reveal } from "./reveal";
 import type { ReactNode } from "react";
 
-const BASE = "/aptsalt-landing";
-
 export type ProjectFeature = {
   icon: ReactNode;
   title: string;
@@ -58,10 +56,10 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
             className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground transition-colors mb-10"
           >
             <ArrowLeft size={14} />
-            All Projects
+            All work
           </Link>
 
-          <div className="grid md:grid-cols-[1fr_320px] gap-10 md:gap-12 items-center">
+          <div>
             <div className="animate-fade-up">
               <div
                 className="inline-block px-3 py-1 rounded-full text-xs font-mono tracking-wider mb-6 border"
@@ -74,7 +72,7 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
                 {project.slug.toUpperCase().replace(/-/g, " ")}
               </div>
 
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-5">
+              <h1 className="proj-title mb-6">
                 {project.name}
               </h1>
 
@@ -113,15 +111,6 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
               </div>
             </div>
 
-            <div className="proj-hero-stage" style={{ ["--proj-accent" as string]: project.accentColor }}>
-              <span className="proj-hero-glow" aria-hidden="true" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="proj-hero-object"
-                src={`${BASE}/gen/${project.slug}.webp`}
-                alt={`${project.name} object`}
-              />
-            </div>
           </div>
         </div>
       </section>

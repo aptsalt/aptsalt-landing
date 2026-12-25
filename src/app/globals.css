@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf9f6;
-  --foreground: #1a1a1a;
-  --muted: #6b6560;
-  --border: #e5e2dc;
-  --card: #f2efea;
-  --card-hover: #eae6df;
-  --surface: #edeae4;
-  --accent-warm: #c9a87c;
+  --background: #07080a;
+  --foreground: #ece7df;
+  --muted: #a09a91;
+  --border: rgba(236, 231, 223, 0.12);
+  --card: #111318;
+  --card-hover: #171a20;
+  --surface: #14161b;
+  --accent-warm: #ffd9b0;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -408,7 +409,7 @@ body {
 
 /* Glass for navbar on scroll */
 .glass-light {
-  background: rgba(250, 249, 246, 0.85);
+  background: rgba(7, 8, 10, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -1451,4 +1452,13 @@ body {
 }
 @media (max-width: 640px) {
   .constellation-stage { height: min(76vh, 540px); border-radius: 22px; }
+}
+
+/* Case-study title, set in the same serif as the home page */
+.proj-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: 0.96;
+  letter-spacing: -0.024em;
 }

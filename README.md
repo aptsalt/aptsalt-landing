@@ -1,25 +1,25 @@
 # aptsalt-landing
 
-Personal portfolio site: 27 AI engineering projects in four clusters (Foundations, Infrastructure, Agentic Products, In Market & Craft), with architecture diagrams and case-study pages for 19 of them.
+Personal portfolio site: 27 AI engineering projects told as one scroll story in four chapters (Weights, Plumbing, Trust, Market), with architecture diagrams and case-study pages for 19 of them.
 
 **Live:** [aptsalt.github.io/aptsalt-landing](https://aptsalt.github.io/aptsalt-landing/)
 
 ## What is on the page
 
-- **Hero timeline**: "From Silicon to Sentience", six eras from the transistor to agents.
-- **Constellation**: an interactive Three.js scene where every project is a node orbiting one core, one tilted ring per cluster. Drag to rotate, hover for the project, click to open it. Source: `src/app/components/constellation-scene.ts` (scene) and `constellation.tsx` (React shell).
-- **Cluster sections**: project cards with pointer tilt and a canvas fragment per cluster.
+- **One particle sculpture** sits behind the whole page and re-forms per chapter: a seed, a layered network, a request router, a hash chain, a globe, a road, and the seed again. Source: `src/app/components/story-scene.ts`.
+- **Scroll logic**: `src/app/components/story-stage.tsx` runs one scroll loop that drives the sculpture, the chapter rail, the word-by-word prologue and the text reveals.
+- **Ledger**: each chapter lists its projects with one real figure each. Lead projects get a full row; the rest sit in a two-column index.
 - **Project pages**: `/projects/<slug>` with the architecture diagram, decisions and links.
 
-The project list and its copy live in `src/app/page.tsx`. Repos that are private on GitHub are listed in `src/app/lib/private-repos.ts`; their cards and pages show "Private" instead of a dead source link.
+The project list, experience and skills live in `src/app/lib/work.ts`. Repos that are private on GitHub are listed in `src/app/lib/private-repos.ts`; they show "Private source" instead of a dead link.
 
-## Constellation notes
+## Sculpture notes
 
-- three.js is imported dynamically, and only when the stage scrolls near the viewport, so it stays out of the initial bundle.
-- The render loop stops when the stage leaves the viewport or the tab is hidden.
-- `prefers-reduced-motion` gives a still scene that redraws only on interaction.
-- No post-processing: glow is additive sprites, so it runs on integrated GPUs.
-- If WebGL is unavailable the canvas is hidden and the cluster links remain.
+- three.js is imported dynamically, so it stays out of the initial bundle.
+- One draw call: about 11,000 points on desktop and 5,200 on phones, morphing between two target buffers in the vertex shader.
+- The render loop stops when the tab is hidden.
+- `prefers-reduced-motion` removes drift, pulses and reveals; shapes switch without easing.
+- If WebGL is unavailable the page reads the same without the sculpture.
 
 ## Stack
 

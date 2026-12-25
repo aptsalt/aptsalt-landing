@@ -15,21 +15,20 @@ export function Navbar() {
   }, []);
 
   const links = [
-    { href: "/#experience", label: "Experience" },
-    { href: "/#projects", label: "Projects" },
-    { href: "/#skills", label: "Skills" },
+    { href: "/#weights", label: "Work" },
+    { href: "/#road", label: "Experience" },
     { href: "/#contact", label: "Contact" },
   ];
 
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "glass-light shadow-sm border-b border-border" : "bg-transparent"
+        scrolled ? "glass-light border-b border-border" : "bg-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link href="/" className="font-medium text-sm tracking-tight hover:opacity-70 transition-opacity">
-          Deepak Kandari
+          Deepak Singh Kandari
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
