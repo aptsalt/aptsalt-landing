@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Lock, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Lock, Mail } from "lucide-react";
 import { Github, Linkedin } from "./components/brand-icons";
+import { Hero, Prologue } from "./components/hero";
 import { StoryStage } from "./components/story-stage";
 import { Workshop } from "./components/workshop";
 import { PRIVATE_REPOS } from "./lib/private-repos";
@@ -19,20 +20,6 @@ const rail = [
 
 const PROLOGUE =
   "For thirteen years I built interfaces for regulators, banks and retailers. When language models arrived, I did not want to call an API I could not explain. So I wrote a GPT by hand. Then the serving layer around it. Then agents a compliance team could sign off on. Then products that are live today. This page is that path, in order.";
-
-/** Words that light up one by one as the paragraph crosses the viewport. */
-function Scrub({ text }: { text: string }) {
-  const words = text.split(" ");
-  return (
-    <p className="scrub" data-scrub style={{ ["--n" as string]: words.length }}>
-      {words.map((word, i) => (
-        <span key={i} style={{ ["--i" as string]: i }}>
-          {word}{" "}
-        </span>
-      ))}
-    </p>
-  );
-}
 
 function WorkLinks({ work }: { work: Work }) {
   const isPrivate = PRIVATE_REPOS.has(work.slug);
@@ -172,32 +159,8 @@ export default function Home() {
 
       <main>
         <section className="scene-open" data-scene={0}>
-          <div className="hero" data-focus="right">
-            <p className="hero-kicker">
-              <span className="hero-dot" /> Senior Frontend &amp; AI Engineer · Toronto
-            </p>
-            <h1 className="hero-title">
-              <span className="line">I spent a decade building</span>
-              <span className="line">the screens banks run on.</span>
-              <span className="line is-turn">
-                Then I went <em>down to the weights</em>
-              </span>
-              <span className="line is-turn">and built my way back up.</span>
-            </h1>
-            <p className="hero-foot">
-              <span>{total} projects</span>
-              <span>4 chapters</span>
-              <span>1 path</span>
-            </p>
-            <a href="#prologue" className="hero-cue" aria-label="Scroll to begin">
-              <ArrowDown size={16} />
-            </a>
-          </div>
-
-          <div id="prologue" className="prologue">
-            <p className="prologue-mark">Prologue</p>
-            <Scrub text={PROLOGUE} />
-          </div>
+          <Hero total={total} chapters={chapters.length} />
+          <Prologue text={PROLOGUE} chapters={chapters} />
         </section>
 
         {chapters.map((chapter, i) => (
