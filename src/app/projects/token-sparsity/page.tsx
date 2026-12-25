@@ -15,7 +15,7 @@ const project: ProjectData = {
     problem:
       "A five-second character swap costs minutes of GPU time because the video model recomputes the whole frame. The obvious saving is to recompute only the tokens under the person. Whether that works depends on a number nobody had given me: how many tokens the edit truly touches once shadows, reflections and contact are counted.",
     approach:
-      "Measure before building. On 58 DAVIS clips with a perfect person mask, I counted the share of tokens a mask needs at different safety margins. On 171 paired clips from a public object-removal set, where the same scene exists with and without an object, I measured how much of the true changed area lies outside the mask. The measurement code has tests, every figure is rebuilt from a results file, and the 26 references were each checked on their source page.",
+      "Measure before building. On 58 DAVIS clips with a perfect person mask, I counted the share of tokens a mask needs at different safety margins. On 171 paired clips from a public object-removal set, where the same scene exists with and without an object, I measured how much of the true changed area lies outside the mask. The measurement code has tests, every figure is rebuilt from a results file, and 26 of the references were checked on their source pages.",
     insight:
       "A margin is an expensive way to be safe. A perfect person mask covers a median 13% of tokens; add a two-token margin and it is 33%; at eight tokens, 83%. Covering 95% of the true footprint by margin alone needs a median 68% of tokens, against 19% for the exact footprint. I also found my own early numbers assumed a token was 16 pixels wide when the model code says 32; I re-ran everything and the results got worse. No speed-up has been achieved yet: the token-dropping hook passes a toy test on the CPU and has not been run on the real model. The work is unpublished.",
   },
@@ -48,7 +48,7 @@ const project: ProjectData = {
       icon: <BookOpen size={20} />,
       title: "A checked bibliography",
       description:
-        "26 entries, each confirmed on its source page, after a scoop check moved the question.",
+        "The README records 26 entries confirmed on their source pages, after a scoop check moved the question. The file has since grown to 45.",
     },
     {
       icon: <FlaskConical size={20} />,

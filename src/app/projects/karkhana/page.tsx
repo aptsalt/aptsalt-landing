@@ -11,15 +11,14 @@ const project: ProjectData = {
   accentClass: "accent-amber",
   accentColor: "#F59E0B",
   heroImage: "/aptsalt-landing/workshop/karkhana-timeline.webp",
-  screenshots: ["/aptsalt-landing/workshop/tool-karkhana-previs.webp"],
   narrative: {
-    hook: "Karkhana means workshop. It is where every film, reel and test on this page was cut.",
+    hook: "Karkhana means workshop. It is the one place where I bring footage in, find the moment, cut, and render.",
     problem:
       "Making a short film with open models means a dozen separate steps: collect footage and references, find the right five seconds, cut, restyle, voice, score, render, check. Done as loose scripts, each step forgets what the last one knew, and an agent helping you has nothing stable to call.",
     approach:
       "One FastAPI service and one Next.js app over a single library. Everything that comes in is transcribed, split into scenes and embedded as both text and frames, so a moment can be found by what was said or by what it looks like. Finished clips land in project bins, a multi-track timeline cuts them, and one renderer produces the output with captions and an audio spine. The same operations are exposed as an MCP server, so an agent works through the tools I use.",
     insight:
-      "The part that mattered most was the dullest: a job queue with one GPU lane and two CPU lanes, and a lease that makes every heavy job check free memory before it starts. Before that, two sessions launching at once could take the whole machine down. The interface came second; the first version of every screen was rebuilt after I used it for real work.",
+      "The part that mattered most was the dullest: a job queue with one GPU lane and two CPU lanes, and a lease that makes every heavy job check free memory before it starts. Before that, two sessions launching at once could take the whole machine down. The screenshot shows an end-to-end test project, not a film: a cathedral set I rebuilt in Blender to match a frame from a public Google demo, then rendered locally.",
   },
   features: [
     {
