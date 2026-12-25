@@ -8,6 +8,7 @@ import { PRIVATE_REPOS } from "./lib/private-repos";
 import { ChapterDiorama } from "./components/chapter-diorama";
 import { chapters, experience, skills, type Work, type WorkChapter } from "./lib/work";
 import "./story.css";
+import "./mobile.css";
 
 const EMAIL = "deepchand89k@gmail.com";
 const gh = (slug: string) => `https://github.com/aptsalt/${slug}`;

@@ -1,0 +1,228 @@
+/* Phone and tablet pass (<= 900px). Loaded after story.css; nothing here applies on desktop. */
+
+@media (max-width: 900px) {
+  /* Top bar: solid enough that scrolling text never reads through the name and links. */
+  .story-top {
+    padding: 1.05rem var(--gutter) 1.5rem;
+    background: linear-gradient(to bottom, rgba(7, 8, 10, 0.97) 58%, rgba(7, 8, 10, 0));
+  }
+  .story-top-links {
+    gap: 1.15rem;
+  }
+
+  /* Finger-sized hit areas without moving a pixel of the layout. */
+  .story-top-name,
+  .story-top-links a,
+  a.work-link,
+  .close-link {
+    position: relative;
+  }
+  .story-top-name::after,
+  .story-top-links a::after,
+  a.work-link::after,
+  .close-link::after {
+    content: "";
+    position: absolute;
+    inset: -0.8rem -0.55rem;
+  }
+
+  /* Small mono labels: nothing under 12px. */
+  .prologue-mark,
+  .chapter-count,
+  .work-tags li,
+  .lead-stat-label,
+  .entry-stat,
+  .entry-stat b,
+  .kit h3,
+  .kit-cert,
+  .worlds-status,
+  .workshop dt,
+  .workshop figcaption,
+  .workshop figcaption span,
+  .workshop figcaption i,
+  .tool-links i,
+  .story-foot {
+    font-size: 0.75rem;
+  }
+  .work-tags li,
+  .lead-stat-label,
+  .entry-stat,
+  .workshop dt,
+  .workshop figcaption {
+    letter-spacing: 0.08em;
+  }
+  .work-link {
+    font-size: 0.875rem;
+  }
+
+  /* The blank run after each chapter's last project was most of a screen. */
+  .ledger {
+    padding-bottom: 7vh;
+  }
+  .chapter-open {
+    padding-bottom: 9vh;
+  }
+  .prologue {
+    padding-bottom: 18vh;
+  }
+
+  /* Text sits on top of the sculpture here, not beside it: lift the quiet labels and dim what is behind them. */
+  .story {
+    --faint: #928b82;
+  }
+  .ledger,
+  .workshop,
+  .road-list {
+    background: linear-gradient(to bottom, transparent, rgba(7, 8, 10, 0.5) 7rem, rgba(7, 8, 10, 0.5) calc(100% - 7rem), transparent);
+  }
+
+  /* Contact: the sculpture above, the words below it, as in the hero. */
+  .close {
+    justify-content: flex-end;
+    padding-bottom: 8vh;
+  }
+}
+
+/* Tablet: there is room for columns, so use them instead of one long stack. */
+@media (min-width: 640px) and (max-width: 900px) {
+  .lead {
+    grid-template-columns: 2.2rem minmax(0, 1fr) 11rem;
+    gap: 1.4rem;
+  }
+  .lead-index {
+    padding-top: 0.7rem;
+  }
+  .lead-stat {
+    order: 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+  }
+  .lead-stat-value {
+    font-size: 2.6rem;
+  }
+  .entries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+  .workshop-counts {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .plate-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .plate-notes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
+  }
+  .plate-body,
+  .tool-links,
+  .ladder {
+    max-width: none;
+  }
+  .machines-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .machine {
+    padding: 1.6rem 1.2rem 0 0;
+    border-bottom: 0;
+  }
+  .machine + .machine {
+    padding: 1.6rem 1.2rem 0;
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+  }
+  .harness-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+  .strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .fail-list li {
+    grid-template-columns: 4.2rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+  .road-item {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+  .kit {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-kicker {
+    letter-spacing: 0.05em;
+  }
+
+  /* Number and headline figure share one line above the project name. */
+  .lead {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: baseline;
+  }
+  .lead-stat {
+    order: 0;
+    text-align: left;
+    padding-top: 0;
+  }
+  .lead-stat-label {
+    margin-top: 0;
+  }
+  .lead-main {
+    order: 1;
+    grid-column: 1 / -1;
+  }
+
+  /* Figures read across, value then label, instead of stacking two lines each. */
+  .plate-notes {
+    gap: 0.9rem;
+  }
+  .plate-notes div {
+    display: grid;
+    grid-template-columns: 5.2rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .plate-notes dd {
+    order: -1;
+  }
+  .harness-grid > div,
+  .harness-grid > div + div {
+    display: grid;
+    grid-template-columns: 5.2rem minmax(0, 1fr);
+    column-gap: 1rem;
+    padding: 1.3rem 0;
+  }
+  .harness-grid dd {
+    grid-area: 1 / 1 / 3 / 2;
+    font-size: 2.1rem;
+  }
+  .harness-grid dt,
+  .harness-grid p {
+    grid-column: 2;
+  }
+
+  /* The drawing is scaled to about 0.58 here, so its labels need a larger drawn size. */
+  .dio-name {
+    font-size: 29px;
+  }
+  .dio-role {
+    font-size: 20.5px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Contact: the address on its own line, the two profile links together under it. */
+  .close-actions {
+    gap: 1.3rem 2rem;
+  }
+  .close-mail {
+    flex: 1 0 100%;
+    justify-content: center;
+  }
+}
