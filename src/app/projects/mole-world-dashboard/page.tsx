@@ -1,8 +1,7 @@
-"use client";
-
 import { Globe2, BarChart3, Film, Lock, Radio, MapPin } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "mole-world-dashboard",
@@ -20,6 +19,8 @@ const project: ProjectData = {
       "Built a production dashboard over a file-based pipeline: WhatsApp messages become jobs that workers process, job state lives in JSON files, and Next.js API routes read them and stream status to the browser over Server-Sent Events. It covers the queue, storyboard, clips and composing, a voice lab, research and analytics. The pipeline workers live in a separate private repo; without them the dashboard shows demo data.",
     insight:
       "The magic wasn't any single screen — it was making the invisible visible. When every job has a status you can watch, you see where the bottlenecks are and what needs a retry. Plain JSON files were enough to connect the pipeline to the dashboard. The dashboard became the production's memory.",
+    failed:
+      "The repo has no automated tests. There is no hosted demo either; it runs locally, with a demo mode that needs no backend.",
   },
   features: [
     {
@@ -77,6 +78,8 @@ const project: ProjectData = {
   ],
   githubUrl: "https://github.com/aptsalt/mole-world-dashboard",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function MoleWorldDashboardPage() {
   return <ProjectLayout project={project} />;

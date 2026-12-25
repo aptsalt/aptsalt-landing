@@ -1,8 +1,7 @@
-"use client";
-
 import { BookOpen, Layers, BarChart3, Search, FileText, Code2 } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "tech-deep-dive",
@@ -20,6 +19,8 @@ const project: ProjectData = {
       "Built a static knowledge base from TypeScript data files: 67 write-ups covering 51 distinct technologies and concepts across 8 of my projects. Each project has an overview with core concepts, its architecture and CI/CD, design patterns, and technology deep dives that go from a plain-language explanation to code and trade-offs.",
     insight:
       "Knowledge compounds, but only if you write it down where the work happened. Tying every technology to a project I built keeps the explanations honest: why it was chosen, what it costs, and what I could have used instead. 51 technologies is a curriculum, not a blog.",
+    failed:
+      "The write-ups are fixed text in the repository. Nothing checks them against the projects they describe, so they can go stale when that code changes. There is no test suite.",
   },
   features: [
     {
@@ -75,6 +76,8 @@ const project: ProjectData = {
   ],
   githubUrl: "https://github.com/aptsalt/tech-deep-dive",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function TechDeepDivePage() {
   return <ProjectLayout project={project} />;

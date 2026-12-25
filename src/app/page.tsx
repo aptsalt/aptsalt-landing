@@ -245,6 +245,9 @@ export default function Home() {
               <a href={`mailto:${EMAIL}`} className="close-mail">
                 <Mail size={16} /> {EMAIL}
               </a>
+              <Link href="/projects" className="close-link">
+                All case studies
+              </Link>
               <a href="https://github.com/aptsalt" target="_blank" rel="noopener noreferrer" className="close-link">
                 <Github size={15} /> GitHub
               </a>

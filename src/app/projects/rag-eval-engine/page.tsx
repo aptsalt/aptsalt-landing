@@ -1,8 +1,7 @@
-"use client";
-
 import { Search, BarChart3, Zap, Database, Shield, Activity } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "rag-eval-engine",
@@ -19,7 +18,9 @@ const project: ProjectData = {
     approach:
       "Every generated answer, streamed or not, is judged by an LLM for faithfulness and relevance, then logged and cached. Batch test sets run all five metrics: faithfulness, relevance, hallucination rate and context recall by LLM judge, and context precision by a word-overlap heuristic. The system doesn't just retrieve — it shows how far each answer can be trusted.",
     insight:
-      "The FACT pattern — Fetch, Assess, Cache, Track — turns evaluation from an afterthought into infrastructure. Semantic caching with a 0.95 similarity threshold catches rephrased queries. Adaptive retrieval auto-tunes the BM25/vector alpha and top-k based on historical scores. The system literally gets better the more you use it.",
+      "The FACT pattern — Fetch, Assess, Cache, Track — turns evaluation from an afterthought into infrastructure. Semantic caching with a 0.95 similarity threshold catches rephrased queries. Adaptive retrieval auto-tunes the BM25/vector alpha and top-k based on historical scores.",
+    failed:
+      "The reranker setting is reported by the API but has no effect. Streamed answers carry no usage data, so their token counts and cost are estimates, and a stream that breaks midway is not recorded. Judge calls are left out of the cost.",
   },
   features: [
     {
@@ -82,6 +83,8 @@ const project: ProjectData = {
   ],
   githubUrl: "https://github.com/aptsalt/rag-eval-engine",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function RagEvalEnginePage() {
   return <ProjectLayout project={project} />;

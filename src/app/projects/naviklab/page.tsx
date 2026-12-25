@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Gauge,
   Brain,
@@ -10,6 +8,7 @@ import {
 } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "naviklab",
@@ -26,6 +25,8 @@ const project: ProjectData = {
       "NavikLab turns agent steering into a measurable signal across six cognitive dimensions. I shipped it as a real product, not a demo: Supabase handles auth and Postgres, Stripe runs billing with webhook-driven entitlement, and a $49/mo tier gates the deeper analysis. It's deployed on Vercel behind a custom domain — money moves through it, and it's in front of YC S26 and a16z.",
     insight:
       "Building the scoring model was the easy half. The hard, real engineering was the boundary work — making sure a Stripe webhook is the single source of truth for who can access what, that auth state and billing state never disagree, and that a failed payment degrades gracefully instead of leaking a paid feature. A monetized SaaS isn't the model; it's the seams between auth, payments, and product that you have to get exactly right.",
+    failed:
+      "Scorer accuracy is not established. The only calibration data is five sessions I labeled by hand, with loose bounds, and the LLM scorer has no calibration test at all. The community pages still read seed data, not the database, and there are no latency, load or cost numbers.",
   },
   features: [
     {
@@ -85,6 +86,8 @@ const project: ProjectData = {
   githubUrl: "https://github.com/aptsalt/naviklab",
   liveUrl: "https://naviklab.com",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function NavikLabPage() {
   return <ProjectLayout project={project} />;

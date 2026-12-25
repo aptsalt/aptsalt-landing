@@ -1,8 +1,7 @@
-"use client";
-
 import { Compass, Workflow, Terminal, Brain, Shield, Layers } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "claude-pilot",
@@ -20,6 +19,8 @@ const project: ProjectData = {
       "Claude Pilot installs hook scripts into Claude Code that send events to Next.js API routes. They are stored in SQLite and streamed to the dashboard over Server-Sent Events, with views for sessions, projects and costs, agents, MCP servers, hooks and alerts. It runs from source: clone, build and start it locally.",
     insight:
       "You can only steer what you can see. Once every tool call leaves a receipt, a session stops being a scroll of terminal output and becomes something you can replay, price and hand off. The dashboard watches and organizes the work; Claude Code still does it.",
+    failed:
+      "The package name was already taken: claude-pilot on npm is a different project by another author, so this one runs from source and has no one-line install.",
   },
   features: [
     {
@@ -62,7 +63,7 @@ const project: ProjectData = {
   metrics: [
     { value: "13", label: "Dashboard Views" },
     { value: "7", label: "Hook Scripts" },
-    { value: "317", label: "Tests" },
+    { value: "321", label: "Tests" },
     { value: "SQLite", label: "Local Storage" },
   ],
   techStack: [
@@ -77,6 +78,8 @@ const project: ProjectData = {
   ],
   githubUrl: "https://github.com/aptsalt/claude-pilot",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function ClaudePilotPage() {
   return <ProjectLayout project={project} />;

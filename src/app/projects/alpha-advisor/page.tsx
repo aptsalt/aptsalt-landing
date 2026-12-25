@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Workflow,
   Network,
@@ -10,6 +8,7 @@ import {
 } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "alpha-advisor",
@@ -26,6 +25,8 @@ const project: ProjectData = {
       "I built a stateful LangGraph loop: plan, then retrieve across both a vector store and a knowledge graph, grade the retrieval and rewrite-and-retry if it's thin, pull live market context, run a compliance pass, and draft with citations. Before anything finalizes, the graph hits a LangGraph interrupt() — a real human-in-the-loop gate — and resumes only on an explicit Command(resume) decision. Every node writes to a SHA-256 hash-chained audit log. The graph is stateless over a pluggable checkpointer (InMemory or Postgres), so any replica can resume any paused run.",
     insight:
       "The knowledge graph earned its place by finding what vectors couldn't: traversing client → holding → issuer → sector surfaced a 78% multi-hop issuer concentration in the synthetic demo portfolio that semantic search never connected. The deeper lesson is that the human gate isn't a bottleneck to optimize away — it's the product. Making the interrupt durable, the audit hash-chained, and the providers swappable (mock | ollama, Azure OpenAI-ready) is what turns a clever demo into something a compliance officer would actually sign off on.",
+    failed:
+      "The committed scorecard is a mock run: its two judge scores are keyword heuristics, so its mean of 0.745 checks the plumbing and says nothing about model quality. The hosted demo replays canned runs. The Azure path is written, but the tests never call Azure.",
   },
   features: [
     {
@@ -85,6 +86,8 @@ const project: ProjectData = {
   githubUrl: "https://github.com/aptsalt/alpha-advisor",
   liveUrl: "https://aptsalt.github.io/alpha-advisor/",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function AlphaAdvisorPage() {
   return <ProjectLayout project={project} />;

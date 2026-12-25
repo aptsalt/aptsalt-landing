@@ -1,8 +1,7 @@
-"use client";
-
 import { Grid3x3, Ruler, Eclipse, Wrench, BookOpen, FlaskConical } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "token-sparsity",
@@ -17,7 +16,9 @@ const project: ProjectData = {
     approach:
       "Measure before building. On 58 DAVIS clips with a perfect person mask, I counted the share of tokens a mask needs at different safety margins. On 171 paired clips from a public object-removal set, where the same scene exists with and without an object, I measured how much of the true changed area lies outside the mask. The measurement code has tests, every figure is rebuilt from a results file, and 26 of the references were checked on their source pages.",
     insight:
-      "A margin is an expensive way to be safe. A perfect person mask covers a median 13% of tokens; add a two-token margin and it is 33%; at eight tokens, 83%. Covering 95% of the true footprint by margin alone needs a median 68% of tokens, against 19% for the exact footprint. I also found my own early numbers assumed a token was 16 pixels wide when the model code says 32; I re-ran everything and the results got worse. No speed-up has been achieved yet: the token-dropping hook passes a toy test on the CPU and has not been run on the real model. The work is unpublished.",
+      "A margin is an expensive way to be safe. A perfect person mask covers a median 13% of tokens; add a two-token margin and it is 33%; at eight tokens, 83%. Covering 95% of the true footprint by margin alone needs a median 68% of tokens, against 19% for the exact footprint.",
+    failed:
+      "I found my own early numbers assumed a token was 16 pixels wide when the model code says 32; I re-ran everything and the results got worse. No speed-up has been achieved yet: the token-dropping hook passes a toy test on the CPU and has not been run on the real model. The work is unpublished.",
   },
   features: [
     {
@@ -66,6 +67,8 @@ const project: ProjectData = {
   techStack: ["Python", "PyTorch", "pytest", "DAVIS 2017", "BeyondMasks", "ComfyUI nodes", "LaTeX"],
   localTool: true,
 };
+
+export const metadata = projectMetadata(project);
 
 export default function TokenSparsityPage() {
   return <ProjectLayout project={project} />;

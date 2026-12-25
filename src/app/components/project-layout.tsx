@@ -34,6 +34,8 @@ export type ProjectData = {
     problem: string;
     approach: string;
     insight: string;
+    /** What did not work, or is still open. */
+    failed: string;
   };
   features: ProjectFeature[];
   metrics: ProjectMetric[];
@@ -43,9 +45,15 @@ export type ProjectData = {
   /** Runs on the owner's machines with no public repository: no code link is shown. */
   localTool?: boolean;
   liveUrl?: string;
+  /** Says what the live link really is when it is not a full demo. */
+  liveLabel?: string;
 };
 
+/** Only figures belong under "measured or counted"; words like "SSE" are already in the stack list. */
+const isFigure = (metric: ProjectMetric) => /^([\d$<~]|None)/.test(metric.value);
+
 export function ProjectLayout({ project }: { project: ProjectData }) {
+  const figures = project.metrics.filter(isFigure);
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -54,11 +62,11 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
       <section className="pt-32 pb-16 md:pt-40 md:pb-24">
         <div className="max-w-5xl mx-auto px-6">
           <Link
-            href="/"
+            href="/projects"
             className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground transition-colors mb-10"
           >
             <ArrowLeft size={14} />
-            All work
+            All case studies
           </Link>
 
           <div>
@@ -82,7 +90,7 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
                 {project.tagline}
               </p>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 {project.localTool ? (
                   <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium border border-border text-muted">
                     <HardDrive size={14} />
@@ -112,7 +120,7 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium border border-border hover:border-foreground/30 transition-colors"
                   >
                     <ExternalLink size={15} />
-                    Live Demo
+                    {project.liveLabel ?? "Live demo"}
                   </a>
                 )}
               </div>
@@ -159,6 +167,9 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
             </p>
           </Reveal>
 
+          <Reveal>
+            <h2 className="text-2xl md:text-3xl font-bold mb-8">What it is</h2>
+          </Reveal>
           <div className="grid md:grid-cols-2 gap-12">
             <Reveal delay={200} direction="left">
               <div>
@@ -185,7 +196,7 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
           <Reveal delay={400}>
             <div className="mt-12 p-6 rounded-xl bg-card border border-border">
               <h3 className="text-xs font-mono tracking-widest text-muted mb-3 uppercase">
-                Key Insight
+                What I learned
               </h3>
               <p className="text-lg leading-relaxed">
                 {project.narrative.insight}
@@ -233,12 +244,16 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
       {/* Metrics */}
       <section className="py-16 border-y border-border">
         <div className="max-w-4xl mx-auto px-6">
+          <h2 className="text-2xl md:text-3xl font-bold mb-10">What I measured or counted</h2>
+          {figures.length === 0 && (
+            <p className="text-lg text-muted">Nothing yet. This page describes what was built, not a result.</p>
+          )}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {project.metrics.map((metric, i) => (
+            {figures.map((metric, i) => (
               <Reveal key={metric.label} delay={i * 100}>
-                <div className="text-center">
+                <div>
                   <div
-                    className="text-3xl md:text-4xl font-bold mb-1"
+                    className="text-2xl md:text-3xl font-bold mb-1 break-words"
                     style={{ color: project.accentColor }}
                   >
                     {metric.value}
@@ -253,16 +268,28 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
         </div>
       </section>
 
+      {/* What failed */}
+      <section className="py-20 border-b border-border">
+        <div className="max-w-4xl mx-auto px-6">
+          <Reveal>
+            <h2 className="text-2xl md:text-3xl font-bold mb-6">What failed, or is still open</h2>
+            <p
+              className="text-lg leading-relaxed max-w-3xl pl-6 border-l-2"
+              style={{ borderColor: project.accentColor }}
+            >
+              {project.narrative.failed}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Features */}
       <section className="py-20">
         <div className="max-w-5xl mx-auto px-6">
           <Reveal>
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">
+            <h2 className="text-2xl md:text-3xl font-bold mb-10">
               How it works
             </h2>
-            <p className="text-muted mb-12 max-w-xl">
-              The architecture behind the system.
-            </p>
           </Reveal>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -297,7 +324,7 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
             <h2 className="text-xl font-bold mb-6">Built with</h2>
             <div className="flex flex-wrap gap-2">
               {project.techStack.map((tech) => (
-                <span key={tech} className="skill-tag">
+                <span key={tech} className="px-3 py-1.5 rounded-full text-sm border border-border bg-card text-foreground">
                   {tech}
                 </span>
               ))}
@@ -329,7 +356,7 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
         <div className="max-w-2xl mx-auto px-6 text-center">
           <Reveal>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              {project.localTool ? "A local tool" : "See the code"}
+              {project.localTool ? "A local tool" : PRIVATE_REPOS.has(project.slug) ? "Private source" : "See the code"}
             </h2>
             {project.localTool ? (
               <p className="text-muted mb-8">

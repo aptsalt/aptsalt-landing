@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Layers,
   Scale,
@@ -10,6 +8,7 @@ import {
 } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "acma",
@@ -23,9 +22,11 @@ const project: ProjectData = {
     problem:
       "Every long-context LLM eventually slams into the same wall: the KV cache won't fit. The field responded with three separate escape hatches — compress the prompt (LLMLingua), quantize the cache (KIVI), or evict tokens (H2O) — each invented in isolation, each tuned against its own baseline. In practice you're forced to pick one lever, apply it uniformly, and eat the accuracy cost. Nobody was asking the obvious question: under a fixed memory budget, which lever should you pull for which token?",
     approach:
-      "ACMA reframes the whole thing as one allocation. Each token gets a value score from its attention entropy, then a single greedy search decides its fate: compress it with LLMLingua-2, assign it a KV precision tier, or evict it entirely — all against one GPU memory budget. FP16 and INT8 tiers are real; INT4 and INT2 are still stored in int8, so they save nothing over INT8 today. Designed around Llama-3.1-8B-Instruct.",
+      "ACMA reframes the whole thing as one allocation. Each token gets a value score from its attention entropy, then a single greedy search decides its fate: compress it with LLMLingua-2, assign it a KV precision tier, or evict it entirely — all against one GPU memory budget. Precision tiers and eviction run under one budget today; the compression ratio is still set separately. INT8, INT4 and INT2 are all stored at their real width. Designed around Llama-3.1-8B-Instruct.",
     insight:
       "The three levers aren't competitors — they're a single design space. My hypothesis is that a token that's cheap to compress shouldn't also be paying for FP16 cache, and a token worth keeping at full precision shouldn't be a candidate for eviction. Once you score tokens by attention entropy and let one allocator trade compression against precision against eviction, the budget can become a dial instead of a cliff.",
+    failed:
+      "No quality result exists yet. Nothing has been run with the target Llama 3.1 8B model or on a GPU; the behaviour is covered by CPU tests on a tiny random model. What I can back is storage size only: for an 8,192-token prompt the mixed-precision cache stores 45.9% of the FP16 size. Peak memory during attention is not reduced, and the compression ratio is still set by hand instead of chosen jointly.",
   },
   features: [
     {
@@ -44,7 +45,7 @@ const project: ProjectData = {
       icon: <Scale size={20} />,
       title: "Per-Token Precision Tiers",
       description:
-        "Mixed-precision KV cache assigned per token rather than uniformly. FP16 / INT8 are real; INT4 / INT2 are held in int8 for now.",
+        "Mixed-precision KV cache assigned per token rather than uniformly. INT4 and INT2 are bit-packed, so the stored size really shrinks.",
     },
     {
       icon: <Layers size={20} />,
@@ -62,14 +63,14 @@ const project: ProjectData = {
       icon: <Cpu size={20} />,
       title: "Research Prototype",
       description:
-        "Designed for Llama-3.1-8B-Instruct. The benchmark runner does not call the allocator yet, so there are no retrieval results to report.",
+        "Designed for Llama-3.1-8B-Instruct. The benchmark runner calls the allocator, but it has not been run on that model, so there are no retrieval results to report.",
     },
   ],
   metrics: [
-    { value: "3", label: "Joint Levers" },
-    { value: "FP16/INT8", label: "Real Precision Tiers" },
-    { value: "1", label: "Unified Budget" },
-    { value: "Prototype", label: "Research Stage" },
+    { value: "45.9%", label: "Stored cache, mixed tiers vs FP16 (8,192 tokens)" },
+    { value: "51.2%", label: "Stored cache, INT8 vs FP16" },
+    { value: "26.2%", label: "Stored cache, INT4 vs FP16" },
+    { value: "None yet", label: "Quality results on the target model" },
   ],
   techStack: [
     "Python",
@@ -82,6 +83,8 @@ const project: ProjectData = {
   ],
   githubUrl: "https://github.com/aptsalt/acma",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function AcmaPage() {
   return <ProjectLayout project={project} />;

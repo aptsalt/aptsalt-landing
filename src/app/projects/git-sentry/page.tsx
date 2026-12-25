@@ -1,5 +1,3 @@
-"use client";
-
 import {
   ShieldAlert,
   Cpu,
@@ -10,6 +8,7 @@ import {
 } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "git-sentry",
@@ -26,6 +25,8 @@ const project: ProjectData = {
       "Git Sentry splits review into two cost layers. Layer 1 runs three local Ollama reviewers plus a rule-based gatekeeper on git add and git push — zero API cost, feedback at the keyboard, and only the push can be blocked. Layer 2 lives in GitHub Actions CI and can call Claude Sonnet on just the files Layer 1 flagged as complex; by default it reviews the whole diff.",
     insight:
       "Treating model spend as an architectural decision instead of a config value changes the economics: CI can send only the flagged files to the API and skip the boilerplate. The local pass also gives the dual-phase scanner a free first look — instant regex catches the obvious leaks before a single token is spent, and the LLM phase reserves its budget for the OWASP and auth reasoning that regex can't do.",
+    failed:
+      "In CI, files the classifier leaves out are not reviewed by any model, so a wrong classification is a blind spot. When the whole diff is sent instead, it is cut at 15,000 characters. The commit hook only reports; the push hook is the one that blocks. How often the reviewers are right has not been measured here.",
   },
   features: [
     {
@@ -83,6 +84,8 @@ const project: ProjectData = {
   ],
   githubUrl: "https://github.com/aptsalt/git-sentry",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function GitSentryPage() {
   return <ProjectLayout project={project} />;

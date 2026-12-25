@@ -1,8 +1,7 @@
-"use client";
-
 import { Activity, Box, Webhook, Clock, Coins, Eye } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "claude-dashboard",
@@ -20,6 +19,8 @@ const project: ProjectData = {
       "Built a monitoring dashboard that Claude Code hooks post events to. The page polls its API routes every 10 seconds, draws agents, MCP servers, skills and teams as nodes on a canvas, and charts tool usage, cost, sessions and model tokens. It reads the ~/.claude directory, and you can manage agents and MCP servers from the same place.",
     insight:
       "The canvas view makes an invisible setup visible: which agents, MCP servers, skills and teams exist, and which are active right now. Pair that with a live event feed and you stop guessing what a session is doing. Observability is the feature.",
+    failed:
+      "The cost chart is a rough figure, because it prices every token at output rates. The dashboard polls every 10 seconds instead of streaming, so it can lag a fast session. It has no authentication, so it stays on localhost.",
   },
   features: [
     {
@@ -75,8 +76,11 @@ const project: ProjectData = {
     "React 19",
   ],
   githubUrl: "https://github.com/aptsalt/claude-dashboard",
-  liveUrl: "http://localhost:3457",
+  liveUrl: "https://aptsalt.github.io/claude-dashboard/",
+  liveLabel: "Project page",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function ClaudeDashboardPage() {
   return <ProjectLayout project={project} />;

@@ -1,8 +1,7 @@
-"use client";
-
 import { Search, Network, BarChart3, Lightbulb, BookOpen, Sparkles } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "nosce",
@@ -20,6 +19,8 @@ const project: ProjectData = {
       "Nosce starts with you: what you already know and the world you work in. When you ask about a new concept, its analogy engine explains it through that world, so the unfamiliar arrives in familiar terms. Spaced repetition is there at the API level for coming back to what you learned.",
     insight:
       "Self-knowledge turns out to be a learning tool. The same concept needs a different door for different people, and the best one is usually built from things they already know well. Personalizing the analogy matters more than polishing one explanation for everyone.",
+    failed:
+      "I have not measured whether a personal analogy helps anyone learn faster, and that is the whole premise. Without a model key, generation falls back to a built-in template, which is a placeholder and not a real analogy.",
   },
   features: [
     {
@@ -74,6 +75,8 @@ const project: ProjectData = {
   ],
   githubUrl: "https://github.com/aptsalt/nosce",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function NoscePage() {
   return <ProjectLayout project={project} />;

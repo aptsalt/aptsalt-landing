@@ -1,8 +1,7 @@
-"use client";
-
 import { GraduationCap, BookOpen, Dumbbell, TrendingUp, Terminal, Award } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "context-engineering-academy",
@@ -20,6 +19,8 @@ const project: ProjectData = {
       "Built 6 academies as one static site: Context Engineering, Agent Observability, LLM Evals, Agentic RAG, Multi-Agent, and Tool Use & MCP. 74 chapters with bad-versus-good code examples, anti-patterns, best-practice checklists and curated resources, plus playgrounds where you toggle context components and watch a quality score move.",
     insight:
       "The best teaching tool turned out to be contrast. In the playgrounds you switch context components on and off and watch the quality score change, and the chapters put bad code next to good. Seeing what goes missing teaches context budgeting faster than any lecture could.",
+    failed:
+      "The playgrounds are scripted. Every response and every 0 to 100 score was written by hand; no model is called and nothing is measured, so they show the idea and do not prove it. The enterprise edition is a set of types and notes, with no server behind it.",
   },
   features: [
     {
@@ -75,7 +76,10 @@ const project: ProjectData = {
     "GitHub Pages",
   ],
   githubUrl: "https://github.com/aptsalt/context-engineering-academy",
+  liveUrl: "https://aptsalt.github.io/context-engineering-academy/",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function ContextEngineeringAcademyPage() {
   return <ProjectLayout project={project} />;
