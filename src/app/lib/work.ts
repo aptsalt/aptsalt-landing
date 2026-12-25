@@ -1,0 +1,359 @@
+export type Work = {
+  slug: string;
+  name: string;
+  line: string;
+  stat: string;
+  statLabel: string;
+  tags: string[];
+  live?: string;
+  /** No case-study page under /projects. */
+  noPage?: boolean;
+  lead?: boolean;
+};
+
+export type WorkChapter = {
+  id: string;
+  numeral: string;
+  name: string;
+  accent: string;
+  title: string[];
+  body: string;
+  work: Work[];
+};
+
+export const chapters: WorkChapter[] = [
+  {
+    id: "weights",
+    numeral: "I",
+    name: "Weights",
+    accent: "#9aa6ff",
+    title: ["First, down", "to the weights."],
+    body: "Before using a model through an API, I built the primitives myself: pre-training, preference alignment, reinforcement learning, and inference at the memory level.",
+    work: [
+      {
+        slug: "ml-portfolio",
+        name: "ML Portfolio",
+        line: "A GPT written by hand and aligned with DPO, a PPO game agent written by hand, and hybrid BM25 + FAISS retrieval. All in PyTorch.",
+        stat: "3",
+        statLabel: "systems from scratch",
+        tags: ["PyTorch", "DPO", "PPO + GAE"],
+        lead: true,
+      },
+      {
+        slug: "parameter-golf",
+        name: "Parameter Golf",
+        line: "OpenAI's efficiency challenge: the best language model that fits in 16 MB and trains in ten minutes. My entry builds on the baseline with EMA, late QAT and a bigram hash. Not yet scored.",
+        stat: "16 MB",
+        statLabel: "whole-model budget",
+        tags: ["Quantization", "EMA", "Bigram hash"],
+      },
+      {
+        slug: "acma",
+        name: "ACMA",
+        line: "A research prototype that spends one GPU memory budget across prompt compression, KV-cache precision and token eviction.",
+        stat: "INT2",
+        statLabel: "lowest KV-cache tier",
+        tags: ["KV cache", "Bit-packing", "Greedy search"],
+      },
+    ],
+  },
+  {
+    id: "plumbing",
+    numeral: "II",
+    name: "Plumbing",
+    accent: "#62ccff",
+    title: ["Then the system", "around the model."],
+    body: "Models are the easy part. The work is routing, caching, retrieval, evaluation and review, and making all of it run on one consumer GPU.",
+    work: [
+      {
+        slug: "llm-gateway",
+        name: "LLM Gateway",
+        line: "One OpenAI-compatible API in front of five providers, with cost routing, semantic caching, circuit-breaker failover and Prometheus metrics.",
+        stat: "5",
+        statLabel: "providers, one API",
+        tags: ["Hono", "Redis", "137 tests"],
+        lead: true,
+      },
+      {
+        slug: "rag-eval-engine",
+        name: "RAG Eval Engine",
+        line: "Retrieval with evaluation built in: BM25 and dense search fused with RRF, and every answer scored so a quality regression shows up.",
+        stat: "88",
+        statLabel: "tests",
+        tags: ["Qdrant", "RRF", "LLM as judge"],
+        lead: true,
+      },
+      {
+        slug: "agenthire",
+        name: "AgentHire",
+        line: "Five agents in one pipeline. Each agent is its own MCP server, and the graph pauses for a human before it acts.",
+        stat: "5",
+        statLabel: "agents, one graph",
+        tags: ["LangGraph", "MCP", "Ollama"],
+        lead: true,
+      },
+      {
+        slug: "enterprise-playground",
+        name: "Enterprise Playground",
+        line: "A local 14B model with RAG over enterprise UI patterns, so product managers generate prototypes without a token bill.",
+        stat: "$0",
+        statLabel: "per token",
+        tags: ["QLoRA", "ChromaDB", "One GPU"],
+      },
+      {
+        slug: "git-sentry",
+        name: "Git Sentry",
+        line: "Three local reviewers and a rule-based gatekeeper stop a risky push before it leaves the machine.",
+        stat: "3",
+        statLabel: "local reviewers",
+        tags: ["Ollama", "Git hooks", "GitHub Actions"],
+      },
+      {
+        slug: "context-engineering-academy",
+        name: "Context Engineering Academy",
+        line: "Six academies that teach context, evals, agents, MCP and observability through scored playgrounds.",
+        stat: "74",
+        statLabel: "chapters",
+        tags: ["Next.js", "Scored playgrounds"],
+        live: "https://aptsalt.github.io/context-engineering-academy/",
+      },
+      {
+        slug: "claude-pilot",
+        name: "Claude Pilot",
+        line: "A monitoring dashboard for Claude Code: sessions, agents, costs and MCP servers in one place.",
+        stat: "321",
+        statLabel: "tests",
+        tags: ["TypeScript", "SQLite", "SSE"],
+      },
+      {
+        slug: "claude-dashboard",
+        name: "Claude Dashboard",
+        line: "A canvas view of every agent, skill, team and MCP server in a Claude Code setup.",
+        stat: "10 s",
+        statLabel: "refresh",
+        tags: ["Hooks", "Canvas"],
+        live: "https://aptsalt.github.io/claude-dashboard/",
+      },
+      {
+        slug: "tech-deep-dive",
+        name: "Tech Deep Dive",
+        line: "Written breakdowns of the projects on this page and the technology under each one.",
+        stat: "67",
+        statLabel: "write-ups",
+        tags: ["TypeScript", "Static export"],
+        live: "https://aptsalt.github.io/tech-deep-dive/",
+      },
+      {
+        slug: "harvest",
+        name: "Harvest",
+        line: "Fans a batch of AI tasks out across free model quotas and local models, and recovers when one fails.",
+        stat: "$0",
+        statLabel: "per batch",
+        tags: ["Playwright", "Local models"],
+        noPage: true,
+      },
+      {
+        slug: "composio-hiring-pipeline",
+        name: "Composio Hiring Pipeline",
+        line: "A hiring-pipeline agent on the Composio SDK, built as a platform engineering exercise.",
+        stat: "Demo",
+        statLabel: "SDK exercise",
+        tags: ["Composio", "LLM agent"],
+        noPage: true,
+      },
+    ],
+  },
+  {
+    id: "trust",
+    numeral: "III",
+    name: "Trust",
+    accent: "#63e2ac",
+    title: ["Then back to the", "bank, with agents."],
+    body: "Answers grounded in citations, a human approving every action, and an audit trail that can be checked. The same pattern, built three ways.",
+    work: [
+      {
+        slug: "meridian",
+        name: "Meridian",
+        line: "A banking-policy copilot simulated in the browser: grounded answers, human approval, and a hash chain you can verify. Angular 22, zoneless, signals first.",
+        stat: "0",
+        statLabel: "zones",
+        tags: ["Angular 22", "Signals", "DPoP"],
+        live: "https://aptsalt.github.io/meridian/",
+        lead: true,
+      },
+      {
+        slug: "alpha-advisor",
+        name: "ALPHA Advisor",
+        line: "A wealth-advisory copilot on LangGraph. It pauses for a human, retrieves from a knowledge graph, and writes every step to a SHA-256 hash chain.",
+        stat: "SHA-256",
+        statLabel: "audit chain",
+        tags: ["LangGraph", "GraphRAG", "Neo4j"],
+        live: "https://aptsalt.github.io/alpha-advisor/",
+        lead: true,
+      },
+      {
+        slug: "beacon",
+        name: "Beacon",
+        line: "An agentic workspace with no UI, markdown or streaming libraries: cited answers, approved actions, feedback on a span of text.",
+        stat: "74 KB",
+        statLabel: "whole client",
+        tags: ["React 19", "Cohere v2", "SSE"],
+        lead: true,
+      },
+      {
+        slug: "sentinel-l4-trust-engine",
+        name: "Sentinel",
+        line: "A prototype trust score for purchases made by agents, with a dispute model trained on synthetic data.",
+        stat: "0–1000",
+        statLabel: "trust score",
+        tags: ["Prototype", "Stripe"],
+        noPage: true,
+      },
+      {
+        slug: "nosce",
+        name: "Nosce",
+        line: "Explains a new idea through something you already know, then quizzes you on it.",
+        stat: "33",
+        statLabel: "tests",
+        tags: ["Analogy engine", "Quizzes"],
+      },
+      {
+        slug: "brainrot-index",
+        name: "BrainRot Index",
+        line: "Scores a piece of thinking on six cognitive dimensions.",
+        stat: "6",
+        statLabel: "dimensions",
+        tags: ["Gemini", "Scoring"],
+        noPage: true,
+      },
+    ],
+  },
+  {
+    id: "market",
+    numeral: "IV",
+    name: "Market",
+    accent: "#ffb65c",
+    title: ["And out to", "real people."],
+    body: "Products that are live today, with sign-in and real domains, and the visual craft that sits on top of the systems.",
+    work: [
+      {
+        slug: "naviklab",
+        name: "NavikLab",
+        line: "Scores how a developer steers an AI agent, across six cognitive dimensions. Live, with sign-in and plans.",
+        stat: "6",
+        statLabel: "dimensions scored",
+        tags: ["Next.js", "Supabase", "Stripe"],
+        live: "https://naviklab.com",
+        lead: true,
+      },
+      {
+        slug: "discuria",
+        name: "Discuria",
+        line: "Daily critical-thinking training on real scenarios, with spoken prompts, a ranked mode and a score for how you reason.",
+        stat: "Live",
+        statLabel: "discuria.space",
+        tags: ["Next.js", "Neural TTS"],
+        live: "https://discuria.space",
+        noPage: true,
+        lead: true,
+      },
+      {
+        slug: "animated-webgl-library",
+        name: "Animated WebGL Library",
+        line: "Standalone WebGL pages with no build step. Shaders, figures and generated ambient sound.",
+        stat: "130",
+        statLabel: "pages",
+        tags: ["Three.js", "GLSL", "No build"],
+        live: "https://aptsalt.github.io/animated-webgl-library/",
+      },
+      {
+        slug: "mole-world-dashboard",
+        name: "Mole World Dashboard",
+        line: "A film-production control room: pipeline monitoring, a storyboard viewer and a voice lab.",
+        stat: "43",
+        statLabel: "API routes",
+        tags: ["Next.js", "SSE", "JSON jobs"],
+      },
+      {
+        slug: "smarnh",
+        name: "Smarnh",
+        line: "Friends react to the same video at different times, and it is cut together as one.",
+        stat: "Live",
+        statLabel: "group reactions",
+        tags: ["Supabase", "Async video"],
+        live: "https://reaction-app-lyart.vercel.app",
+        noPage: true,
+      },
+      {
+        slug: "thinkforge",
+        name: "ThinkForge",
+        line: "The platform under Discuria: show how you think, not only what you know.",
+        stat: "Platform",
+        statLabel: "cognitive scoring",
+        tags: ["Next.js", "Scoring"],
+        noPage: true,
+      },
+      {
+        slug: "podcast-factory",
+        name: "Podcast Factory",
+        line: "Pipeline parts for a multi-brand podcast: script, speech, video and publishing.",
+        stat: "4",
+        statLabel: "stages",
+        tags: ["TTS", "Rendering"],
+        noPage: true,
+      },
+    ],
+  },
+];
+
+export const experience = [
+  {
+    period: "2026 —",
+    role: "AI Engineer, Frontend Lead",
+    company: "Citibank, via Scadea",
+    place: "",
+    note: "A writing assistant for analysts: retrieval over very large, image-heavy documents, with parallel agents drafting multi-section reports. I lead the analyst workspace.",
+  },
+  {
+    period: "2021 — 2026",
+    role: "Senior Consultant, Frontend Lead and Applied AI",
+    company: "FINRA · BMO",
+    place: "Toronto / New York",
+    note: "Redesigned Angular and NgRx workflows on a regulatory platform, set the end-to-end testing strategy behind bi-weekly releases, and built AI tooling for test generation, design-to-code and code review.",
+  },
+  {
+    period: "2019 — 2021",
+    role: "Senior Frontend Developer",
+    company: "Home Depot",
+    place: "Toronto",
+    note: "Architected the organisation-wide Angular component library used across customer-facing and internal apps.",
+  },
+  {
+    period: "2019",
+    role: "Full Stack Developer",
+    company: "CIBC",
+    place: "Toronto",
+    note: "A payment platform for international student fee disbursement.",
+  },
+  {
+    period: "2018 — 2019",
+    role: "Full Stack Developer",
+    company: "TD Bank",
+    place: "Toronto",
+    note: "A credit card application with an instant approval flow.",
+  },
+  {
+    period: "2012 — 2016",
+    role: "Full Stack Developer",
+    company: "Nico Info Systems",
+    place: "Hyderabad",
+    note: "Enterprise web applications in Java, Spring Boot and Angular.",
+  },
+];
+
+export const skills = [
+  { label: "Frontend", items: ["Angular", "React", "Next.js", "TypeScript", "NgRx / RxJS", "Tailwind", "Three.js / WebGL"] },
+  { label: "AI engineering", items: ["RAG pipelines", "LangGraph", "MCP", "LLM-as-judge evals", "QLoRA fine-tuning", "Semantic caching", "Multi-provider routing"] },
+  { label: "Backend and data", items: ["FastAPI", "Hono", "Node.js", "Java / Spring", "PostgreSQL", "Redis", "Qdrant", "Neo4j"] },
+  { label: "Testing and delivery", items: ["Playwright", "Cypress", "Vitest", "GitHub Actions", "Docker", "Prometheus", "Grafana"] },
+];

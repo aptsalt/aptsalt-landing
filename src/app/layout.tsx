@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { SmoothScrollProvider } from "./components/smooth-scroll-provider";
 import "./globals.css";
 
@@ -11,6 +11,13 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const serif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 const SITE = "https://aptsalt.github.io/aptsalt-landing";
@@ -25,7 +32,7 @@ export const metadata: Metadata = {
   keywords: ["AI Engineer", "Frontend Lead", "Angular", "Next.js", "LangGraph", "Agentic AI", "RAG", "Tech Lead"],
   openGraph: {
     title: "Deepak Singh Kandari | Senior Frontend & AI Engineer",
-    description: "From Silicon to Sentience — agentic AI products and the frontend craft around them. 27 projects, one engineered lineage.",
+    description: "A decade building the screens banks run on, then down to the weights and back up. 27 projects in four chapters.",
     type: "website",
     url: SITE,
     siteName: "Deepak Singh Kandari — Portfolio",
@@ -34,7 +41,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Deepak Singh Kandari | Senior Frontend & AI Engineer",
-    description: "From Silicon to Sentience — agentic AI products, shipped end to end.",
+    description: "Down to the weights and back up: 27 projects in four chapters.",
     images: [OG],
   },
 };
@@ -58,12 +65,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} antialiased bg-background text-foreground`}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
