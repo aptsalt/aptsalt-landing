@@ -221,6 +221,7 @@ const VERT = /* glsl */ `
   uniform float uTime;
   uniform float uSize;
   uniform float uStill;
+  uniform float uIntro;
   varying float vGlow;
   void main() {
     float t = clamp((uT - aRand.x * 0.35) / 0.65, 0.0, 1.0);
@@ -233,6 +234,12 @@ const VERT = /* glsl */ `
       sin(aRand.x * 53.0 + uTime * 0.47)
     );
     p += drift * (bulge * 0.85 + 0.014) * (1.0 - uStill);
+    // Arrival: every particle starts far out, swirls in and settles into the first shape.
+    float gather = clamp((uIntro - aRand.z * 0.45) / 0.55, 0.0, 1.0);
+    float away = pow(1.0 - gather, 3.0);
+    float turn = away * 2.4;
+    p.xz = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * p.xz;
+    p += (normalize(p + drift * 0.6 + 0.001) * (3.0 + aRand.x * 4.5) + vec3(0.0, 2.2, 0.0)) * away;
     float phase = mix(aFrom.w, aTo.w, t);
     float pulse = pow(0.5 + 0.5 * sin(6.2831853 * (phase * 1.5 - uTime * 0.22)), 8.0) * (1.0 - uStill);
     vGlow = pulse;
@@ -297,6 +304,7 @@ export const createStory = (canvas: HTMLCanvasElement, opts: { reducedMotion: bo
     uTime: { value: 0 },
     uSize: { value: 1 },
     uStill: { value: opts.reducedMotion ? 1 : 0 },
+    uIntro: { value: opts.reducedMotion ? 1 : 0 },
     uOpacity: { value: 0 },
     uColA: { value: colours[0].clone() },
     uColB: { value: colours[1].clone() },
@@ -360,7 +368,8 @@ export const createStory = (canvas: HTMLCanvasElement, opts: { reducedMotion: bo
   let running = false;
 
   const render = () => {
-    const dt = Math.min(clock.getDelta(), 0.05);
+    const elapsed = clock.getDelta();
+    const dt = Math.min(elapsed, 0.05);
     const time = clock.elapsedTime;
     const ease = opts.reducedMotion ? 1 : 1 - Math.exp(-dt * 5);
 
@@ -371,6 +380,8 @@ export const createStory = (canvas: HTMLCanvasElement, opts: { reducedMotion: bo
     if (index !== pair) loadPair(index);
     uniforms.uT.value = shown - index;
     uniforms.uTime.value = time;
+    // The arrival plays once, and only for visitors who land on the opening.
+    uniforms.uIntro.value = target.shape > 0.4 ? 1 : Math.min(1, uniforms.uIntro.value + Math.min(elapsed, 0.25) / 3.2);
 
     const narrow = camera.aspect < 1;
     side += ((narrow ? 0 : target.side) - side) * ease;

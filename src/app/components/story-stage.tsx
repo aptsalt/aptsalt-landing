@@ -87,6 +87,8 @@ export function StoryStage({ chapters }: { chapters: Chapter[] }) {
           side = el.dataset.focus === "right" ? 1 : 0;
         }
       }
+      // Through the opening scene the sculpture keeps to the right, clear of the prologue text.
+      if (shape < 0.5) side = 1;
       lastShape = shape;
       sceneRef.current?.setState({ shape, focus, side });
 
