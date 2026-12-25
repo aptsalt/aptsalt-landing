@@ -227,6 +227,11 @@
   .close {
     padding-bottom: 4vh;
   }
+  /* The sculpture sits behind this line on a phone. */
+  .close .chapter-mark {
+    color: var(--ink);
+    text-shadow: 0 0 6px #07080a, 0 0 6px #07080a, 0 0 12px #07080a;
+  }
 }
 
 @media (max-width: 560px) {

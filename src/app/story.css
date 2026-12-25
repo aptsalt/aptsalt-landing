@@ -65,7 +65,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 1.4rem var(--gutter) 2.2rem;
-  background: linear-gradient(to bottom, rgba(7, 8, 10, 0.94) 35%, rgba(7, 8, 10, 0));
+  background: linear-gradient(to bottom, rgba(7, 8, 10, 0.97) 58%, rgba(7, 8, 10, 0));
   font-size: 0.8rem;
   letter-spacing: 0.01em;
 }
@@ -943,7 +943,7 @@ a.work-link:hover {
   flex-direction: column;
   gap: 1.4rem;
 }
-.plate-stack .plate-frame:last-child {
+.plate-stack .plate-frame:last-child:not(:first-child) {
   width: 62%;
   margin-left: auto;
 }
@@ -980,7 +980,7 @@ a.work-link:hover {
   .plate-pair {
     grid-template-columns: 1fr;
   }
-  .plate-stack .plate-frame:last-child {
+  .plate-stack .plate-frame:last-child:not(:first-child) {
     width: 100%;
   }
 }
