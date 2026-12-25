@@ -1132,6 +1132,8 @@ a.work-link:hover {
 .plate-notes div {
   display: flex;
   flex-direction: column-reverse;
+  /* reversed column: flex-end is the top, so every figure sits on one line whatever its label length */
+  justify-content: flex-end;
   gap: 0.35rem;
 }
 .workshop-counts dt,

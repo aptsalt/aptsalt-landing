@@ -303,7 +303,7 @@ export function Workshop() {
         <Clip name="clip-knife" alt="A knife drawn across a whetstone on a wooden board" label="4090 laptop · image to video" width={544} height={960} />
         <Clip name="clip-rice" alt="Hands folding steaming sushi rice in a wooden tub" label="4090 laptop · image to video" width={544} height={960} />
         <Clip name="clip-wafer" alt="A slow push-in on a silicon wafer throwing rainbow reflections" label="DGX · dolly-in camera adapter" width={576} height={1024} />
-        <Clip name="clip-teardown" alt="An exploded view of a server rack coming apart on a glossy floor" label="Blender · teardown explainer" width={720} height={900} />
+        <Clip name="clip-teardown" alt="An exploded view of a server rack coming apart on a glossy floor, animated in Blender from NVIDIA's SimReady rack model" label="Blender · teardown explainer · rack model by NVIDIA, CC BY 4.0" width={720} height={900} />
       </div>
 
       {/* 05 clone */}
@@ -359,8 +359,8 @@ export function Workshop() {
             <Frame
               shot={{
                 src: "cathedral.webp",
-                alt: "A gothic cathedral nave with a rose window, rendered from a set rebuilt from one reference frame",
-                label: "Cathedral set, rebuilt from one reference frame",
+                alt: "A gothic cathedral nave with a rose window, rendered locally from a Blender set built to match a frame of a public Google demo",
+                label: "Not a film: a test set, rebuilt in Blender to match one frame of a public Google demo",
                 width: 1368,
                 height: 768,
               }}
@@ -417,7 +417,7 @@ export function Workshop() {
               shot={{
                 src: "karkhana-timeline.webp",
                 alt: "Screenshot of a browser video editor with a preview, a four-track timeline and tabs for clip, bin, inbox and storyboard",
-                label: "Karkhana · timeline editor",
+                label: "Karkhana · timeline editor, on a test project",
                 width: 1440,
                 height: 900,
               }}
