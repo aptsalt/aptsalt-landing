@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Lock, Mail } from "lucide-react";
 import { Github, Linkedin } from "./components/brand-icons";
 import { StoryStage } from "./components/story-stage";
+import { Workshop } from "./components/workshop";
 import { PRIVATE_REPOS } from "./lib/private-repos";
 import { chapters, experience, skills, type Work, type WorkChapter } from "./lib/work";
 import "./story.css";
@@ -202,6 +203,8 @@ export default function Home() {
         {chapters.map((chapter, i) => (
           <ChapterSection key={chapter.id} chapter={chapter} scene={i + 1} offset={offsets[i]} />
         ))}
+
+        <Workshop />
 
         <section id="road" className="chapter road" data-scene={5} data-chapter={4} style={{ ["--accent" as string]: "#e9e4da" }}>
           <header className="chapter-open" data-focus="right">
