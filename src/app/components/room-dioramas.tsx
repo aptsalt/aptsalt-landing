@@ -282,7 +282,7 @@ export function HarnessDiorama() {
     <Figure
       wide
       label="Isometric drawing of a room in two lanes. Back lane: a shelf of playbooks, a drawer cabinet of notes and three machines, each holding a copy of a note. Front lane: four agents waiting in line at a gate, one agent past it, and a GPU bench with one large job and one small job."
-      steps={["Playbooks: 95 written procedures", "Memory notes: 348", "Synced to all three machines", "Agents read first, then wait", "One GPU lease: 2,208 turns granted", "A small job may run beside a big one"]}
+      steps={["Playbooks: 95 written procedures", "Memory notes: 345", "Synced to all three machines", "Agents read first, then wait", "One GPU lease: 2,208 turns granted", "A small job may run beside a big one"]}
     >
       <Floor w={9.2} d={5.6} />
       <Wire path={[[1.0, 1.4], [7.4, 1.4]]} />
