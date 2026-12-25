@@ -51,6 +51,10 @@
   .workshop figcaption {
     letter-spacing: 0.08em;
   }
+  .story .room-dio-key {
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+  }
   .work-link {
     font-size: 0.875rem;
   }
@@ -213,6 +217,10 @@
   .dio-role {
     font-size: 20.5px;
     letter-spacing: 0;
+    transform: translateY(5px);
+  }
+  .close {
+    padding-bottom: 4vh;
   }
 }
 
