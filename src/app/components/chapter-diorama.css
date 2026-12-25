@@ -1,0 +1,214 @@
+/* One isometric figure per work chapter. Colour comes from the chapter's own --accent. */
+.cd {
+  margin: 0 auto 12vh;
+  padding: 0 var(--gutter);
+  max-width: calc(46rem + 2 * var(--gutter));
+}
+.cd-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cd-accent {
+  fill: var(--accent);
+}
+.cd-line,
+.cd-pulse {
+  stroke: var(--accent);
+}
+.cd-leader {
+  stroke: var(--accent);
+  opacity: 0.5;
+}
+.cd-name {
+  font-family: var(--serif);
+  font-size: 19px;
+  fill: var(--ink);
+}
+.cd-role {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--dim);
+}
+.cd-caption {
+  margin: 1.4rem auto 0;
+  max-width: 34rem;
+  text-align: center;
+  text-wrap: balance;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--dim);
+}
+.cd-num {
+  display: none;
+  font-family: var(--mono);
+  font-size: 17px;
+  transform: translateY(-20px);
+  fill: var(--ink);
+}
+.cd-num-disc {
+  fill: #08090c;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.cd-legend {
+  display: none;
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1rem;
+}
+.cd-legend li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-left: 0.7rem;
+  border-left: 1px solid var(--accent);
+}
+.cd-legend-name {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink);
+}
+.cd-legend-name b {
+  margin-right: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--accent);
+}
+.cd-legend-role {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* calm motion */
+.cd-pulse {
+  animation: cd-run 3.6s linear infinite;
+}
+@keyframes cd-run {
+  from {
+    stroke-dashoffset: 160;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.cd-glow {
+  fill: var(--accent);
+  opacity: 0.08;
+  animation: cd-glow 4s ease-in-out infinite;
+}
+@keyframes cd-glow {
+  0%,
+  60%,
+  100% {
+    opacity: 0.08;
+  }
+  20% {
+    opacity: 0.85;
+  }
+}
+.cd-lamp {
+  animation: cd-lamp 3.6s ease-in-out infinite;
+}
+@keyframes cd-lamp {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.cd-draw {
+  stroke-dasharray: 1;
+  animation: cd-draw 6s ease-in-out infinite;
+}
+@keyframes cd-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  55%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.cd-barrier {
+  animation: cd-lift 6s ease-in-out infinite;
+}
+@keyframes cd-lift {
+  0%,
+  35%,
+  90%,
+  100% {
+    transform: translateY(0);
+  }
+  50%,
+  75% {
+    transform: translateY(-30px);
+  }
+}
+.cd-walk {
+  animation: cd-walk 3.2s ease-in-out infinite;
+}
+@keyframes cd-walk {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 700px) {
+  .cd {
+    margin-bottom: 9vh;
+  }
+  .cd-svg {
+    width: 116%;
+    margin-left: -8%;
+  }
+  .cd-tag,
+  .cd-leader,
+  .cd-dot {
+    display: none;
+  }
+  .cd-num {
+    display: block;
+  }
+  .cd-legend {
+    display: grid;
+  }
+  .cd-caption {
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-pulse,
+  .cd-glow,
+  .cd-lamp,
+  .cd-draw,
+  .cd-barrier,
+  .cd-walk {
+    animation: none;
+  }
+  .cd-pulse {
+    display: none;
+  }
+  .cd-glow {
+    opacity: 0.3;
+  }
+  .cd-draw {
+    stroke-dashoffset: 0;
+  }
+}
