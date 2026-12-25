@@ -32,7 +32,7 @@ const project: ProjectData = {
       icon: <Zap size={20} />,
       title: "Semantic Caching",
       description:
-        "Redis cosine similarity over Ollama embeddings at a 0.95 threshold. Catches rephrased queries without exact match, for non-streaming requests.",
+        "Redis cosine similarity over Ollama embeddings at a 0.95 threshold. For non-streaming requests. In the repo's own eval of 40 query pairs, that threshold served 35% of paraphrases from cache and a wrong answer for 10% of near-identical different questions, so it is not safe where one swapped word changes the answer.",
     },
     {
       icon: <Shield size={20} />,
@@ -62,7 +62,7 @@ const project: ProjectData = {
   metrics: [
     { value: "137", label: "Tests Passing" },
     { value: "5", label: "LLM Providers" },
-    { value: "Semantic", label: "Response Caching" },
+    { value: "82%", label: "Routing classifier, 90 held-out prompts" },
     { value: "7", label: "Dashboard Pages" },
   ],
   techStack: [

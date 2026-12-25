@@ -62,7 +62,7 @@ const project: ProjectData = {
       icon: <Activity size={20} />,
       title: "Live WebSocket Dashboard",
       description:
-        "Review results stream from SQLite over a WebSocket into a Next.js dashboard, so findings, scores, and blocked pushes surface in real time as the hooks and CI run.",
+        "While git-sentry push runs, the CLI streams agent progress and findings over a WebSocket into a Next.js dashboard, so each agent's result appears as it finishes.",
     },
   ],
   metrics: [

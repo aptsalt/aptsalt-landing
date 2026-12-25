@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ExternalLink, ArrowRight, Lock } from "lucide-react";
+import { ArrowLeft, ExternalLink, ArrowRight, HardDrive, Lock } from "lucide-react";
 import { PRIVATE_REPOS } from "../lib/private-repos";
 import { Github } from "./brand-icons";
 import { Navbar } from "./navbar";
@@ -39,7 +39,9 @@ export type ProjectData = {
   metrics: ProjectMetric[];
   techStack: string[];
   architecture?: string;
-  githubUrl: string;
+  githubUrl?: string;
+  /** Runs on the owner's machines with no public repository: no code link is shown. */
+  localTool?: boolean;
   liveUrl?: string;
 };
 
@@ -81,7 +83,12 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
               </p>
 
               <div className="flex items-center gap-3">
-                {PRIVATE_REPOS.has(project.slug) ? (
+                {project.localTool ? (
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium border border-border text-muted">
+                    <HardDrive size={14} />
+                    Local tool
+                  </span>
+                ) : PRIVATE_REPOS.has(project.slug) ? (
                   <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium border border-border text-muted">
                     <Lock size={14} />
                     Private repository
@@ -322,9 +329,13 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
         <div className="max-w-2xl mx-auto px-6 text-center">
           <Reveal>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              See the code
+              {project.localTool ? "A local tool" : "See the code"}
             </h2>
-            {PRIVATE_REPOS.has(project.slug) ? (
+            {project.localTool ? (
+              <p className="text-muted mb-8">
+                This runs on my own machines and has no public repository. Happy to walk through it on a call.
+              </p>
+            ) : PRIVATE_REPOS.has(project.slug) ? (
               <p className="text-muted mb-8">
                 The source for this project is private. Happy to walk through it on a call.
               </p>
