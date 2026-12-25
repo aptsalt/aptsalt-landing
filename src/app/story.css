@@ -758,3 +758,359 @@ a.work-link:hover {
     opacity: 1;
   }
 }
+
+/* ---------- interlude: worlds (Gaussian splat) ---------- */
+
+.worlds {
+  position: relative;
+  z-index: 2;
+  background: #07080a;
+}
+.worlds[data-walk] {
+  height: 340vh;
+}
+.worlds-stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 7rem var(--gutter) 2.4rem;
+}
+.worlds[data-walk] .worlds-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+.worlds-poster,
+.worlds-canvas,
+.worlds-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.worlds-poster {
+  object-fit: cover;
+}
+.worlds-canvas {
+  display: block;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.worlds[data-mode="live"] .worlds-canvas {
+  opacity: 1;
+}
+.worlds-shade {
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(7, 8, 10, 0.94) 0%, rgba(7, 8, 10, 0.82) 30%, rgba(7, 8, 10, 0.35) 52%, rgba(7, 8, 10, 0) 70%),
+    linear-gradient(0deg, rgba(7, 8, 10, 0.88) 0%, rgba(7, 8, 10, 0) 30%),
+    linear-gradient(180deg, rgba(7, 8, 10, 0.7) 0%, rgba(7, 8, 10, 0) 16%);
+}
+.worlds-copy,
+.worlds-foot {
+  position: relative;
+  z-index: 1;
+}
+.worlds-copy {
+  max-width: 33rem;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+.worlds-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffb65c;
+  margin-bottom: 1.8rem;
+}
+.worlds-rule {
+  width: 2.4rem;
+  height: 1px;
+  background: currentColor;
+}
+.worlds-beats {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+}
+.worlds-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.1rem;
+  text-wrap: balance;
+}
+.worlds-body {
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  line-height: 1.6;
+  color: #cfc9c0;
+}
+/* Walking mode: one beat at a time, stacked in the same place. */
+.worlds[data-walk] .worlds-beats {
+  display: grid;
+}
+.worlds[data-walk] .worlds-beat {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+  pointer-events: none;
+}
+.worlds[data-walk] .worlds-beat.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.worlds-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.worlds-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 2.8rem;
+  margin: 0;
+}
+.worlds-figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.3rem;
+}
+.worlds-figures dt {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.worlds-figures dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.worlds-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.worlds-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+.worlds[data-mode="live"] .worlds-dot {
+  background: #63e2ac;
+  box-shadow: 0 0 0 4px rgba(99, 226, 172, 0.18);
+}
+.worlds[data-mode="loading"] .worlds-dot {
+  background: #ffb65c;
+}
+@media (max-width: 760px) {
+  .worlds-stage {
+    padding: 0 0 2.4rem;
+    gap: 2rem;
+  }
+  .worlds-poster {
+    position: relative;
+    inset: auto;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .worlds-canvas,
+  .worlds-shade {
+    display: none;
+  }
+  .worlds-copy,
+  .worlds-foot {
+    padding: 0 var(--gutter);
+  }
+  .worlds-copy {
+    max-width: none;
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .worlds-canvas,
+  .worlds[data-walk] .worlds-beat {
+    transition: none;
+  }
+}
+
+/* ---------- the workshop: films, sets, clones, tools ---------- */
+
+.workshop {
+  position: relative;
+  z-index: 2;
+}
+.workshop-open {
+  padding: 26vh var(--gutter) 10vh;
+  max-width: 68rem;
+}
+.workshop-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 5.2vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.022em;
+  margin-bottom: 2rem;
+  text-wrap: balance;
+}
+.workshop-title em {
+  color: #ffb65c;
+}
+.workshop-lede {
+  max-width: 38rem;
+  font-size: clamp(1rem, 1.25vw, 1.18rem);
+  line-height: 1.6;
+  color: var(--dim);
+}
+.plate-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 1.6rem;
+}
+.plate-mark span {
+  color: #ffb65c;
+}
+.plate {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: center;
+  padding: 11vh var(--gutter);
+}
+@media (min-width: 901px) {
+  .plate {
+    padding-right: calc(var(--gutter) + 2rem);
+  }
+  .plate.is-flip .plate-copy {
+    order: 2;
+  }
+}
+.plate-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.4vw, 3.3rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.3rem;
+  text-wrap: balance;
+}
+.plate-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 31rem;
+  font-size: clamp(1rem, 1.12vw, 1.1rem);
+  line-height: 1.62;
+  color: var(--dim);
+}
+.plate-frame {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.plate-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: #0d0f13;
+}
+.plate-frame.is-tall {
+  max-width: 26rem;
+  margin-inline: auto;
+}
+.plate-frame figcaption {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.plate-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.plate-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+.plate-stack .plate-frame:last-child {
+  width: 62%;
+  margin-left: auto;
+}
+.token-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 3px;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  background: #0d0f13;
+}
+.token-grid i {
+  aspect-ratio: 1;
+  background: rgba(98, 204, 255, 0.16);
+}
+.token-grid i.is-hot {
+  background: #ffb65c;
+  animation: token-pulse 2.6s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+@keyframes token-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (max-width: 900px) {
+  .workshop-open {
+    padding-top: 16vh;
+  }
+  .plate {
+    grid-template-columns: 1fr;
+    padding: 7vh var(--gutter);
+  }
+  .plate-pair {
+    grid-template-columns: 1fr;
+  }
+  .plate-stack .plate-frame:last-child {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .token-grid i.is-hot {
+    animation: none;
+  }
+}

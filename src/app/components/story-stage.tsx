@@ -51,6 +51,7 @@ export function StoryStage({ chapters }: { chapters: Chapter[] }) {
     const scrubs = Array.from(document.querySelectorAll<HTMLElement>("[data-scrub]"));
     let frame = 0;
     let lastActive = -2;
+    let lastShape = 0;
 
     const measure = () => {
       frame = 0;
@@ -58,7 +59,8 @@ export function StoryStage({ chapters }: { chapters: Chapter[] }) {
       const centre = vh / 2;
       const blend = vh * 0.45;
 
-      let shape = 0;
+      // Between scenes (the Worlds interlude) the sculpture holds its last shape.
+      let shape = lastShape;
       let current = -1;
       for (const el of scenes) {
         const rect = el.getBoundingClientRect();
@@ -85,6 +87,7 @@ export function StoryStage({ chapters }: { chapters: Chapter[] }) {
           side = el.dataset.focus === "right" ? 1 : 0;
         }
       }
+      lastShape = shape;
       sceneRef.current?.setState({ shape, focus, side });
 
       for (const el of scrubs) {
