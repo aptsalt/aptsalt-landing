@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LoopVideo } from "./loop-video";
 import { MachinesDiorama } from "./machines-diorama";
 import { WorldsSplat } from "./worlds-splat";
@@ -76,6 +77,29 @@ function Plate({
         {media}
       </div>
     </article>
+  );
+}
+
+const TOOLS = [
+  { slug: "karkhana", name: "Karkhana", line: "The content workshop: intake, search, queue, timeline, renderer." },
+  { slug: "rehearsal-studio", name: "Rehearsal Studio", line: "Many takes of a shot as CPU previs, before any GPU time." },
+  { slug: "shotloop", name: "ShotLoop", line: "Review Blender previs and re-render only the shots that changed." },
+  { slug: "taste-brain", name: "Taste Brain", line: "A graph of everything I have liked or rejected." },
+];
+
+function ToolLinks({ tools }: { tools: { slug: string; name: string; line: string }[] }) {
+  return (
+    <ul className="tool-links" data-rise>
+      {tools.map((t) => (
+        <li key={t.slug}>
+          <Link href={`/projects/${t.slug}`}>
+            <b>{t.name}</b>
+            <span>{t.line}</span>
+            <i aria-hidden="true">Case study →</i>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -400,8 +424,8 @@ export function Workshop() {
             />
             <Clip
               name="clip-previs"
-              alt="Split screen: a grey Blender blocking of a man at a desk on the left, the generated film shot of the same framing on the right"
-              label="Rehearsal Studio · blocking beside the generated shot"
+              alt="Split screen: on the left a grey 3D blocking of a woman walking in through a door to a man seated at a desk, on the right the generated film shot of the same framing"
+              label="Rehearsal Studio · blocking beside the generated shot (experimental)"
               width={1600}
               height={440}
             />
@@ -429,6 +453,7 @@ export function Workshop() {
         <p>
           The first Taste Brain was a static page. The verdict was that it was a picture of data, not something to work in, so it was rebuilt as an app.
         </p>
+        <ToolLinks tools={TOOLS} />
       </Plate>
 
       {/* 09 harness */}
@@ -475,8 +500,9 @@ export function Workshop() {
         </p>
         <p>
           It is now a measurement project with tests, an audit trail and a paper draft. A literature search found the simple version already taken, so the
-          thesis moved to the harder part: shadows, reflections and contact outside the person. Unpublished, so no headline numbers here.
+          thesis moved to the harder part: shadows, reflections and contact outside the person. Unpublished; the case study has the measurements so far.
         </p>
+        <ToolLinks tools={[{ slug: "token-sparsity", name: "Token Sparsity", line: "What a mask costs, and what it misses." }]} />
       </Plate>
 
       {/* ledger */}

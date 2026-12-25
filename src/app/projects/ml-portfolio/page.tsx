@@ -60,10 +60,10 @@ const project: ProjectData = {
     },
   ],
   metrics: [
-    { value: "DPO", label: "Preference Tuning" },
+    { value: "0.703", label: "SciFact NDCG@10 after fine-tuning MiniLM (0.645 before)" },
+    { value: "0.860", label: "Recall@10 (0.783 before)" },
+    { value: "200 / 200", label: "PPO evaluation episodes solved, two grids, three seeds" },
     { value: "3", label: "Complete Systems" },
-    { value: "PPO", label: "Hand-Written Agent" },
-    { value: "BM25+FAISS", label: "Hybrid Retrieval" },
   ],
   techStack: [
     "Python",

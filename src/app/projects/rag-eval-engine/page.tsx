@@ -62,7 +62,7 @@ const project: ProjectData = {
   metrics: [
     { value: "88", label: "Tests Passing" },
     { value: "5", label: "Eval Metrics" },
-    { value: "RRF", label: "Hybrid Fusion" },
+    { value: "0.687", label: "Hybrid NDCG@10 on SciFact (BM25 0.654)" },
     { value: "6", label: "Dashboard Pages" },
   ],
   techStack: [

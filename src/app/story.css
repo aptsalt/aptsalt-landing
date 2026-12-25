@@ -1458,3 +1458,52 @@ a.work-link:hover {
     animation: none;
   }
 }
+
+/* links from the workshop to the tool case studies */
+.tool-links {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.tool-links a {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--dim);
+  transition: color 0.3s ease;
+}
+.tool-links b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.tool-links span {
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.tool-links i {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffb65c;
+  white-space: nowrap;
+}
+.tool-links a:hover {
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .tool-links a {
+    grid-template-columns: 1fr auto;
+  }
+  .tool-links span {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}

@@ -44,7 +44,7 @@ const project: ProjectData = {
       icon: <Building2 size={20} />,
       title: "RAG-Enhanced Generation",
       description:
-        "ChromaDB + nomic-embed-text retrieves relevant design patterns. 3B compression reduces context tokens by 30-50%. Domain-accurate code without hallucinated APIs.",
+        "ChromaDB + nomic-embed-text retrieves relevant design patterns. A 3B model summarises the retrieved workflow context before the 14B model generates, so the prompt fits its 8K window.",
     },
     {
       icon: <BarChart3 size={20} />,
