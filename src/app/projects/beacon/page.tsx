@@ -1,5 +1,3 @@
-"use client";
-
 import {
   ShieldCheck,
   Quote,
@@ -10,6 +8,7 @@ import {
 } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "beacon",
@@ -26,6 +25,8 @@ const project: ProjectData = {
       "Beacon is a homage to Cohere's North — an agentic RAG workspace with grounded citations, human-in-the-loop action approval, and span-level feedback. The front end ships zero runtime UI, markdown, or streaming libraries. The SSE reader is hand-built over fetch, the citation renderer is bespoke, and there's a mini-markdown parser written from scratch. Cohere v2 (Command for generation, Embed for retrieval, Rerank for relevance) drives the backend over FastAPI, streaming ten typed event kinds to a React 19 client.",
     insight:
       "The interesting engineering isn't the model — it's treating the model's output as untrusted input. Citation spans arrive as raw character offsets; Beacon clamps them to valid ranges, snaps them to word boundaries, and drops overlaps before a single character is highlighted. Streamed tokens are batched with requestAnimationFrame so React commits once per frame instead of once per token. Hand-building these primitives wasn't nostalgia — it's what keeps the bundle at about 74 KB gzipped, and auditable.",
+    failed:
+      "The live Cohere path is tested against a faked transport, not the real API. The hosted demo runs in mock mode: keyword retrieval and answers that quote the best-matching document, with no model call. Ratings given in the hosted demo go to temporary storage and are lost.",
   },
   features: [
     {
@@ -79,7 +80,11 @@ const project: ProjectData = {
     "Vite",
   ],
   githubUrl: "https://github.com/aptsalt/beacon",
+  liveUrl: "https://beacon-ten-sigma.vercel.app",
+  liveLabel: "Mock-mode demo",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function BeaconPage() {
   return <ProjectLayout project={project} />;

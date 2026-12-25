@@ -1,8 +1,7 @@
-"use client";
-
 import { Building2, Cpu, Palette, Layers, BarChart3, Microscope } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "enterprise-playground",
@@ -20,6 +19,8 @@ const project: ProjectData = {
       "Enterprise Playground closes the loop: Playwright scrapes real banking UIs to build training data, QLoRA scripts fine-tune a local model on your design system (the recorded run used a 7B model), and the generation engine produces domain-specific UI code using RAG-enhanced context. Two models run simultaneously — a 14B coder for HTML/CSS/JS generation and a 3B model for routing, chat, and context compression.",
     insight:
       "The dual-model architecture is the secret. The 3B model compresses RAG context by 30-50% before feeding it to the 14B generator — reducing input tokens without losing domain knowledge. Smart routing sends text tasks to the fast 3B model and code generation to the capable 14B model. Total VRAM: 10.5 GB out of 16 GB. One consumer GPU runs the entire pipeline.",
+    failed:
+      "This is a proof of concept. The recorded fine-tune used only 194 training examples, and its dataset, adapter and training state are not in the repository, so nobody can reproduce those numbers from the code. A drop in training loss is also not evidence of better UI output; that is still unmeasured.",
   },
   features: [
     {
@@ -83,7 +84,11 @@ const project: ProjectData = {
     "Plotly.js",
   ],
   githubUrl: "https://github.com/aptsalt/enterprise-playground",
+  liveUrl: "https://aptsalt.github.io/enterprise-playground/",
+  liveLabel: "Project page",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function EnterprisePlaygroundPage() {
   return <ProjectLayout project={project} />;

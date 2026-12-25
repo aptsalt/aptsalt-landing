@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Workflow,
   ShieldCheck,
@@ -10,6 +8,7 @@ import {
 } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "meridian",
@@ -26,6 +25,8 @@ const project: ProjectData = {
       "Meridian simulates a disciplined agentic RAG loop in Angular 22 — plan, retrieve, grade, call MCP tools, stream, enforce guardrails, pause for human-in-the-loop approval, then commit to a hash-chained audit log. It runs entirely in the browser: no LLM, backend, vector store or MCP server, so citations, approvals, groundedness scores and the audit chain are illustrative. The entire app is zoneless and signals-first: change detection is driven by signal / computed / effect with no zone.js anywhere. Click a citation and a drawer opens with the exact span highlighted. Retrieval scope is gated via toggles, rejections demand a reason that flows straight to the audit trail, and inline eval meters plus cost and latency readouts keep the operator in view. Security is sketched in FAPI 2.0 style: a DPoP HTTP interceptor attaches an unsigned proof, with functional route and scope guards.",
     insight:
       "The hard part of an agentic copilot in finance isn't the model — it's the seam around it. By keeping every piece of state on a signal surface, the mock engine is designed to be swapped for Azure OpenAI plus a vector store without rewriting components. Governance, provenance, and permission aren't features bolted on after the fact; they're the architecture the simulation is there to show.",
+    failed:
+      "It is a simulation, and the limits are listed in the repo. Retrieval is keyword scoring over a synthetic corpus, groundedness is a formula over the citation count, tool results are fixed strings, and the audit chain uses a 32-bit hash that is not cryptographic. No model has been connected yet.",
   },
   features: [
     {
@@ -87,6 +88,8 @@ const project: ProjectData = {
   githubUrl: "https://github.com/aptsalt/meridian",
   liveUrl: "https://aptsalt.github.io/meridian/",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function MeridianPage() {
   return <ProjectLayout project={project} />;

@@ -1,8 +1,7 @@
-"use client";
-
 import { LayoutGrid, Camera, Smartphone, Clapperboard, Bot, ScanSearch } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "rehearsal-studio",
@@ -19,7 +18,9 @@ const project: ProjectData = {
     approach:
       "A scene is a small JSON file: a floor plan, stand-in figures, marks and moves. From one blocked shot the tool writes 6 to 12 different takes (camera setup, camera move, a multi-camera cut) and Blender renders every camera of every take as a small playblast, with a contact sheet and a .blend file. A take wall shows them side by side on a laptop or a phone. The take you pick is written back into the scene file, and from there it can export prompts and control videos or go to a local generation lane.",
     insight:
-      "The previs half works. The generation half is still experimental, and I say so on the tool's own status page: the first clip followed the blocking and the push-in, but with no set description the empty background became sky or sea and unnamed actors came out as strangers. Reference pictures were copied in as layout. The lesson was to put everything into the one frame the model paints from, and to check that first frame by machine before spending minutes on a clip. As of 25 December no outside creator has used it; that is the biggest gap.",
+      "The previs half works. The lesson from the generation half was to put everything into the one frame the model paints from, and to check that first frame by machine before spending minutes on a clip.",
+    failed:
+      "The generation half is still experimental, and I say so on the tool's own status page: the first clip followed the blocking and the push-in, but with no set description the empty background became sky or sea and unnamed actors came out as strangers. Reference pictures were copied in as layout. As of 25 December no outside creator has used it; that is the biggest gap.",
   },
   features: [
     {
@@ -68,6 +69,8 @@ const project: ProjectData = {
   techStack: ["Node.js", "Blender 4.x", "Cycles on CPU", "ffmpeg", "MCP", "Plain HTML and JS", "JSON scene files"],
   localTool: true,
 };
+
+export const metadata = projectMetadata(project);
 
 export default function RehearsalStudioPage() {
   return <ProjectLayout project={project} />;

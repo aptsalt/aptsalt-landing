@@ -1,8 +1,7 @@
-"use client";
-
 import { Map, Search, PanelRight, Inbox, PencilLine, ShieldCheck } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "taste-brain",
@@ -18,7 +17,9 @@ const project: ProjectData = {
     approach:
       "Every item becomes a node in a plain JSONL file under a written schema: a look, a cue, a voice, a test, a verdict. A build step links them with typed edges, adds similarity edges from embeddings computed on the CPU, and groups them into clusters. The app has a map, hybrid search, a panel for each node, a tray for brainstorming, lists, and a written taste profile. Corrections go into a separate file that overrides the extracted data and is never overwritten.",
     insight:
-      "The first version was a static page, and the verdict was blunt: a picture of data, not something to work in. It was rebuilt as an app inside Karkhana with a help page and a tour. A second lesson came from auditing it: about 6% of the sampled machine-extracted verdicts were over-stated, for example marked as loved with no praise behind them. Extracted opinions have to be checked against the original words. The screenshot here is from 24 December, a day before the build counted below.",
+      "Extracted opinions have to be checked against the original words. The screenshot here is from 24 December, a day before the build counted below.",
+    failed:
+      "The first version was a static page, and the verdict was blunt: a picture of data, not something to work in. It was rebuilt as an app inside Karkhana with a help page and a tour. Auditing it found a second problem: about 6% of the sampled machine-extracted verdicts were over-stated, for example marked as loved with no praise behind them.",
   },
   features: [
     {
@@ -67,6 +68,8 @@ const project: ProjectData = {
   techStack: ["Python", "JSONL nodes", "Hybrid search", "CPU embeddings", "Next.js 16", "Inside Karkhana"],
   localTool: true,
 };
+
+export const metadata = projectMetadata(project);
 
 export default function TasteBrainPage() {
   return <ProjectLayout project={project} />;

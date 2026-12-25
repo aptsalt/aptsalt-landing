@@ -1,8 +1,7 @@
-"use client";
-
 import { Download, Search, Film, ListChecks, Bot, Library } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "karkhana",
@@ -18,7 +17,9 @@ const project: ProjectData = {
     approach:
       "One FastAPI service and one Next.js app over a single library. Everything that comes in is transcribed, split into scenes and embedded as both text and frames, so a moment can be found by what was said or by what it looks like. Finished clips land in project bins, a multi-track timeline cuts them, and one renderer produces the output with captions and an audio spine. The same operations are exposed as an MCP server, so an agent works through the tools I use.",
     insight:
-      "The part that mattered most was the dullest: a job queue with one GPU lane and two CPU lanes, and a lease that makes every heavy job check free memory before it starts. Before that, two sessions launching at once could take the whole machine down. The screenshot shows an end-to-end test project, not a film: a cathedral set I rebuilt in Blender to match a frame from a public Google demo, then rendered locally.",
+      "The part that mattered most was the dullest: a job queue with one GPU lane and two CPU lanes, and a lease that makes every heavy job check free memory before it starts.",
+    failed:
+      "The first version had no guard on memory, and two sessions launching at once could take the whole machine down. The screenshot shows an end-to-end test project, not a film: a cathedral set I rebuilt in Blender to match a frame from a public Google demo, then rendered locally.",
   },
   features: [
     {
@@ -67,6 +68,8 @@ const project: ProjectData = {
   techStack: ["Python 3.12", "FastAPI", "Next.js 16", "Tailwind CSS 4", "SQLite", "sqlite-vec", "Whisper", "SigLIP2", "ComfyUI", "ffmpeg", "MCP"],
   localTool: true,
 };
+
+export const metadata = projectMetadata(project);
 
 export default function KarkhanaPage() {
   return <ProjectLayout project={project} />;

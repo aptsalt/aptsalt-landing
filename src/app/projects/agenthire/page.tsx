@@ -1,8 +1,7 @@
-"use client";
-
 import { Users, Bot, Workflow, MessageSquare, Briefcase, Brain } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "agenthire",
@@ -20,6 +19,8 @@ const project: ProjectData = {
       "AgentHire splits the work across five specialized agents: a Profile Analyst, Market Researcher, Match Scorer, Resume Tailor, and Interview Coach. Each has a focused role and returns structured JSON. The web app runs the five as local Ollama calls in a fixed order. They also exist as MCP servers that call Claude, and there is a LangGraph graph that does not call those servers yet.",
     insight:
       "The key wasn't making one agent smarter — it was making five agents specialized. A Market Researcher that only suggests job ideas produces better results than a general-purpose agent asked to do everything. A fixed order keeps the handoffs predictable, Zustand manages the reactive state, and SSE streams every token to the UI in real-time. The swarm is greater than its parts.",
+    failed:
+      "There are three separate ways to run the agents (the web app, a LangGraph graph and MCP servers) and they are not wired into each other. The hosted demo is a static build with simulated agents and sample jobs, so no model runs there. The eval suites use their own short prompts, not the ones in the web app, so they do not yet score what a user sees.",
   },
   features: [
     {
@@ -82,7 +83,11 @@ const project: ProjectData = {
     "MCP SDK",
   ],
   githubUrl: "https://github.com/aptsalt/agenthire",
+  liveUrl: "https://aptsalt.github.io/agenthire/",
+  liveLabel: "Simulated demo",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function AgentHirePage() {
   return <ProjectLayout project={project} />;

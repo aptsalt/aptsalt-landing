@@ -1,8 +1,7 @@
-"use client";
-
 import { Move3d, MessageSquare, Columns2, RefreshCw, Bot, Plug } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "shotloop",
@@ -18,7 +17,9 @@ const project: ProjectData = {
     approach:
       "A closed loop. You pause on a frame, draw on it and write a note. Or you drag two dots on a plan map (camera and target) and see the new framing live in the real scene. The change becomes a proposal, Blender re-renders only the shots it touches, ffmpeg splices them into a new version, and a side-by-side compare opens by itself. Notes marked for an agent come out as versioned JSON with the frame and the drawing attached.",
     insight:
-      "It was the first attempt at replacing 're-roll and hope' with direction, and it taught me what the next tool needed. ShotLoop is good at fixing a shot that exists. What I was missing was a way to see many options before any shot exists, and that became Rehearsal Studio a month later.",
+      "It was the first attempt at replacing 're-roll and hope' with direction, and it taught me what the next tool needed. ShotLoop is good at fixing a shot that exists.",
+    failed:
+      "What I was missing was a way to see many options before any shot exists. ShotLoop could not give me that, and it became Rehearsal Studio a month later.",
   },
   features: [
     {
@@ -67,6 +68,8 @@ const project: ProjectData = {
   techStack: ["Python 3.10+", "Blender 4.x add-on", "ffmpeg", "Three.js", "MCP", "JSON Schema"],
   localTool: true,
 };
+
+export const metadata = projectMetadata(project);
 
 export default function ShotLoopPage() {
   return <ProjectLayout project={project} />;

@@ -1,8 +1,7 @@
-"use client";
-
 import { Route, Gauge, DollarSign, Zap, Shield, BarChart3 } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "llm-gateway",
@@ -20,6 +19,8 @@ const project: ProjectData = {
       "LLM Gateway presents a single OpenAI-compatible API that routes prompts to the optimal provider based on complexity, cost, and latency. Virtual model names like 'auto', 'fast', 'cheap', and 'quality' let you declare intent instead of picking models. Semantic caching catches rephrased queries. Circuit breakers handle failures gracefully.",
     insight:
       "The real innovation isn't routing — it's the scoring function. Each provider gets a composite score weighted by cost, quality, and latency, with weights configurable per routing strategy. The system prefers local Ollama if it scores within 70% of the best option — because free inference that's 'good enough' beats expensive inference that's marginally better.",
+    failed:
+      "The complexity classifier matches English words, and it shows: on human-written test prompts it misses over half of the complex ones, and 60% of its complex calls are wrong. The similarity cache can return the answer to a different question. A stream cannot fail over once it has started, and the billing code is not mounted on any route.",
   },
   features: [
     {
@@ -81,7 +82,11 @@ const project: ProjectData = {
     "Anthropic",
   ],
   githubUrl: "https://github.com/aptsalt/llm-gateway",
+  liveUrl: "https://aptsalt.github.io/llm-gateway/",
+  liveLabel: "Project page",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function LlmGatewayPage() {
   return <ProjectLayout project={project} />;

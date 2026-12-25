@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Minimize2,
   Binary,
@@ -10,6 +8,7 @@ import {
 } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "parameter-golf",
@@ -25,7 +24,9 @@ const project: ProjectData = {
     approach:
       "I treated the model as a compression problem under constraint. Starting from OpenAI's baseline, which already uses the Muon optimizer, I built one configuration that combines EMA weight averaging, late Quantization-Aware Training (a technique from community records), a 20,480-bucket bigram hash and a 3.5x MLP. It lives on the branch submission/leaky-relu-ema-bigram20k.",
     insight:
-      "The challenge rewards engineering judgment, not raw scale. Muon comes from the baseline and QAT from the community; the work in this fork is putting EMA, late QAT, the bigram hash and a wider MLP together inside one size and time budget. The validation score is still to be run. Efficiency isn't a smaller version of scale; it's a different optimization problem with its own frontier.",
+      "The challenge rewards engineering judgment, not raw scale. Muon comes from the baseline and QAT from the community; the work in this fork is putting EMA, late QAT, the bigram hash and a wider MLP together inside one size and time budget. Efficiency isn't a smaller version of scale; it's a different optimization problem with its own frontier.",
+    failed:
+      "Nothing is scored yet: the validation score for this configuration is still to be run, so this page reports a submission, not a result.",
   },
   features: [
     {
@@ -83,6 +84,8 @@ const project: ProjectData = {
   ],
   githubUrl: "https://github.com/aptsalt/parameter-golf",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function ParameterGolfPage() {
   return <ProjectLayout project={project} />;

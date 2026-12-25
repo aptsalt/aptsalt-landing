@@ -1,13 +1,12 @@
-"use client";
-
 import { Brain, Cpu, Zap, Target, GitBranch, BarChart3 } from "lucide-react";
 import { ProjectLayout } from "../../components/project-layout";
 import type { ProjectData } from "../../components/project-layout";
+import { projectMetadata } from "../../lib/project-meta";
 
 const project: ProjectData = {
   slug: "ml-portfolio",
   name: "ML Portfolio",
-  tagline: "Three production-grade ML systems built from scratch in PyTorch — because understanding comes from building, not importing.",
+  tagline: "Three ML systems built from scratch in PyTorch — because understanding comes from building, not importing.",
   accentClass: "accent-violet",
   accentColor: "#8B5CF6",
   heroImage: "/aptsalt-landing/images/ml-portfolio-hero.jpg",
@@ -20,6 +19,8 @@ const project: ProjectData = {
       "I built three ML systems in PyTorch: a GPT transformer with DPO preference tuning, a PPO game agent, and a hybrid BM25 + FAISS retriever with feedback collection. The model, DPO and PPO are hand-written; tokenizing and retrieval use libraries. No HuggingFace Trainer. No LangChain.",
     insight:
       "The gap between a tutorial and production is understanding why each architectural decision exists. BPE tokenization isn't just an algorithm — it's the interface between human language and tensor math. DPO isn't just an alternative to PPO — it removes the reward model bottleneck entirely. These aren't abstractions to learn; they're engineering tradeoffs to internalize.",
+    failed:
+      "The alignment stages have no reported results, because no checkpoints or logs from them are committed. In the language-model test a longer context did not help: 16 and 64 characters finished level. The game agent solves two small grids with few layouts, which shows that the code learns, not that the policy generalises.",
   },
   features: [
     {
@@ -79,6 +80,8 @@ const project: ProjectData = {
   ],
   githubUrl: "https://github.com/aptsalt/ml-portfolio",
 };
+
+export const metadata = projectMetadata(project);
 
 export default function MLPortfolioPage() {
   return <ProjectLayout project={project} />;
