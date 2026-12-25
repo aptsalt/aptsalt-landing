@@ -53,7 +53,7 @@ export function LoopVideo({ src, poster, label, width, height }: { src: string; 
     <>
       <video ref={ref} src={src} width={width} height={height} muted loop playsInline preload="none" aria-label={label} />
       <noscript>
-        <style>{"video{display:none}"}</style>
+        <style>{"video{display:none!important}"}</style>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={poster} alt={label} width={width} height={height} loading="lazy" />
       </noscript>
