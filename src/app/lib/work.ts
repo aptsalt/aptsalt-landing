@@ -68,7 +68,7 @@ export const chapters: WorkChapter[] = [
       {
         slug: "llm-gateway",
         name: "LLM Gateway",
-        line: "One OpenAI-compatible API in front of five providers, with cost routing, semantic caching, circuit-breaker failover and Prometheus metrics. It ships an eval of its own decisions: the routing classifier scores 82% on 90 held-out prompts, and the eval showed the similarity cache is unsafe when one swapped word changes the answer.",
+        line: "One OpenAI-compatible API in front of five providers, with cost routing, semantic caching, circuit-breaker failover and Prometheus metrics. It ships an eval of its own decisions: on held-out prompts matched for length the routing classifier scores 62% against 41% for the best length rule, on prompts typed by real people it is no more accurate than always guessing the middle class, and the eval showed the similarity cache is unsafe when one swapped word changes the answer.",
         stat: "5",
         statLabel: "providers, one API",
         tags: ["Hono", "Redis", "137 tests"],
