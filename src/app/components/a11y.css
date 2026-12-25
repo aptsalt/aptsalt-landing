@@ -1,0 +1,72 @@
+/* ============================================
+   ACCESSIBILITY: focus, pause control, no-script
+   ============================================ */
+
+/* The rail is hidden outside the chapters, but its links stay in the tab order. */
+.story-rail:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
+}
+.story-rail a:focus-visible .story-rail-name {
+  opacity: 1;
+  transform: none;
+}
+/* Tabbing into a block shows it at once, with no fade under the focus ring. */
+.story-on [data-rise]:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+/* Anchor jumps land clear of the fixed top bar. */
+.story :where(a, button, video) {
+  scroll-margin-block: 6rem;
+}
+.story video:is(:focus, :focus-within) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.motion-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -5px 0;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.motion-toggle:hover {
+  color: var(--ink);
+}
+
+/* No room beside the name on a phone: the button sits in the corner instead. */
+@media (max-width: 600px) {
+  .motion-toggle {
+    position: fixed;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: rgba(7, 8, 10, 0.86);
+  }
+}
+
+/* Paused by the visitor: loops stop where they are. The hero arrival plays once, so it may finish. */
+[data-motion="paused"] .story :is(.chapter, .workshop, .worlds) *,
+[data-motion="paused"] .story :is(.chapter, .workshop, .worlds) *::before,
+[data-motion="paused"] .story :is(.chapter, .workshop, .worlds) *::after,
+[data-motion="paused"] .story .hx-cue-track::after {
+  animation-play-state: paused !important;
+}
+
+/* The system setting already stops everything, so the button has no job. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle {
+    display: none;
+  }
+}

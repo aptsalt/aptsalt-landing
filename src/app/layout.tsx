@@ -57,6 +57,10 @@ const personJsonLd = {
   knowsAbout: ["Agentic AI", "LangGraph", "RAG", "Angular", "Next.js", "LLM Infrastructure", "Multi-agent systems"],
 };
 
+/** Without JavaScript nothing may wait for a script to become visible. */
+const NO_SCRIPT_CSS =
+  ".reveal,.reveal-left,.reveal-right,.reveal-scale,.reveal-card{opacity:1!important;transform:none!important;filter:none!important}.story-rail{opacity:1!important;pointer-events:auto!important}.motion-toggle{display:none!important}";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -71,6 +75,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+        <noscript>
+          <style dangerouslySetInnerHTML={{ __html: NO_SCRIPT_CSS }} />
+        </noscript>
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

@@ -5,7 +5,7 @@
 .story {
   --ink: #ece7df;
   --dim: #a09a91;
-  --faint: #6b665f;
+  --faint: #8f8980;
   --line: rgba(236, 231, 223, 0.1);
   --accent: #ffd9b0;
   --serif: var(--font-serif), "Iowan Old Style", Georgia, serif;
