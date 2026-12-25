@@ -4,6 +4,7 @@ import { Github, Linkedin } from "./components/brand-icons";
 import { StoryStage } from "./components/story-stage";
 import { Workshop } from "./components/workshop";
 import { PRIVATE_REPOS } from "./lib/private-repos";
+import { ChapterDiorama } from "./components/chapter-diorama";
 import { chapters, experience, skills, type Work, type WorkChapter } from "./lib/work";
 import "./story.css";
 
@@ -132,6 +133,8 @@ function ChapterSection({ chapter, scene, offset }: { chapter: WorkChapter; scen
           </p>
         </div>
       </header>
+
+      <ChapterDiorama id={chapter.id} />
 
       <div className="ledger">
         {leads.map((work, i) => (
