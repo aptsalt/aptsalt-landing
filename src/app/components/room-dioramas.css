@@ -1,0 +1,84 @@
+/* Isometric figures for workshop rooms 05, 08 and 09 (room-dioramas.tsx). */
+.room-dio {
+  margin: 1.4rem 0 0;
+  max-width: 34rem;
+}
+.room-dio.is-wide {
+  max-width: 46rem;
+  margin: 2.4rem auto 0;
+}
+.room-dio svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rd-num {
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 600;
+  fill: #ffb65c;
+}
+.rd-pulse {
+  animation: rd-run 3.6s linear infinite;
+}
+@keyframes rd-run {
+  from {
+    stroke-dashoffset: 160;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.room-dio-key {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1.4rem;
+  counter-reset: rd;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.room-dio.is-wide .room-dio-key {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.room-dio-key li {
+  counter-increment: rd;
+  display: grid;
+  grid-template-columns: 1.3rem 1fr;
+}
+.room-dio-key li::before {
+  content: counter(rd);
+  color: #ffb65c;
+}
+@media (max-width: 900px) {
+  .room-dio {
+    max-width: none;
+  }
+  .rd-num {
+    font-size: 19px;
+  }
+  .room-dio.is-wide .room-dio-key {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .room-dio-key {
+    grid-template-columns: 1fr;
+    font-size: 0.7rem;
+  }
+  .room-dio.is-wide .room-dio-key {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-pulse {
+    animation: none;
+  }
+}
