@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LoopVideo } from "./loop-video";
 import { MachinesDiorama } from "./machines-diorama";
+import { CloneDiorama, HarnessDiorama, ToolsDiorama } from "./room-dioramas";
 import { WorldsSplat } from "./worlds-splat";
 
 const BASE = "/aptsalt-landing/workshop";
@@ -337,6 +338,7 @@ export function Workshop() {
           For the voice I fine-tuned three models and tested them against a zero-shot one. Zero-shot with a clean reference scored higher. A fine-tune trained on
           converted audio learned the converter&apos;s artefacts instead of my voice.
         </p>
+        <CloneDiorama />
       </Plate>
 
       {/* 06 films */}
@@ -453,6 +455,7 @@ export function Workshop() {
         <p>
           The first Taste Brain was a static page. The verdict was that it was a picture of data, not something to work in, so it was rebuilt as an app.
         </p>
+        <ToolsDiorama />
         <ToolLinks tools={TOOLS} />
       </Plate>
 
@@ -467,6 +470,9 @@ export function Workshop() {
             Lessons used to die with the session that learned them. Now they are written down as playbooks and notes, synced across all three machines, and
             read back before work starts.
           </p>
+        </div>
+        <div data-rise>
+          <HarnessDiorama />
         </div>
         <dl className="harness-grid" data-rise>
           <div>
