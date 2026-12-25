@@ -26,7 +26,7 @@ export function Hero({ total, chapters }: { total: number; chapters: number }) {
           <span className="hx-kicker-place">Toronto</span>
         </p>
         <h1 className="hx-title">
-          <Line order={0}>I spent a decade building</Line>
+          <Line order={0}>I spent years building</Line>
           <Line order={1}>the screens banks run on.</Line>
           <Line order={2} turn>
             Then I went <em>down to the weights</em>
@@ -42,9 +42,6 @@ export function Hero({ total, chapters }: { total: number; chapters: number }) {
             </li>
             <li>
               <b>{chapters}</b> chapters
-            </li>
-            <li>
-              <b>1</b> path
             </li>
           </ul>
           <a href="#prologue" className="hx-cue">

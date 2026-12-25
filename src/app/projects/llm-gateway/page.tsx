@@ -61,7 +61,7 @@ const project: ProjectData = {
     },
   ],
   metrics: [
-    { value: "137", label: "Tests Passing" },
+    { value: "157", label: "Tests Passing" },
     { value: "5", label: "LLM Providers" },
     { value: "62%", label: "Routing classifier, length-matched test (best length rule: 41%)" },
     { value: "7", label: "Dashboard Pages" },
