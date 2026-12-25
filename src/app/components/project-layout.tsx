@@ -6,6 +6,7 @@ import { ArrowLeft, ExternalLink, ArrowRight, HardDrive, Lock } from "lucide-rea
 import { PRIVATE_REPOS } from "../lib/private-repos";
 import { Github } from "./brand-icons";
 import { Navbar } from "./navbar";
+import "./a11y.css";
 import { Reveal } from "./reveal";
 import type { ReactNode } from "react";
 
@@ -56,7 +57,11 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
   const figures = project.metrics.filter(isFigure);
   return (
     <div className="min-h-screen">
+      <a href="#content" className="skip-link">
+        Skip to content
+      </a>
       <Navbar />
+      <main id="content" tabIndex={-1} className="outline-none">
 
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24">
@@ -173,9 +178,9 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
           <div className="grid md:grid-cols-2 gap-12">
             <Reveal delay={200} direction="left">
               <div>
-                <h3 className="text-xs font-mono tracking-widest text-muted mb-3 uppercase">
+                <h2 className="text-xs font-mono tracking-widest text-muted mb-3 uppercase">
                   The Problem
-                </h3>
+                </h2>
                 <p className="text-base text-muted leading-relaxed">
                   {project.narrative.problem}
                 </p>
@@ -183,9 +188,9 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
             </Reveal>
             <Reveal delay={300} direction="right">
               <div>
-                <h3 className="text-xs font-mono tracking-widest text-muted mb-3 uppercase">
+                <h2 className="text-xs font-mono tracking-widest text-muted mb-3 uppercase">
                   The Approach
-                </h3>
+                </h2>
                 <p className="text-base text-muted leading-relaxed">
                   {project.narrative.approach}
                 </p>
@@ -195,9 +200,9 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
 
           <Reveal delay={400}>
             <div className="mt-12 p-6 rounded-xl bg-card border border-border">
-              <h3 className="text-xs font-mono tracking-widest text-muted mb-3 uppercase">
+              <h2 className="text-xs font-mono tracking-widest text-muted mb-3 uppercase">
                 What I learned
-              </h3>
+              </h2>
               <p className="text-lg leading-relaxed">
                 {project.narrative.insight}
               </p>
@@ -213,7 +218,7 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
             <Reveal>
               <h2 className="text-xl font-bold mb-6">Screenshots</h2>
             </Reveal>
-            <div className="flex gap-5 overflow-x-auto snap-scroll pb-4">
+            <div className="flex gap-5 overflow-x-auto snap-scroll pb-4" tabIndex={0} role="region" aria-label={`${project.name} screenshots, scrollable`}>
               {project.screenshots.map((src, i) => (
                 <Reveal key={src} delay={i * 100} direction="scale">
                   <div className="browser-chrome shrink-0 w-[600px] md:w-[800px]">
@@ -387,11 +392,13 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
         </div>
       </section>
 
+      </main>
+
       {/* Footer */}
       <footer className="bg-foreground text-background py-8">
         <div className="max-w-6xl mx-auto px-6 flex items-center justify-between text-sm">
           <span className="opacity-70">Deepak Singh Kandari</span>
-          <span className="opacity-40">Built with Next.js & Tailwind</span>
+          <span className="opacity-70">Built with Next.js & Tailwind</span>
         </div>
       </footer>
     </div>

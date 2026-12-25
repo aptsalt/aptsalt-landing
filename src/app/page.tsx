@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Lock, Mail } from "lucide-react";
 import { Github, Linkedin } from "./components/brand-icons";
 import { Hero, Prologue } from "./components/hero";
+import { MotionToggle } from "./components/motion-toggle";
 import { StoryStage } from "./components/story-stage";
 import { Workshop } from "./components/workshop";
 import { PRIVATE_REPOS } from "./lib/private-repos";
@@ -158,6 +159,7 @@ export default function Home() {
           <a href="#weights">Work</a>
           <a href="#road">Experience</a>
           <a href="#contact">Contact</a>
+          <MotionToggle />
         </nav>
       </header>
 
