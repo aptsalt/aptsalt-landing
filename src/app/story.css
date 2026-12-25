@@ -1012,6 +1012,9 @@ a.work-link:hover {
   .plate {
     padding-right: calc(var(--gutter) + 2rem);
   }
+  .plate.is-flip {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
   .plate.is-flip .plate-copy {
     order: 2;
   }
@@ -1111,6 +1114,338 @@ a.work-link:hover {
 }
 @media (prefers-reduced-motion: reduce) {
   .token-grid i.is-hot {
+    animation: none;
+  }
+}
+
+/* ---------- workshop, full story ---------- */
+
+.workshop-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 1.6rem 2rem;
+  margin: 3.4rem 0 0;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--line);
+}
+.workshop-counts div,
+.plate-notes div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.35rem;
+}
+.workshop-counts dt,
+.plate-notes dt,
+.harness-grid dt {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  line-height: 1.5;
+}
+.workshop-counts dd,
+.plate-notes dd,
+.harness-grid dd {
+  margin: 0;
+  font-family: var(--serif);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.workshop-counts dd {
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+}
+.workshop-counts dt {
+  max-width: 11rem;
+}
+.plate-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  margin: 2rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  max-width: 34rem;
+}
+.plate-notes dd {
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  color: #ffb65c;
+}
+.plate-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: #0d0f13;
+}
+
+/* machines, looks, harness, ledger share one head */
+.machines,
+.looks,
+.harness,
+.ledger-fail {
+  padding: 11vh var(--gutter);
+}
+@media (min-width: 901px) {
+  .machines,
+  .looks,
+  .harness,
+  .ledger-fail {
+    padding-right: calc(var(--gutter) + 2rem);
+  }
+}
+.machines-head {
+  max-width: 44rem;
+}
+.machines-figure {
+  margin: -2rem auto 0;
+  max-width: 62rem;
+}
+.diorama {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dio-name {
+  font-family: var(--serif);
+  font-size: 21px;
+  fill: var(--ink);
+}
+.dio-role {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  fill: var(--dim);
+}
+.wire-pulse {
+  animation: wire-run 3.2s linear infinite;
+}
+@keyframes wire-run {
+  from {
+    stroke-dashoffset: 160;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.machines-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.machine {
+  padding: 1.8rem 2rem 0 0;
+}
+.machine + .machine {
+  padding-left: 2rem;
+  border-left: 1px solid var(--line);
+}
+.machine h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+.machine > p {
+  color: var(--ink);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  margin-bottom: 1.1rem;
+}
+.machine ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.machine li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--dim);
+}
+.machine li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.5rem;
+  height: 1px;
+  background: #ffb65c;
+}
+
+/* render-time ladder */
+.ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--line);
+}
+.ladder-row {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 4.6rem;
+  gap: 0.9rem;
+  align-items: center;
+  font-size: 0.84rem;
+  color: var(--dim);
+}
+.ladder-track {
+  height: 6px;
+  background: rgba(236, 231, 223, 0.08);
+}
+.ladder-track i {
+  display: block;
+  height: 100%;
+  background: #ffb65c;
+}
+.ladder-row b {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.78rem;
+  text-align: right;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* four upright clips in a row */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 2vh var(--gutter) 8vh;
+  align-items: start;
+}
+@media (min-width: 901px) {
+  .strip {
+    padding-right: calc(var(--gutter) + 2rem);
+  }
+}
+
+.looks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.94fr;
+  gap: 1rem;
+  margin-top: 2.6rem;
+  align-items: start;
+}
+
+.harness-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 2.6rem 0 0;
+  border-top: 1px solid var(--line);
+}
+.harness-grid > div {
+  padding: 1.8rem 1.8rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.harness-grid > div + div {
+  padding-left: 1.8rem;
+  border-left: 1px solid var(--line);
+}
+.harness-grid dd {
+  font-size: clamp(2.4rem, 4.4vw, 4.2rem);
+  color: #ffb65c;
+}
+.harness-grid p {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--dim);
+}
+
+.fail-list {
+  list-style: none;
+  margin: 2.6rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.fail-list li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 2.4rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.fail-list time {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffb65c;
+}
+.fail-broke {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  line-height: 1.3;
+}
+.fail-taught {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--dim);
+}
+.token-grid i.is-shadow {
+  background: rgba(255, 182, 92, 0.34);
+}
+@media (max-width: 900px) {
+  .machines,
+  .looks,
+  .harness,
+  .ledger-fail {
+    padding: 7vh var(--gutter);
+  }
+  .machines-grid,
+  .harness-grid {
+    grid-template-columns: 1fr;
+  }
+  .machine,
+  .machine + .machine,
+  .harness-grid > div,
+  .harness-grid > div + div {
+    padding: 1.6rem 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .dio-name {
+    font-size: 26px;
+  }
+  .dio-role {
+    font-size: 14px;
+  }
+  .strip,
+  .looks-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .looks-grid .plate-frame:last-child {
+    grid-column: 1 / -1;
+  }
+  .plate-notes {
+    grid-template-columns: 1fr;
+  }
+  .fail-list li {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .ladder-row {
+    grid-template-columns: 1fr 4.6rem;
+  }
+  .ladder-row .ladder-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wire-pulse {
     animation: none;
   }
 }

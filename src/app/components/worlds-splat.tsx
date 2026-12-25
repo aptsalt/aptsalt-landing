@@ -132,7 +132,7 @@ export function WorldsSplat() {
         <div className="worlds-copy">
           <p className="worlds-mark">
             <span className="worlds-rule" aria-hidden="true" />
-            Workshop 02 · Worlds
+            Workshop 03 · Worlds
           </p>
           <div className="worlds-beats">
             {BEATS.map((b, i) => (
