@@ -108,7 +108,7 @@ const COUNTS = [
   { value: "14", label: "weeks, September to December" },
   { value: "3", label: "machines at home" },
   { value: "95", label: "agent playbooks installed" },
-  { value: "348", label: "notes in the agents' memory" },
+  { value: "345", label: "notes in the agents' memory" },
   { value: "2,208", label: "GPU jobs granted a turn" },
 ];
 
@@ -120,7 +120,7 @@ const MACHINES = [
       "128 GB of unified memory, 20 Arm cores",
       "Trains a 3.16M-gaussian splat in 56 minutes",
       "One still to a 3D character in about 36 seconds",
-      "A 5-second character swap in about 115 seconds, down from 17 to 20 minutes",
+      "A 5-second character swap at 480p in about 115 seconds",
     ],
   },
   {
@@ -159,7 +159,7 @@ const LEDGER = [
   { when: "20 Nov", broke: "A comedy with free cinematic blocking: crowds, stairs, many sets. Two minutes in, rejected.", taught: "Sitcom grammar: a few standing sets, fixed marks, one speaker per shot." },
   { when: "23 Nov", broke: "Narration measured at 144 to 162 words a minute. Too slow, and stretching it sounded worse.", taught: "Gate every voice build on measured pace before a single lip-synced take is rendered." },
   { when: "21 Dec", broke: "A script named queue.py shadowed the standard library and relaunched itself: about 6,300 processes for ten hours.", taught: "Never name a file after a standard module. Lock single-instance loops." },
-  { when: "23 Dec", broke: "A contest entry lost. I studied all 23 winners against it.", taught: "Same spend as the median winner. It lost on craft: slowest cut of 24 films, told backwards. Ten rules written down." },
+  { when: "23 Dec", broke: "A contest entry lost. I had an agent break down all 23 winners against it.", taught: "Same spend as the median winner. It lost on craft: slowest cut of 24 films, told backwards. Ten rules written down." },
   { when: "25 Dec", broke: "My own measurements assumed a model token was 16 pixels wide. The model code says 32.", taught: "Read the code before trusting your numbers. They were re-run, and got worse." },
 ];
 
@@ -175,8 +175,8 @@ export function Workshop() {
           The repos are half of it. <em>The other half is a film studio that fits on a desk.</em>
         </h2>
         <p className="workshop-lede" data-rise>
-          Since September I have been finding out what open models can really do by making things with them: films, a clone of myself, 3D sets, worlds you
-          can walk through. Most attempts failed. Each failure became a written rule, and the rules became tools. This is that record.
+          Since September I have been finding out what open models can do by making things with them: films, a clone of myself, 3D sets, worlds you can
+          walk through. Most attempts failed. Each failure became a written rule, and the rules became tools. This is that record.
         </p>
         <dl className="workshop-counts" data-rise>
           {COUNTS.map((c) => (
@@ -196,8 +196,8 @@ export function Workshop() {
             Three machines, one queue.
           </h3>
           <p className="plate-body" data-rise>
-            Everything here runs at home. Each machine has one job it is good at, and a single queue decides who gets the GPU, so several agents can work at
-            once without taking the desk down.
+            Nearly everything here runs at home; the contest film also used paid cloud generation. Each machine has one job it is good at, and a single
+            queue decides who gets the GPU, so several agents can work at once without taking the desk down.
           </p>
         </div>
         <div className="machines-figure" data-rise>
@@ -284,8 +284,8 @@ export function Workshop() {
         }
       >
         <p>
-          The same 15-second identity shot, four ways. Two rounds of optimisation took the heavy model from over an hour to nineteen minutes. A different,
-          distilled model did it in five. Each wins on different shots, so shots are routed by type, not by habit.
+          One 15-second identity shot, rendered four ways. Two rounds of optimisation took the heavy model from 65.4 minutes to 19.1. A different,
+          distilled model did it in 5.3, but changed small details on the character. Each wins on different shots, so shots are routed by type.
         </p>
         <div className="ladder" role="img" aria-label="Render time for one 15 second shot: 65.4, 45.7, 19.1 and 5.3 minutes">
           {LADDER.map((row) => (
@@ -335,8 +335,8 @@ export function Workshop() {
           edit from the same master, with a measured likeness gate.
         </p>
         <p>
-          For the voice I fine-tuned three models and tested them against a zero-shot one. Zero-shot with a clean reference scored higher. A fine-tune trained on
-          converted audio learned the converter&apos;s artefacts instead of my voice.
+          For the voice I tested fine-tunes against a zero-shot model. The fine-tunes scored 0.58 to 0.63 on speaker match; zero-shot with a clean reference
+          scored 0.65. A fine-tune trained on converted audio learned the converter&apos;s artefacts instead of my voice.
         </p>
         <CloneDiorama />
       </Plate>
@@ -375,8 +375,8 @@ export function Workshop() {
           28-minute screenplay.
         </p>
         <p>
-          The first comedy looked right and was not funny. Image quality is not the film: writing, timing and sound decide it. Now every film is blocked as
-          a rough animatic before a single frame is rendered.
+          The first comedy looked right and was not funny. Image quality is not the film: writing, timing and sound decide it. The rule now: block the
+          film as a rough animatic before rendering a frame.
         </p>
       </Plate>
 
@@ -388,8 +388,8 @@ export function Workshop() {
             A look is a recipe that has passed a test.
           </h3>
           <p className="plate-body" data-rise>
-            Eleven named looks, each with a status: passed on stills, passed as a tool, or not passed yet. Explainers get their own forms: isometric
-            figures and miniature worlds written as code, so each frame is a pure function of time.
+            Eleven named looks, each carrying its test status: two passed on stills, one passed as a tool, one failed, seven not tested yet. Explainers
+            get their own forms: isometric figures and miniature worlds written as code, so each frame is a pure function of time.
           </p>
         </div>
         <div className="looks-grid" data-rise>
@@ -478,7 +478,7 @@ export function Workshop() {
           <div>
             <dt>Playbooks</dt>
             <dd>95</dd>
-            <p>Written procedures an agent loads for a job: turning one image into a 3D set, routing a shot to the right model, intake of a shared clip.</p>
+            <p>Written procedures an agent loads for a job: turning one image into a 3D set, routing a shot to the right model, intake of a shared clip. The count includes third-party sets.</p>
           </div>
           <div>
             <dt>Specialist agents</dt>
@@ -487,8 +487,8 @@ export function Workshop() {
           </div>
           <div>
             <dt>Memory notes</dt>
-            <dd>348</dd>
-            <p>Verdicts, recipes and failures. On reworded questions, keyword search found exact names 13 times in 14; embeddings, 5 in 14. Hybrid search did best overall.</p>
+            <dd>345</dd>
+            <p>Verdicts, recipes and failures. For exact names, keyword search ranked the right note first 13 times in 14; embeddings, 5 in 14. On 20 reworded questions, hybrid search won with 13.</p>
           </div>
           <div>
             <dt>One GPU lease</dt>
@@ -505,8 +505,9 @@ export function Workshop() {
           changes, and can the rest be skipped without visible damage?
         </p>
         <p>
-          It is now a measurement project with tests, an audit trail and a paper draft. A literature search found the simple version already taken, so the
-          thesis moved to the harder part: shadows, reflections and contact outside the person. Unpublished; the case study has the measurements so far.
+          On 171 clip pairs with and without an object, covering 95% of what changes takes a median 68% of tokens if you only widen the mask, against 19% for
+          the exact footprint. A literature search found the simple version already taken, so the work moved to shadows, reflections and contact. There is a
+          paper draft; it is unpublished.
         </p>
         <ToolLinks tools={[{ slug: "token-sparsity", name: "Token Sparsity", line: "What a mask costs, and what it misses." }]} />
       </Plate>

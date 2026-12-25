@@ -28,12 +28,12 @@ export const chapters: WorkChapter[] = [
     name: "Weights",
     accent: "#9aa6ff",
     title: ["First, down", "to the weights."],
-    body: "Before using a model through an API, I built the primitives myself: pre-training, preference alignment, reinforcement learning, and inference at the memory level.",
+    body: "A GPT, preference tuning with DPO, a PPO agent, and a KV cache that drops to 2 bits. I wrote these in PyTorch to understand what an API hides.",
     work: [
       {
         slug: "ml-portfolio",
         name: "ML Portfolio",
-        line: "A GPT written by hand and aligned with DPO, a PPO game agent, and retrieval, all in PyTorch. Measured: fine-tuning MiniLM lifts SciFact NDCG@10 from 0.645 to 0.703, and the PPO agent reaches the goal in 200 of 200 evaluation episodes on two MiniGrid grids, for each of three seeds.",
+        line: "Fine-tuning MiniLM lifts SciFact NDCG@10 from 0.645 to 0.703 on 300 held-out queries. A PPO agent reaches the goal in 200 of 200 evaluation episodes on two MiniGrid grids, for each of three seeds. Beside them, a GPT and its DPO stage written by hand, as code only: no trained result is reported.",
         stat: "0.703",
         statLabel: "NDCG@10 on SciFact, up from 0.645",
         tags: ["PyTorch", "DPO", "PPO + GAE"],
@@ -63,21 +63,21 @@ export const chapters: WorkChapter[] = [
     name: "Plumbing",
     accent: "#62ccff",
     title: ["Then the system", "around the model."],
-    body: "Models are the easy part. The work is routing, caching, retrieval, evaluation and review, and making all of it run on one consumer GPU.",
+    body: "Routing, caching, retrieval, evaluation and code review: the parts of a product that are not the model. Most of it is sized to run on one consumer GPU.",
     work: [
       {
         slug: "llm-gateway",
         name: "LLM Gateway",
-        line: "One OpenAI-compatible API in front of five providers, with cost routing, semantic caching, circuit-breaker failover and Prometheus metrics. It ships an eval of its own decisions: on held-out prompts matched for length the routing classifier scores 62% against 41% for the best length rule, on prompts typed by real people it is no more accurate than always guessing the middle class, and the eval showed the similarity cache is unsafe when one swapped word changes the answer.",
+        line: "One OpenAI-style API in front of five providers, with cost routing, a similarity cache and circuit breakers. The repo tests its own decisions. On held-out prompts matched for length, the routing classifier scores 62% against 41% for the best length rule. On prompts typed by real people it is no more accurate than always answering \"moderate\". The cache is unsafe when one swapped word changes the answer.",
         stat: "5",
         statLabel: "providers, one API",
-        tags: ["Hono", "Redis", "137 tests"],
+        tags: ["Hono", "Redis", "157 tests"],
         lead: true,
       },
       {
         slug: "rag-eval-engine",
         name: "RAG Eval Engine",
-        line: "Retrieval with evaluation built in: BM25 and dense search fused with RRF, and every answer scored so a quality regression shows up. On SciFact its hybrid ranking scores NDCG@10 0.687, against 0.654 for BM25 alone.",
+        line: "On SciFact, BM25 and dense search fused with RRF score NDCG@10 0.687, against 0.654 for BM25 alone, with the blend chosen on training queries. An LLM judge scores the answers, so a quality regression shows up.",
         stat: "0.687",
         statLabel: "hybrid NDCG@10 on SciFact",
         tags: ["Qdrant", "RRF", "LLM as judge"],
@@ -86,16 +86,16 @@ export const chapters: WorkChapter[] = [
       {
         slug: "agenthire",
         name: "AgentHire",
-        line: "Five agents in one pipeline. Each agent is its own MCP server, and the graph pauses for a human before it acts.",
+        line: "A job-search assistant with five agent roles, built three ways: a web app on a local model, a LangGraph graph that can pause for human approval, and a set of MCP servers. The three are not wired together.",
         stat: "5",
-        statLabel: "agents, one graph",
+        statLabel: "agent roles",
         tags: ["LangGraph", "MCP", "Ollama"],
         lead: true,
       },
       {
         slug: "enterprise-playground",
         name: "Enterprise Playground",
-        line: "A local 14B model with RAG over enterprise UI patterns, so product managers generate prototypes without a token bill.",
+        line: "A proof of concept: describe a banking screen, and a local 14B model with retrieval over real UI patterns writes the HTML prototype.",
         stat: "$0",
         statLabel: "per token",
         tags: ["QLoRA", "ChromaDB", "One GPU"],
@@ -169,7 +169,7 @@ export const chapters: WorkChapter[] = [
     name: "Trust",
     accent: "#63e2ac",
     title: ["Then back to the", "bank, with agents."],
-    body: "Answers grounded in citations, a human approving every action, and an audit trail that can be checked. The same pattern, built three ways.",
+    body: "Three demos of one pattern: an answer that cites its source, and an action that waits for a person to approve it. Two of them also keep a hash-chained audit trail.",
     work: [
       {
         slug: "meridian",
@@ -196,7 +196,7 @@ export const chapters: WorkChapter[] = [
         name: "Beacon",
         line: "An agentic workspace with no UI, markdown or streaming libraries: cited answers, approved actions, feedback on a span of text.",
         stat: "74 KB",
-        statLabel: "whole client",
+        statLabel: "whole client, gzipped",
         tags: ["React 19", "Cohere v2", "SSE"],
         lead: true,
       },
@@ -234,7 +234,7 @@ export const chapters: WorkChapter[] = [
     name: "Market",
     accent: "#ffb65c",
     title: ["And out to", "real people."],
-    body: "Products that are live today, with sign-in and real domains, and the visual craft that sits on top of the systems.",
+    body: "Two products are live on their own domains, with sign-in: NavikLab and Discuria. Around them, the visual craft that sits on top of the systems.",
     work: [
       {
         slug: "naviklab",
