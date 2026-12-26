@@ -1482,3 +1482,4 @@ a.work-link:hover {
   .fold summary { grid-template-columns: minmax(0, 1fr) auto; }
   .fold-mark { grid-column: 1 / -1; }
 }
+@media (min-width: 861px) { .chapter .fold summary { padding-right: calc(var(--gutter) + 8rem); } }
