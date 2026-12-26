@@ -18,7 +18,7 @@ const project: ProjectData = {
     approach:
       "Claude Pilot installs hook scripts into Claude Code that send events to Next.js API routes. They are stored in SQLite and streamed to the dashboard over Server-Sent Events, with views for sessions, projects and costs, agents, MCP servers, hooks and alerts. It runs from source: clone, build and start it locally.",
     insight:
-      "You can only steer what you can see. Once every tool call leaves a receipt, a session stops being a scroll of terminal output and becomes something you can replay, price and pass of. The dashboard watches and organizes the work; Claude Code still does it.",
+      "You can only steer what you can see. Once every tool call leaves a receipt, a session stops being a scroll of terminal output and becomes something you can replay, price and pass on. The dashboard watches and organizes the work; Claude Code still does it.",
     failed:
       "The package name was already taken: claude-pilot on npm is a different project by another author, so this one runs from source and has no one-line install.",
   },
