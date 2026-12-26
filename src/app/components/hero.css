@@ -55,7 +55,7 @@
 .hx-title {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2.35rem, 5.7vw, 5.9rem);
+  font-size: clamp(1.32rem, 3.19vw, 3.3rem);
   line-height: 1;
   letter-spacing: -0.022em;
   /* keeps the type in front of the sculpture where the two overlap */
@@ -252,7 +252,7 @@
 }
 .px-lede {
   max-width: 27em;
-  font-size: clamp(1.45rem, 2.7vw, 2.5rem);
+  font-size: clamp(1.19rem, 1.94vw, 1.8rem);
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-wrap: pretty;
@@ -261,7 +261,7 @@
   list-style: none;
   margin: clamp(2rem, 6vh, 3.6rem) 0 0;
   padding: 0;
-  font-size: clamp(1.75rem, 3.8vw, 3.7rem);
+  font-size: clamp(1.26rem, 2.74vw, 2.66rem);
   line-height: 1.06;
   text-wrap: balance;
   letter-spacing: -0.018em;
@@ -297,7 +297,7 @@ a.px-step:focus-visible .px-step-text {
 }
 .px-close {
   margin-top: clamp(2rem, 6vh, 3.6rem);
-  font-size: clamp(1.45rem, 2.7vw, 2.5rem);
+  font-size: clamp(1.19rem, 1.94vw, 1.8rem);
   line-height: 1.2;
   font-style: italic;
   color: var(--accent);

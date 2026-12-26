@@ -56,7 +56,7 @@ const project: ProjectData = {
       icon: <Library size={20} />,
       title: "A taste library",
       description:
-        "Shows, looks, sounds and verdicts live beside the media, with a tray that hands an agent the references picked for the piece at hand.",
+        "Shows, looks, sounds and verdicts live beside the media, with a tray that gives an agent the references picked for the current piece.",
     },
   ],
   metrics: [

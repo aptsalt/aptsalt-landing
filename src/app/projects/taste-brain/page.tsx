@@ -44,7 +44,7 @@ const project: ProjectData = {
       icon: <Inbox size={20} />,
       title: "A brainstorm tray",
       description:
-        "Pick references into a tray and hand the tray to an agent as the brief for the next piece.",
+        "Pick references into a tray and send the tray to an agent as the brief for the next piece.",
     },
     {
       icon: <PencilLine size={20} />,

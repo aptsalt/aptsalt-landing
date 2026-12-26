@@ -20,7 +20,7 @@ const project: ProjectData = {
     insight:
       "The best teaching tool turned out to be contrast. In the playgrounds you switch context components on and off and watch the quality score change, and the chapters put bad code next to good. Seeing what goes missing teaches context budgeting faster than any lecture could.",
     failed:
-      "The playgrounds are scripted. Every response and every 0 to 100 score was written by hand; no model is called and nothing is measured, so they show the idea and do not prove it. The enterprise edition is a set of types and notes, with no server behind it.",
+      "The playgrounds are scripted. Every response and every 0 to 100 score was authored as a fixed value; no model is called and nothing is measured, so they show the idea and do not prove it. The enterprise edition is a set of types and notes, with no server behind it.",
   },
   features: [
     {

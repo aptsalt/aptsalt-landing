@@ -56,7 +56,7 @@ const project: ProjectData = {
       icon: <Plug size={20} />,
       title: "Render adapters",
       description:
-        "Blender is built in. ComfyUI and plain HTTP adapters hand a layout clip and a start frame to another renderer.",
+        "Blender is built in. ComfyUI and plain HTTP adapters pass a layout clip and a start frame to another renderer.",
     },
   ],
   metrics: [

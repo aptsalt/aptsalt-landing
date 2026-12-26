@@ -1,10 +1,12 @@
-import { DEMOS, DIORAMAS } from "../lib/media";
+import { DEMOS, DIORAMAS, STILLS } from "../lib/media";
+import { LivingStill } from "./living-still";
+import "./living.css";
 import { LoopVideo } from "./loop-video";
 
 const BASE = "/aptsalt-landing";
 
 export const hasDemo = (slug: string) => DEMOS.has(slug);
-export const hasDiorama = (slug: string) => DIORAMAS.has(slug);
+export const hasDiorama = (slug: string) => DIORAMAS.has(slug) || STILLS.has(slug);
 
 /** A recording of the running software, in a plain window frame. */
 export function Demo({ slug, label, bar, full }: { slug: string; label: string; bar?: string; full?: boolean }) {
@@ -25,7 +27,11 @@ export function Demo({ slug, label, bar, full }: { slug: string; label: string; 
 export function Diorama({ slug, label }: { slug: string; label: string }) {
   return (
     <figure className="dio">
-      <LoopVideo src={`${BASE}/dio/${slug}.mp4`} poster={`${BASE}/dio/${slug}.jpg`} label={label} width={1280} height={704} />
+      {DIORAMAS.has(slug) ? (
+        <LoopVideo src={`${BASE}/dio/${slug}.mp4`} poster={`${BASE}/dio/${slug}.webp`} label={label} width={1280} height={704} />
+      ) : (
+        <LivingStill src={`${BASE}/dio/${slug}.webp`} depth={`${BASE}/dio/${slug}-depth.webp`} label={label} />
+      )}
     </figure>
   );
 }

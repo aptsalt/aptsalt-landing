@@ -22,7 +22,7 @@ export function Hero({ total, chapters }: { total: number; chapters: number }) {
       <div className="hx-body">
         <p className="hx-kicker">
           <span className="hx-kicker-rule" aria-hidden="true" />
-          <span>Senior Frontend &amp; AI Engineer</span>
+          <span>AI Engineer</span>
           <span className="hx-kicker-place">Toronto</span>
         </p>
         <h1 className="hx-title">

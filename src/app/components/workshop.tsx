@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { LoopVideo } from "./loop-video";
-import { MachinesDiorama } from "./machines-diorama";
-import { CloneDiorama, HarnessDiorama, ToolsDiorama } from "./room-dioramas";
+import { Diorama } from "./media";
 import { WorldsSplat } from "./worlds-splat";
 
 const BASE = "/aptsalt-landing/workshop";
@@ -201,7 +200,7 @@ export function Workshop() {
           </p>
         </div>
         <div className="machines-figure" data-rise>
-          <MachinesDiorama />
+          <div className="stage"><Diorama slug="room-machines" label="Three machines joined to one GPU queue" /></div>
         </div>
         <div className="machines-grid">
           {MACHINES.map((m) => (
@@ -338,7 +337,7 @@ export function Workshop() {
           For the voice I tested fine-tunes against a zero-shot model. The fine-tunes scored 0.58 to 0.63 on speaker match; zero-shot with a clean reference
           scored 0.65. A fine-tune trained on converted audio learned the converter&apos;s artefacts instead of my voice.
         </p>
-        <CloneDiorama />
+        <div className="stage"><Diorama slug="room-clone" label="A clone studio with a head, microphone and camera" /></div>
       </Plate>
 
       {/* 06 films */}
@@ -446,7 +445,7 @@ export function Workshop() {
         <p>
           The first Taste Brain was a static page. The verdict was that it was a picture of data, not something to work in, so it was rebuilt as an app.
         </p>
-        <ToolsDiorama />
+        <div className="stage"><Diorama slug="room-tools" label="A film assembly line" /></div>
         <ToolLinks tools={TOOLS} />
       </Plate>
 
@@ -463,7 +462,7 @@ export function Workshop() {
           </p>
         </div>
         <div data-rise>
-          <HarnessDiorama />
+          <div className="stage"><Diorama slug="room-harness" label="Agents queuing at one machine beside drawers of notes" /></div>
         </div>
         <dl className="harness-grid" data-rise>
           <div>

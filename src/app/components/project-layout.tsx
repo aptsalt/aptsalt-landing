@@ -124,12 +124,12 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
         </section>
 
         <section>
-          <div className={demo && dio ? "split" : "plain"} style={{ marginTop: 0 }}>
+          <div className={dio && (demo || project.heroImage) ? "split" : "plain"} style={{ marginTop: 0 }}>
             <div className="stack">
               <h2>The problem</h2>
               <p className="muted">{n.problem}</p>
             </div>
-            {demo && dio ? (
+            {dio && (demo || project.heroImage) ? (
               <Diorama slug={project.slug} label={`Miniature of ${project.name}`} />
             ) : (
               <div className="stack">
@@ -138,7 +138,7 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
               </div>
             )}
           </div>
-          {demo && dio && (
+          {dio && (demo || project.heroImage) && (
             <div className="stack" style={{ marginTop: 28 }}>
               <h2>What I built</h2>
               <p className="muted">{n.approach}</p>

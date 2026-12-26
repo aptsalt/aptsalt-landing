@@ -1,0 +1,10 @@
+.living { position: relative; width: 100%; aspect-ratio: 1312 / 736; }
+.living img, .living canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.dio video, .living > img { mix-blend-mode: screen; }
+.stage { width: min(1060px, 100% - 24px); margin: 0 auto; position: relative; z-index: 2; }
+.stage .dio { -webkit-mask-image: radial-gradient(ellipse at center, #000 56%, transparent 73%); mask-image: radial-gradient(ellipse at center, #000 56%, transparent 73%); }
+@media (max-width: 640px) {
+  .story-top-links a:not([href="#weights"]):not([href="/work"]):not([href="#contact"]) { display: none; }
+  .story-top-name { white-space: nowrap; }
+  .story .lead-name, .story .entry-name { font-size: 1.5rem; }
+}
