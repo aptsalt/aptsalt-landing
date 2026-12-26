@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ADAPTERS } from "../lib/adapters";
 
 const BASE = "/aptsalt-landing/loras";
@@ -5,13 +6,13 @@ const BASE = "/aptsalt-landing/loras";
 export function Adapters() {
   const groups = [...new Set(ADAPTERS.map((a) => a.group))];
   return (
-    <section className="adapters" aria-label="Every adapter I have trained">
+    <section id="adapters" className="adapters" aria-label="Every adapter I have trained">
       <p className="plate-mark">
         <span>LoRA</span>Adapters on the shelf
       </p>
       <h3 className="plate-title">{ADAPTERS.length} adapters trained on my own machines.</h3>
       <p className="adapters-lede">
-        Characters, places, props and styles, one adapter each, so a film keeps its cast from shot to shot. Each card says whether it shows
+        Characters, places, props and styles, one adapter each, so a film keeps its cast from shot to shot. Open one for its training run. Each card says whether it shows
         checkpoints (the same prompt at different training steps) or the images it was trained on.
       </p>
       {groups.map((group) => (
@@ -19,7 +20,8 @@ export function Adapters() {
           <h4>{group}</h4>
           <ul>
             {ADAPTERS.filter((a) => a.group === group).map((a) => (
-              <li key={`${a.name}-${a.meta}-${a.images[0]}`}>
+              <li key={a.slug}>
+                <Link href={`/lora/${a.slug}/`}>
                 <div>
                   {a.images.map((id, i) => (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -29,6 +31,7 @@ export function Adapters() {
                 <b>{a.name}</b>
                 <span>{a.meta}</span>
                 <span>{a.note}</span>
+                </Link>
               </li>
             ))}
           </ul>
