@@ -343,7 +343,7 @@ export function Workshop() {
       </Plate>
 
       <div className="strip" data-rise>
-        <Clip name="clip-vajra" alt="Three animated shots: Indra raises the thunderbolt on a white elephant, the vajra flies through storm clouds, and it strikes the young Hanuman near the sun" label="4090 laptop · Hanuman and the vajra · image to video" width={1280} height={720} wide />
+        <Clip name="clip-eyes" alt="Close-up of an animated Hanuman, amber eyes wide, then narrowing into a knowing look" label="4090 laptop · Hanuman, the eyes · image to video" width={1920} height={1080} wide />
         <Clip name="clip-ship" alt="A cargo ship at sea under a low sun" label="DGX · live-action look · image to video" width={720} height={1270} />
         <Clip name="clip-cat" alt="A tabby cat asleep in a stripe of sunlight" label="DGX · live-action look · image to video" width={720} height={1270} />
         <Clip name="clip-wafer" alt="A slow push-in on a silicon wafer throwing rainbow reflections" label="DGX · dolly-in camera adapter" width={576} height={1024} />
