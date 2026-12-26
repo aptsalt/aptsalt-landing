@@ -1447,3 +1447,14 @@ a.work-link:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.adapters-group li a {
+  display: block;
+  transition: transform 0.2s ease-out;
+}
+.adapters-group li a:hover {
+  transform: translateY(-4px);
+}
+.adapters-group li a:hover b {
+  color: var(--accent);
+}
