@@ -1410,35 +1410,51 @@ a.work-link:hover {
   color: var(--dim);
 }
 .adapters-group {
-  margin-top: 2rem;
+  margin-top: 1.3rem;
 }
 .adapters-group h4 {
-  margin-bottom: 0.8rem;
-  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.82rem;
 }
 .adapters-group ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  gap: 1.3rem 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.7rem 0.6rem;
 }
 .adapters-group li > div {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px;
-  margin-bottom: 0.45rem;
 }
 .adapters-group img {
   width: 100%;
   height: auto;
 }
-.adapters-group b {
+.adapters-group li > span {
   display: block;
-  font-weight: 500;
-  font-size: 0.82rem;
+  margin-top: 0.25rem;
+  font-size: 0.68rem;
+  color: var(--dim);
 }
-.adapters-group span {
-  display: block;
-  font-size: 0.7rem;
+.adapters-group i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 0.35rem;
+  border-radius: 50%;
+  background: #ffb65c;
+  vertical-align: middle;
+}
+.adapters-others {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.8rem;
+}
+.adapters-others dt {
+  font-size: 0.8rem;
+}
+.adapters-others dd {
+  font-size: 0.72rem;
   color: var(--dim);
 }
 
@@ -1446,15 +1462,4 @@ a.work-link:hover {
   .adapters-group ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-.adapters-group li a {
-  display: block;
-  transition: transform 0.2s ease-out;
-}
-.adapters-group li a:hover {
-  transform: translateY(-4px);
-}
-.adapters-group li a:hover b {
-  color: var(--accent);
 }
