@@ -5,6 +5,7 @@ import { Hero, Prologue } from "./components/hero";
 import { MotionToggle } from "./components/motion-toggle";
 import { StoryStage } from "./components/story-stage";
 import { Workshop } from "./components/workshop";
+import { Fold } from "./components/fold";
 import { PRIVATE_REPOS } from "./lib/private-repos";
 import { Diorama } from "./components/media";
 import { chapters, experience, skills, type Work, type WorkChapter } from "./lib/work";
@@ -125,18 +126,20 @@ function ChapterSection({ chapter, scene, offset }: { chapter: WorkChapter; scen
 
       <div className="stage"><Diorama slug={`ch-${chapter.id}`} label={`Miniature for ${chapter.name}`} /></div>
 
-      <div className="ledger">
-        {leads.map((work, i) => (
-          <Lead key={work.slug} work={work} index={offset + i + 1} />
-        ))}
-        {rest.length > 0 && (
-          <div className="entries">
-            {rest.map((work, i) => (
-              <Entry key={work.slug} work={work} index={offset + leads.length + i + 1} />
-            ))}
-          </div>
-        )}
-      </div>
+      <Fold eager step={chapter.numeral} name={`${pad(chapter.work.length)} projects`} title={chapter.work.map((w) => w.name).slice(0, 3).join(", ") + (chapter.work.length > 3 ? " and more" : "")}>
+        <div className="ledger">
+          {leads.map((work, i) => (
+            <Lead key={work.slug} work={work} index={offset + i + 1} />
+          ))}
+          {rest.length > 0 && (
+            <div className="entries">
+              {rest.map((work, i) => (
+                <Entry key={work.slug} work={work} index={offset + leads.length + i + 1} />
+              ))}
+            </div>
+          )}
+        </div>
+      </Fold>
     </section>
   );
 }
