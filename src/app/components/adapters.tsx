@@ -25,8 +25,7 @@ export function Adapters() {
       </p>
       <h3 className="plate-title">A few of the adapters I have trained.</h3>
       <p className="adapters-lede">
-        One adapter per character, place, prop or style, so a film keeps its cast from shot to shot. A dot marks cards that show checkpoints at
-        different training steps; the rest show training images.
+        One adapter per character, place, prop or style, so a film keeps its cast from shot to shot. Each card shows one adapter at three points in training, earliest first.
       </p>
       {Object.entries(SHOWN).map(([group, slugs]) => (
         <div key={group} className="adapters-group">
@@ -44,7 +43,6 @@ export function Adapters() {
                   </div>
                   <span>
                     {a.name}
-                    {checkpoints && <i role="img" aria-label="checkpoints" />}
                   </span>
                 </li>
               );

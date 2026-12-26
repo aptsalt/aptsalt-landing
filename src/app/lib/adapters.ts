@@ -9,7 +9,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "My own clone",
   "name": "me v1",
   "meta": "Qwen-Image 2.1 \u00b7 2000 steps \u00b7 54 images",
-  "note": "Training images",
+  "note": "Checkpoints at 500, 1250, 2000 steps",
   "images": [
    "me_v1-0",
    "me_v1-1",
@@ -102,7 +102,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "My own clone",
   "name": "me v2",
   "meta": "Qwen-Image 2.1 \u00b7 2500 steps \u00b7 200 images",
-  "note": "Training images",
+  "note": "Checkpoints at 1000, 1750, 2500 steps",
   "images": [
    "me_v2-0",
    "me_v2-1",
@@ -211,23 +211,7 @@ export const ADAPTERS: Adapter[] = [
    "ltx_me-1",
    "ltx_me-2"
   ],
-  "outputs": [
-   {
-    "id": "ltx_me-c0",
-    "w": 270,
-    "h": 486
-   },
-   {
-    "id": "ltx_me-c1",
-    "w": 270,
-    "h": 486
-   },
-   {
-    "id": "ltx_me-c2",
-    "w": 270,
-    "h": 486
-   }
-  ],
+  "outputs": [],
   "specs": [
    {
     "k": "Base model",
@@ -383,23 +367,7 @@ export const ADAPTERS: Adapter[] = [
    "discuria_style_sdxl-1",
    "discuria_style_sdxl-2"
   ],
-  "outputs": [
-   {
-    "id": "discuria_style_sdxl-c0",
-    "w": 640,
-    "h": 438
-   },
-   {
-    "id": "discuria_style_sdxl-c1",
-    "w": 640,
-    "h": 438
-   },
-   {
-    "id": "discuria_style_sdxl-c2",
-    "w": 640,
-    "h": 438
-   }
-  ],
+  "outputs": [],
   "specs": [
    {
     "k": "Base model",
@@ -687,7 +655,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "MASLOW",
   "name": "rich3d cast v1",
   "meta": "Qwen-Image 2.1 \u00b7 3100 steps \u00b7 504 images",
-  "note": "Training images",
+  "note": "Checkpoints at 1750, 2500, 3100 steps",
   "images": [
    "maslow_rich3d_cast_v1-0",
    "maslow_rich3d_cast_v1-1",
@@ -792,23 +760,7 @@ export const ADAPTERS: Adapter[] = [
    "maslow_cast5_v2-1",
    "maslow_cast5_v2-2"
   ],
-  "outputs": [
-   {
-    "id": "maslow_cast5_v2-c0",
-    "w": 640,
-    "h": 640
-   },
-   {
-    "id": "maslow_cast5_v2-c1",
-    "w": 640,
-    "h": 640
-   },
-   {
-    "id": "maslow_cast5_v2-c2",
-    "w": 640,
-    "h": 640
-   }
-  ],
+  "outputs": [],
   "specs": [
    {
     "k": "Base model",
@@ -1103,7 +1055,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "CineCats",
   "name": "chief",
   "meta": "Qwen-Image 2.1 \u00b7 800 steps \u00b7 28 images",
-  "note": "Training images",
+  "note": "Checkpoints at 250, 750, 800 steps",
   "images": [
    "cinecats_chief-0",
    "cinecats_chief-1",
@@ -1502,7 +1454,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "CineCats",
   "name": "luna",
   "meta": "Qwen-Image 2.1 \u00b7 1200 steps \u00b7 40 images",
-  "note": "Training images",
+  "note": "Checkpoints at 250, 750, 1200 steps",
   "images": [
    "cinecats_luna-0",
    "cinecats_luna-1",
@@ -1700,7 +1652,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "CineCats",
   "name": "oscy",
   "meta": "Qwen-Image 2.1 \u00b7 1200 steps \u00b7 40 images",
-  "note": "Training images",
+  "note": "Checkpoints at 250, 750, 1200 steps",
   "images": [
    "cinecats_oscy-0",
    "cinecats_oscy-1",
@@ -1995,7 +1947,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "CineCats",
   "name": "sifu mao",
   "meta": "Qwen-Image 2.1 \u00b7 3000 steps \u00b7 100 images",
-  "note": "Training images",
+  "note": "Checkpoints at 1500, 2250, 3000 steps",
   "images": [
    "sifu_mao-0",
    "sifu_mao-1",
@@ -3289,7 +3241,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "Downline",
   "name": "gary v2",
   "meta": "Qwen-Image 2.1 \u00b7 900 steps \u00b7 30 images",
-  "note": "Training images",
+  "note": "Checkpoints at 250, 750, 900 steps",
   "images": [
    "downline_gary_v2-0",
    "downline_gary_v2-1",
@@ -3389,7 +3341,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "Downline",
   "name": "pip v2",
   "meta": "Qwen-Image 2.1 \u00b7 900 steps \u00b7 30 images",
-  "note": "Training images",
+  "note": "Checkpoints at 250, 750, 900 steps",
   "images": [
    "downline_pip_v2-0",
    "downline_pip_v2-1",
@@ -4865,7 +4817,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "Meera",
   "name": "meera dadi v2",
   "meta": "Qwen-Image 2.1 \u00b7 1000 steps \u00b7 32 images",
-  "note": "Training images",
+  "note": "Checkpoints at 250, 750, 1000 steps",
   "images": [
    "meera_dadi_v2-0",
    "meera_dadi_v2-1",
@@ -5062,7 +5014,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "Meera",
   "name": "meera",
   "meta": "Qwen-Image 2.1 \u00b7 1000 steps \u00b7 35 images",
-  "note": "Training images",
+  "note": "Checkpoints at 250, 750, 1000 steps",
   "images": [
    "meera-0",
    "meera-1",
@@ -5359,7 +5311,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "Kaliyug",
   "name": "narad modern",
   "meta": "Qwen-Image 2.1 \u00b7 800 steps \u00b7 28 images",
-  "note": "Training images",
+  "note": "Checkpoints at 250, 750, 800 steps",
   "images": [
    "kaliyug_narad_modern-0",
    "kaliyug_narad_modern-1",
@@ -5459,7 +5411,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "Kaliyug",
   "name": "narad mythic",
   "meta": "Qwen-Image 2.1 \u00b7 800 steps \u00b7 28 images",
-  "note": "Training images",
+  "note": "Checkpoints at 250, 750, 800 steps",
   "images": [
    "kaliyug_narad_mythic-0",
    "kaliyug_narad_mythic-1",
@@ -5656,7 +5608,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "Styles",
   "name": "doodle reels style v2",
   "meta": "Qwen-Image 2.1 \u00b7 1200 steps \u00b7 48 images",
-  "note": "Training images",
+  "note": "Checkpoints at 250, 750, 1200 steps",
   "images": [
    "doodle_reels_style_v2-0",
    "doodle_reels_style_v2-1",
@@ -5854,7 +5806,7 @@ export const ADAPTERS: Adapter[] = [
   "group": "Styles",
   "name": "rivet style v2",
   "meta": "Qwen-Image 2.1 \u00b7 1100 steps \u00b7 38 images",
-  "note": "Training images",
+  "note": "Checkpoints at 250, 750, 1100 steps",
   "images": [
    "rivet_style_v2-0",
    "rivet_style_v2-1",
