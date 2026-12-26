@@ -4,16 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { LoopVideo } from "./loop-video";
 import { STATIONS } from "./studio-data";
 import type { StudioScene } from "./studio-scene";
-import type { StudioSplat } from "./studio-splat";
 import "./studio.css";
 
 const BASE = "/aptsalt-landing/workshop";
-const SPLAT_URL = "/aptsalt-landing/splat/studio.splat";
-/** Distance in metres from the source camera to the seated figure. */
-const SPLAT_DEPTH = 0.8;
 
 /** Loads a WebGL scene when its box comes near the screen and pauses it when it leaves. */
-function useScene<T extends { setActive: (on: boolean) => void; dispose: () => void }>(create: () => Promise<T>) {
+export function useScene<T extends { setActive: (on: boolean) => void; dispose: () => void }>(create: () => Promise<T>) {
   const boxRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<T | null>(null);
   const [ready, setReady] = useState(false);
@@ -130,33 +126,6 @@ function Pipeline() {
   );
 }
 
-function SplatView() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { boxRef, sceneRef, ready } = useScene<StudioSplat>(async () => {
-    const { createStudioSplat } = await import("./studio-splat");
-    return createStudioSplat(canvasRef.current!, SPLAT_URL, SPLAT_DEPTH);
-  });
-  return (
-    <figure className="studio-figure">
-      <div
-        ref={boxRef}
-        className={`splat-box ${ready ? "is-live" : ""}`}
-        onPointerMove={(e) => {
-          const r = e.currentTarget.getBoundingClientRect();
-          sceneRef.current?.setPointer(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
-        }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${BASE}/clone-studio.webp`} alt="The generated studio still: a host at a wooden desk before a dark green wall with lit shelves" loading="lazy" />
-        <canvas ref={canvasRef} aria-hidden="true" />
-      </div>
-      <figcaption>
-        {ready ? "Live Gaussian splat: move across it" : "Studio still"} · predicted from that one image with Apple SHARP, a research-licence model
-      </figcaption>
-    </figure>
-  );
-}
-
 function Figure({ src, alt, width, height, children }: { src: string; alt: string; width: number; height: number; children: React.ReactNode }) {
   return (
     <figure className="studio-figure">
@@ -216,19 +185,39 @@ export function Studio() {
       <h4 className="studio-sub">The production line</h4>
       <Pipeline />
 
+      <h4 className="studio-sub">The finished frame</h4>
+      <div className="finished">
+        <figure className="studio-figure">
+          <LoopVideo
+            src={`${BASE}/finished-split.mp4`}
+            poster={`${BASE}/finished-split.jpg`}
+            label="Opening of a finished vertical video: a felt diorama of a robot on a sofa above the cloned host, with captions"
+            width={720}
+            height={1280}
+            sound
+          />
+          <figcaption>A finished episode, first 30 seconds</figcaption>
+        </figure>
+        <div className="plate-body">
+          <p>
+            The vertical split format: the story told in felt dioramas on top, the cloned host below, word-timed captions across the seam. The host
+            takes the full frame for the opening question and the dioramas take it when the picture carries the line.
+          </p>
+          <p>Script, narration, host takes, dioramas, motion, captions and the cut are one pipeline on my own machines.</p>
+        </div>
+      </div>
+
       <div className="studio-grid">
         <div>
           <h4 className="studio-sub">Iterating the identity adapter</h4>
           <Figure
-            src="clone-lora-versions.webp"
-            width={936}
-            height={1260}
-            alt="Three rows of four frames. Version 3 holds the same man across prompts. Both version 4 checkpoints show different faces, and some frames are dogs"
+            src="clone-lora-v3.webp"
+            width={1818}
+            height={800}
+            alt="Four frames from four prompts, each showing the same man in a cap: close up, talking, walking and in a studio"
           >
-            Same four prompts, three adapters. Top: version 3, kept. Below: version 4, rejected.
+            Version 3, the adapter in production, on four different prompts.
           </Figure>
-          <h4 className="studio-sub">The studio as a splat</h4>
-          <SplatView />
         </div>
         <div>
           <h4 className="studio-sub">Face-only restoration</h4>
