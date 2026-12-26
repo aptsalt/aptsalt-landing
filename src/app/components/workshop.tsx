@@ -172,10 +172,16 @@ const MACHINES = [
 ];
 
 const LADDER = [
-  { label: "Baseline", minutes: 65.4 },
-  { label: "Sparse attention, 8-bit", minutes: 45.7 },
-  { label: "Plus a turbo adapter", minutes: 19.1 },
-  { label: "A different, distilled model", minutes: 5.3 },
+  { label: "Baseline", minutes: 65.4, model: "MiniMax H3 fl2va · 66.3 GB · BF16 · 20 steps" },
+  { label: "Sparse attention, 8-bit attention", minutes: 45.7, model: "Same 66.3 GB BF16 weights · 20 steps · INT8 dense attention, sol-attn sparse after the first 20% of steps" },
+  { label: "Plus a turbo adapter", minutes: 19.1, model: "Same, plus the H3 turbo LoRA (2.0 GB, BF16) · 8 steps · warm run" },
+  { label: "A different, distilled model", minutes: 5.3, model: "LTX 2.5 22B distilled · 21.5 GB · INT8 · 8 steps, x2 latent upscale, then 3 steps" },
+];
+
+const STACKS = [
+  "H3 runs: Qwen3-VL 32B text encoder (15.7 GB, NVFP4 4-bit), video VAE (5.2 GB, FP16), audio VAE (0.6 GB, FP32)",
+  "LTX run: Gemma 4 12B text encoder (15.4 GB, INT8), video VAE (1.5 GB, BF16), audio VAE (0.4 GB, BF16), latent upscaler (1.0 GB, BF16)",
+  "Every row: one 15 second shot, 1344×768, 24 fps, with audio, on a DGX Spark (GB10, 128 GB unified memory)",
 ];
 
 const LEDGER = [
@@ -317,7 +323,7 @@ export function Workshop() {
           One 15-second identity shot, rendered four ways. Two rounds of optimisation took the heavy model from 65.4 minutes to 19.1. A different,
           distilled model did it in 5.3, but changed small details on the character. Each wins on different shots, so shots are routed by type.
         </p>
-        <div className="ladder" role="img" aria-label="Render time for one 15 second shot: 65.4, 45.7, 19.1 and 5.3 minutes">
+        <div className="ladder" role="img" aria-label={`Render time for one 15 second shot. ${LADDER.map((r) => `${r.minutes} minutes: ${r.model}`).join(". ")}`}>
           {LADDER.map((row) => (
             <div key={row.label} className="ladder-row">
               <span>{row.label}</span>
@@ -325,9 +331,15 @@ export function Workshop() {
                 <i style={{ width: `${(row.minutes / 65.4) * 100}%` }} />
               </span>
               <b>{row.minutes} min</b>
+              <small>{row.model}</small>
             </div>
           ))}
         </div>
+        <ul className="ladder-stacks">
+          {STACKS.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
       </Plate>
 
       <div className="strip" data-rise>

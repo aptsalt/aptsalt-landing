@@ -1381,3 +1381,21 @@ a.work-link:hover {
     order: 3;
   }
 }
+
+.ladder-row small {
+  order: 4;
+  margin-top: -0.6rem;
+  grid-column: 1 / -1;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  opacity: 0.6;
+}
+
+.ladder-stacks {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  opacity: 0.6;
+}
