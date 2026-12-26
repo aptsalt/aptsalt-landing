@@ -129,7 +129,7 @@ export function TasteLoop() {
   return (
     <article className="studio">
       <p className="plate-mark" data-rise>
-        <span>08</span>
+        <span>09</span>
         Karkhana Brain
       </p>
       <h3 className="plate-title" data-rise>
