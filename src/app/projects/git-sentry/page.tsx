@@ -51,7 +51,7 @@ const project: ProjectData = {
       icon: <Gauge size={20} />,
       title: "Deduction-Based Scoring",
       description:
-        "Each finding subtracts from the score, producing a single legible health number per change instead of an unranked wall of warnings to triage by hand.",
+        "Each finding subtracts from the score, producing a single legible health number per change instead of an unranked wall of warnings to triage manually.",
     },
     {
       icon: <ShieldAlert size={20} />,

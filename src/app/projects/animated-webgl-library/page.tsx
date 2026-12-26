@@ -51,7 +51,7 @@ const project: ProjectData = {
       icon: <Code2 size={20} />,
       title: "Custom GLSL Shaders",
       description:
-        "Selected scenes use hand-written vertex and fragment shaders from a shared shader library.",
+        "Selected scenes use custom vertex and fragment shaders from a shared shader library.",
     },
     {
       icon: <Gauge size={20} />,

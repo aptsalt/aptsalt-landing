@@ -26,7 +26,7 @@ const project: ProjectData = {
     insight:
       "The three levers aren't competitors — they're a single design space. My hypothesis is that a token that's cheap to compress shouldn't also be paying for FP16 cache, and a token worth keeping at full precision shouldn't be a candidate for eviction. Once you score tokens by attention entropy and let one allocator trade compression against precision against eviction, the budget can become a dial instead of a cliff.",
     failed:
-      "No quality result exists yet. Nothing has been run with the target Llama 3.1 8B model or on a GPU; the behaviour is covered by CPU tests on a tiny random model. What I can back is storage size only: for an 8,192-token prompt the mixed-precision cache stores 45.9% of the FP16 size. Peak memory during attention is not reduced, and the compression ratio is still set by hand instead of chosen jointly.",
+      "No quality result exists yet. Nothing has been run with the target Llama 3.1 8B model or on a GPU; the behaviour is covered by CPU tests on a tiny random model. What I can back is storage size only: for an 8,192-token prompt the mixed-precision cache stores 45.9% of the FP16 size. Peak memory during attention is not reduced, and the compression ratio is still set manually instead of chosen jointly.",
   },
   features: [
     {

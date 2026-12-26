@@ -16,7 +16,7 @@ const project: ProjectData = {
     problem:
       "The ML ecosystem is drowning in wrappers. Engineers pip-install their way to a demo, call it a project, and move on. But when something breaks in production — when the loss curve plateaus, when the reward signal is sparse, when retrieval quality degrades — you need to understand every layer of the stack.",
     approach:
-      "I built three ML systems in PyTorch: a GPT transformer with DPO preference tuning, a PPO game agent, and a hybrid BM25 + FAISS retriever with feedback collection. The model, DPO and PPO are hand-written; tokenizing and retrieval use libraries. No HuggingFace Trainer. No LangChain.",
+      "I built three ML systems in PyTorch: a GPT transformer with DPO preference tuning, a PPO game agent, and a hybrid BM25 + FAISS retriever with feedback collection. The model, DPO and PPO are built from scratch; tokenizing and retrieval use libraries. No HuggingFace Trainer. No LangChain.",
     insight:
       "The gap between a tutorial and production is understanding why each architectural decision exists. BPE tokenization isn't just an algorithm — it's the interface between human language and tensor math. DPO isn't just an alternative to PPO — it removes the reward model bottleneck entirely. These aren't abstractions to learn; they're engineering tradeoffs to internalize.",
     failed:
@@ -27,13 +27,13 @@ const project: ProjectData = {
       icon: <Brain size={20} />,
       title: "GPT Transformer + DPO",
       description:
-        "Hand-written decoder-only transformer with pre-training, SFT, and DPO preference tuning. Cosine LR schedule, mixed precision.",
+        "From-scratch decoder-only transformer with pre-training, SFT, and DPO preference tuning. Cosine LR schedule, mixed precision.",
     },
     {
       icon: <Target size={20} />,
       title: "PPO Game Agent",
       description:
-        "Hand-written Proximal Policy Optimization with GAE and clipped surrogate for MiniGrid, with a CNN observation encoder.",
+        "From-scratch Proximal Policy Optimization with GAE and clipped surrogate for MiniGrid, with a CNN observation encoder.",
     },
     {
       icon: <GitBranch size={20} />,
@@ -45,7 +45,7 @@ const project: ProjectData = {
       icon: <Cpu size={20} />,
       title: "Custom BPE Tokenizer",
       description:
-        "Byte-Pair Encoding written by hand — merge rules, vocabulary building, special tokens. A study piece: the training runs use a library tokenizer.",
+        "Byte-Pair Encoding built from scratch — merge rules, vocabulary building, special tokens. A study piece: the training runs use a library tokenizer.",
     },
     {
       icon: <Zap size={20} />,

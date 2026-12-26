@@ -22,9 +22,9 @@ const project: ProjectData = {
     problem:
       "Agentic copilots in regulated environments live or die on two things: can you trust what the model says, and can you trust what it does. A hallucinated citation is a compliance incident. An unapproved action is a breach. And the typical answer — pulling in a streaming library, a markdown renderer, a UI framework — is exactly the wrong move when the deployment target is locked down and every transitive package is a supply-chain question someone has to answer.",
     approach:
-      "Beacon is a homage to Cohere's North — an agentic RAG workspace with grounded citations, human-in-the-loop action approval, and span-level feedback. The front end ships zero runtime UI, markdown, or streaming libraries. The SSE reader is hand-built over fetch, the citation renderer is bespoke, and there's a mini-markdown parser written from scratch. Cohere v2 (Command for generation, Embed for retrieval, Rerank for relevance) drives the backend over FastAPI, streaming ten typed event kinds to a React 19 client.",
+      "Beacon is a homage to Cohere's North — an agentic RAG workspace with grounded citations, human-in-the-loop action approval, and span-level feedback. The front end ships zero runtime UI, markdown, or streaming libraries. The SSE reader is built from scratch over fetch, the citation renderer is bespoke, and there's a mini-markdown parser written from scratch. Cohere v2 (Command for generation, Embed for retrieval, Rerank for relevance) drives the backend over FastAPI, streaming ten typed event kinds to a React 19 client.",
     insight:
-      "The interesting engineering isn't the model — it's treating the model's output as untrusted input. Citation spans arrive as raw character offsets; Beacon clamps them to valid ranges, snaps them to word boundaries, and drops overlaps before a single character is highlighted. Streamed tokens are batched with requestAnimationFrame so React commits once per frame instead of once per token. Hand-building these primitives wasn't nostalgia — it's what keeps the bundle at about 74 KB gzipped, and auditable.",
+      "The interesting engineering isn't the model — it's treating the model's output as untrusted input. Citation spans arrive as raw character offsets; Beacon clamps them to valid ranges, snaps them to word boundaries, and drops overlaps before a single character is highlighted. Streamed tokens are batched with requestAnimationFrame so React commits once per frame instead of once per token. Building these primitives wasn't nostalgia — it's what keeps the bundle at about 74 KB gzipped, and auditable.",
     failed:
       "The live Cohere path is tested against a faked transport, not the real API. The hosted demo runs in mock mode: keyword retrieval and answers that quote the best-matching document, with no model call. Ratings given in the hosted demo go to temporary storage and are lost.",
   },
@@ -43,7 +43,7 @@ const project: ProjectData = {
     },
     {
       icon: <Radio size={20} />,
-      title: "Hand-Built SSE Reader",
+      title: "SSE Reader From Scratch",
       description:
         "Ten typed event kinds streamed over a fetch-based Server-Sent Events reader written from scratch — no streaming library, no hidden dependencies in the hot path.",
     },

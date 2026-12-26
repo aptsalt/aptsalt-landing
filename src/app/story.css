@@ -205,7 +205,7 @@
 .chapter-title {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2.6rem, 6.6vw, 6.4rem);
+  font-size: clamp(1.46rem, 3.7vw, 3.58rem);
   line-height: 0.96;
   letter-spacing: -0.024em;
   margin-bottom: 1.8rem;
@@ -279,7 +279,7 @@
 .lead-name {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2rem, 4.6vw, 4.4rem);
+  font-size: clamp(1.12rem, 2.58vw, 2.46rem);
   line-height: 1;
   letter-spacing: -0.02em;
   margin-bottom: 1rem;
@@ -349,7 +349,7 @@ a.work-link:hover {
 .lead-stat-value {
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(2.2rem, 4.6vw, 4.4rem);
+  font-size: clamp(1.23rem, 2.58vw, 2.46rem);
   line-height: 1;
   color: var(--accent);
   white-space: nowrap;
@@ -384,7 +384,7 @@ a.work-link:hover {
 .entry-name {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-size: clamp(1.15rem, 1.44vw, 1.37rem);
   line-height: 1.1;
   letter-spacing: -0.012em;
   transition: color 0.3s ease;
@@ -468,7 +468,7 @@ a.work-link:hover {
 .road-company {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  font-size: clamp(1.31rem, 2.02vw, 1.8rem);
   line-height: 1.05;
   letter-spacing: -0.015em;
 }
@@ -553,7 +553,7 @@ a.work-link:hover {
 .close-title {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(3.2rem, 10.5vw, 10rem);
+  font-size: clamp(1.79rem, 5.88vw, 5.6rem);
   line-height: 0.92;
   letter-spacing: -0.03em;
 }
@@ -718,7 +718,7 @@ a.work-link:hover {
 .worlds-title {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  font-size: clamp(1.44rem, 2.59vw, 2.52rem);
   line-height: 1.02;
   letter-spacing: -0.02em;
   margin-bottom: 1.1rem;
@@ -773,7 +773,7 @@ a.work-link:hover {
 .worlds-figures dd {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  font-size: clamp(1.23rem, 1.58vw, 1.51rem);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -844,7 +844,7 @@ a.work-link:hover {
 .workshop-title {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2.3rem, 5.2vw, 5rem);
+  font-size: clamp(1.29rem, 2.91vw, 2.8rem);
   line-height: 1;
   letter-spacing: -0.022em;
   margin-bottom: 2rem;
@@ -894,7 +894,7 @@ a.work-link:hover {
 .plate-title {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(1.9rem, 3.4vw, 3.3rem);
+  font-size: clamp(1.37rem, 2.45vw, 2.38rem);
   line-height: 1.03;
   letter-spacing: -0.02em;
   margin-bottom: 1.3rem;
@@ -1027,7 +1027,7 @@ a.work-link:hover {
   font-variant-numeric: tabular-nums;
 }
 .workshop-counts dd {
-  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  font-size: clamp(1.44rem, 2.45vw, 2.3rem);
 }
 .workshop-counts dt {
   max-width: 11rem;
@@ -1042,7 +1042,7 @@ a.work-link:hover {
   max-width: 34rem;
 }
 .plate-notes dd {
-  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  font-size: clamp(1.23rem, 1.51vw, 1.44rem);
   color: #ffb65c;
 }
 .plate-frame video {
@@ -1233,7 +1233,7 @@ a.work-link:hover {
   border-left: 1px solid var(--line);
 }
 .harness-grid dd {
-  font-size: clamp(2.4rem, 4.4vw, 4.2rem);
+  font-size: clamp(1.34rem, 2.46vw, 2.35rem);
   color: #ffb65c;
 }
 .harness-grid p {
@@ -1265,7 +1265,7 @@ a.work-link:hover {
 }
 .fail-broke {
   font-family: var(--serif);
-  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  font-size: clamp(1.05rem, 1.08vw, 1.01rem);
   line-height: 1.3;
 }
 .fail-taught {
