@@ -10,9 +10,8 @@ const project: ProjectData = {
   accentClass: "accent-blue",
   accentColor: "#3B82F6",
   heroImage: "/aptsalt-landing/images/llm-gateway-hero.jpg",
-  architectureDiagram: "/aptsalt-landing/images/diagrams/llm-gateway.png",
   narrative: {
-    hook: "Why choose one LLM provider when you can have all of them — and pay less?",
+    hook: "One API in front of five model providers, with an eval that grades its own routing and caching.",
     problem:
       "Every LLM provider has strengths. OpenAI is reliable but expensive. Groq is fast but limited. Ollama is free but local-only. Building on a single provider means accepting its weaknesses. Switching providers means rewriting every integration. The industry treats this as an either/or choice.",
     approach:

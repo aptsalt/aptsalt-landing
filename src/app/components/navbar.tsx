@@ -15,10 +15,11 @@ export function Navbar() {
   }, []);
 
   const links = [
-    { href: "/#weights", label: "Work" },
-    { href: "/projects", label: "Case studies" },
-    { href: "/#road", label: "Experience" },
-    { href: "/#contact", label: "Contact" },
+    { href: "/#work", label: "Work" },
+  { href: "/projects", label: "Case studies" },
+  { href: "/lab", label: "Lab" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#contact", label: "Contact" },
   ];
 
   return (
