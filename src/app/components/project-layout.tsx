@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { chapters } from "../lib/work";
+import { Demo, Diorama, hasDemo, hasDiorama } from "./media";
+import "../product.css";
 import { ArrowLeft, ExternalLink, ArrowRight, HardDrive, Lock } from "lucide-react";
 import { PRIVATE_REPOS } from "../lib/private-repos";
 import { Github } from "./brand-icons";
 import { Navbar } from "./navbar";
 import "./a11y.css";
-import { Reveal } from "./reveal";
 import type { ReactNode } from "react";
 
 export type ProjectFeature = {
@@ -53,354 +55,148 @@ export type ProjectData = {
 /** Only figures belong under "measured or counted"; words like "SSE" are already in the stack list. */
 const isFigure = (metric: ProjectMetric) => /^([\d$<~]|None)/.test(metric.value);
 
+const ORDER = chapters.flatMap((c) => c.work).filter((w) => !w.noPage);
+const EXTRA_DEMOS: Record<string, { slug: string; bar: string; label: string }> = {
+  "rehearsal-studio": { slug: "rehearsal-studio-result", bar: "blockout → generated shot", label: "A grey 3D blockout beside the video generated from it" },
+};
+
 export function ProjectLayout({ project }: { project: ProjectData }) {
   const figures = project.metrics.filter(isFigure);
+  const demo = hasDemo(project.slug);
+  const dio = hasDiorama(project.slug);
+  const extra = EXTRA_DEMOS[project.slug];
+  const next = ORDER[(ORDER.findIndex((w) => w.slug === project.slug) + 1) % ORDER.length];
+  const isPrivate = PRIVATE_REPOS.has(project.slug);
+  const n = project.narrative;
   return (
-    <div className="min-h-screen">
+    <>
       <a href="#content" className="skip-link">
         Skip to content
       </a>
       <Navbar />
-      <main id="content" tabIndex={-1} className="outline-none">
-
-      {/* Hero */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-24">
-        <div className="max-w-5xl mx-auto px-6">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground transition-colors mb-10"
-          >
-            <ArrowLeft size={14} />
-            All case studies
+      <main id="content" tabIndex={-1} className="pg outline-none">
+        <section className="top">
+          <Link href="/projects" className="btn" style={{ marginBottom: 22 }}>
+            <ArrowLeft size={13} /> All work
           </Link>
-
-          <div>
-            <div className="animate-fade-up">
-              <div
-                className="inline-block px-3 py-1 rounded-full text-xs font-mono tracking-wider mb-6 border"
-                style={{
-                  color: project.accentColor,
-                  borderColor: `${project.accentColor}30`,
-                  backgroundColor: `${project.accentColor}10`,
-                }}
-              >
-                {project.slug.toUpperCase().replace(/-/g, " ")}
-              </div>
-
-              <h1 className="proj-title mb-6">
-                {project.name}
-              </h1>
-
-              <p className="text-xl text-muted max-w-2xl mb-8 leading-relaxed">
-                {project.tagline}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3">
-                {project.localTool ? (
-                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium border border-border text-muted">
-                    <HardDrive size={14} />
-                    Local tool
-                  </span>
-                ) : PRIVATE_REPOS.has(project.slug) ? (
-                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium border border-border text-muted">
-                    <Lock size={14} />
-                    Private repository
-                  </span>
-                ) : (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-foreground text-background hover:opacity-90 transition-opacity"
-                  >
-                    <Github size={15} />
-                    View Source
-                  </a>
-                )}
+          <div className="split">
+            <div className="stack">
+              <p className="kicker" style={{ color: project.accentColor }}>{project.name}</p>
+              <h1>{n.hook}</h1>
+              <p className="muted">{project.tagline}</p>
+              <div className="btns">
                 {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium border border-border hover:border-foreground/30 transition-colors"
-                  >
-                    <ExternalLink size={15} />
-                    {project.liveLabel ?? "Live demo"}
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn solid">
+                    <ExternalLink size={13} /> {project.liveLabel ?? "Open it live"}
+                  </a>
+                )}
+                {project.localTool ? (
+                  <span className="btn"><HardDrive size={13} /> Runs on my machines</span>
+                ) : isPrivate ? (
+                  <span className="btn"><Lock size={13} /> Private repository</span>
+                ) : (
+                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn">
+                    <Github size={13} /> Code
                   </a>
                 )}
               </div>
             </div>
-
+            {demo ? (
+              <Demo slug={project.slug} label={`${project.name} running`} />
+            ) : dio ? (
+              <Diorama slug={project.slug} label={`Miniature of ${project.name}`} />
+            ) : project.heroImage ? (
+              <figure className="win">
+                <Image src={project.heroImage} alt={`${project.name} screenshot`} width={1280} height={800} />
+              </figure>
+            ) : null}
           </div>
-        </div>
-      </section>
-
-      {/* Architecture Diagram */}
-      {project.architectureDiagram && (
-        <section className="py-10">
-          <div className="max-w-5xl mx-auto px-6">
-            <Reveal>
-              <h2 className="text-xl font-bold mb-6">Architecture</h2>
-              <div className="rounded-xl overflow-hidden border border-border bg-white">
-                <Image
-                  src={project.architectureDiagram}
-                  alt={`${project.name} architecture diagram`}
-                  width={1920}
-                  height={800}
-                  className="w-full h-auto"
-                />
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {/* Divider */}
-      <div className="max-w-4xl mx-auto px-6">
-        <div className="h-px bg-border" />
-      </div>
-
-      {/* Narrative */}
-      <section className="py-20">
-        <div className="max-w-3xl mx-auto px-6">
-          <Reveal>
-            <p
-              className="text-2xl md:text-3xl font-light leading-relaxed mb-14"
-              style={{ color: project.accentColor }}
-            >
-              &ldquo;{project.narrative.hook}&rdquo;
-            </p>
-          </Reveal>
-
-          <Reveal>
-            <h2 className="text-2xl md:text-3xl font-bold mb-8">What it is</h2>
-          </Reveal>
-          <div className="grid md:grid-cols-2 gap-12">
-            <Reveal delay={200} direction="left">
-              <div>
-                <h2 className="text-xs font-mono tracking-widest text-muted mb-3 uppercase">
-                  The Problem
-                </h2>
-                <p className="text-base text-muted leading-relaxed">
-                  {project.narrative.problem}
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={300} direction="right">
-              <div>
-                <h2 className="text-xs font-mono tracking-widest text-muted mb-3 uppercase">
-                  The Approach
-                </h2>
-                <p className="text-base text-muted leading-relaxed">
-                  {project.narrative.approach}
-                </p>
-              </div>
-            </Reveal>
-          </div>
-
-          <Reveal delay={400}>
-            <div className="mt-12 p-6 rounded-xl bg-card border border-border">
-              <h2 className="text-xs font-mono tracking-widest text-muted mb-3 uppercase">
-                What I learned
-              </h2>
-              <p className="text-lg leading-relaxed">
-                {project.narrative.insight}
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Screenshots Gallery */}
-      {project.screenshots && project.screenshots.length > 0 && (
-        <section className="py-16">
-          <div className="max-w-6xl mx-auto px-6">
-            <Reveal>
-              <h2 className="text-xl font-bold mb-6">Screenshots</h2>
-            </Reveal>
-            <div className="flex gap-5 overflow-x-auto snap-scroll pb-4" tabIndex={0} role="region" aria-label={`${project.name} screenshots, scrollable`}>
-              {project.screenshots.map((src, i) => (
-                <Reveal key={src} delay={i * 100} direction="scale">
-                  <div className="browser-chrome shrink-0 w-[600px] md:w-[800px]">
-                    <div className="browser-chrome-bar">
-                      <div className="browser-chrome-dot" />
-                      <div className="browser-chrome-dot" />
-                      <div className="browser-chrome-dot" />
-                      <span className="ml-4 text-xs text-muted font-mono truncate">
-                        {project.name}
-                      </span>
-                    </div>
-                    <div className="relative aspect-video">
-                      <Image
-                        src={src}
-                        alt={`${project.name} screenshot ${i + 1}`}
-                        fill
-                        className="object-cover object-top"
-                      />
-                    </div>
-                  </div>
-                </Reveal>
+          {figures.length > 0 && (
+            <div className="nums" style={{ marginTop: 36 }}>
+              {figures.map((m) => (
+                <div key={m.label}>
+                  <b>{m.value}</b>
+                  <span>{m.label}</span>
+                </div>
               ))}
             </div>
-          </div>
-        </section>
-      )}
-
-      {/* Metrics */}
-      <section className="py-16 border-y border-border">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="text-2xl md:text-3xl font-bold mb-10">What I measured or counted</h2>
-          {figures.length === 0 && (
-            <p className="text-lg text-muted">Nothing yet. This page describes what was built, not a result.</p>
           )}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {figures.map((metric, i) => (
-              <Reveal key={metric.label} delay={i * 100}>
-                <div>
-                  <div
-                    className="text-2xl md:text-3xl font-bold mb-1 break-words"
-                    style={{ color: project.accentColor }}
-                  >
-                    {metric.value}
-                  </div>
-                  <div className="text-xs text-muted font-mono">
-                    {metric.label}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* What failed */}
-      <section className="py-20 border-b border-border">
-        <div className="max-w-4xl mx-auto px-6">
-          <Reveal>
-            <h2 className="text-2xl md:text-3xl font-bold mb-6">What failed, or is still open</h2>
-            <p
-              className="text-lg leading-relaxed max-w-3xl pl-6 border-l-2"
-              style={{ borderColor: project.accentColor }}
-            >
-              {project.narrative.failed}
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="py-20">
-        <div className="max-w-5xl mx-auto px-6">
-          <Reveal>
-            <h2 className="text-2xl md:text-3xl font-bold mb-10">
-              How it works
-            </h2>
-          </Reveal>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {project.features.map((feature, i) => (
-              <Reveal key={feature.title} delay={i * 100}>
-                <div className="p-5 rounded-xl border border-border hover:border-foreground/15 transition-colors h-full">
-                  <div
-                    className="w-9 h-9 rounded-lg flex items-center justify-center mb-3"
-                    style={{ backgroundColor: `${project.accentColor}12` }}
-                  >
-                    <div style={{ color: project.accentColor }}>
-                      {feature.icon}
-                    </div>
-                  </div>
-                  <h3 className="text-sm font-semibold mb-1.5">
-                    {feature.title}
-                  </h3>
-                  <p className="text-sm text-muted leading-relaxed">
-                    {feature.description}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Tech Stack */}
-      <section className="py-16 border-t border-border">
-        <div className="max-w-3xl mx-auto px-6">
-          <Reveal>
-            <h2 className="text-xl font-bold mb-6">Built with</h2>
-            <div className="flex flex-wrap gap-2">
-              {project.techStack.map((tech) => (
-                <span key={tech} className="px-3 py-1.5 rounded-full text-sm border border-border bg-card text-foreground">
-                  {tech}
-                </span>
-              ))}
+        <section>
+          <div className={demo && dio ? "split" : "plain"} style={{ marginTop: 0 }}>
+            <div className="stack">
+              <h2>The problem</h2>
+              <p className="muted">{n.problem}</p>
             </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Hero Image */}
-      {project.heroImage && (
-        <section className="py-16 border-t border-border">
-          <div className="max-w-3xl mx-auto px-6">
-            <Reveal>
-              <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-border">
-                <Image
-                  src={project.heroImage}
-                  alt={project.name}
-                  fill
-                  className="object-cover object-top"
-                />
+            {demo && dio ? (
+              <Diorama slug={project.slug} label={`Miniature of ${project.name}`} />
+            ) : (
+              <div className="stack">
+                <h2>What I built</h2>
+                <p className="muted">{n.approach}</p>
               </div>
-            </Reveal>
+            )}
+          </div>
+          {demo && dio && (
+            <div className="stack" style={{ marginTop: 28 }}>
+              <h2>What I built</h2>
+              <p className="muted">{n.approach}</p>
+            </div>
+          )}
+        </section>
+
+        {extra && (
+          <section className="wide">
+            <Demo full {...extra} />
+          </section>
+        )}
+
+        <section>
+          <h2>How it works</h2>
+          <div className="plain">
+            {project.features.map((f) => (
+              <div key={f.title} className="stack" style={{ gap: 8 }}>
+                <span style={{ color: project.accentColor }} aria-hidden="true">{f.icon}</span>
+                <h3>{f.title}</h3>
+                <p>{f.description}</p>
+              </div>
+            ))}
           </div>
         </section>
-      )}
 
-      {/* CTA */}
-      <section className="py-20">
-        <div className="max-w-2xl mx-auto px-6 text-center">
-          <Reveal>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              {project.localTool ? "A local tool" : PRIVATE_REPOS.has(project.slug) ? "Private source" : "See the code"}
-            </h2>
-            {project.localTool ? (
-              <p className="text-muted mb-8">
-                This runs on my own machines and has no public repository. Happy to walk through it on a call.
-              </p>
-            ) : PRIVATE_REPOS.has(project.slug) ? (
-              <p className="text-muted mb-8">
-                The source for this project is private. Happy to walk through it on a call.
-              </p>
-            ) : (
-              <>
-                <p className="text-muted mb-8">
-                  Full source code available. See exactly how it&apos;s built.
-                </p>
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-foreground text-background hover:opacity-90 transition-opacity"
-                >
-                  <Github size={16} />
-                  View on GitHub
-                  <ArrowRight size={14} />
-                </a>
-              </>
-            )}
-          </Reveal>
-        </div>
-      </section>
+        {project.architectureDiagram && (
+          <section>
+            <h2 style={{ marginBottom: 18 }}>Architecture</h2>
+            <div className="win still" style={{ background: "#fff" }}>
+              <Image src={project.architectureDiagram} alt={`${project.name} architecture diagram`} width={1920} height={800} />
+            </div>
+          </section>
+        )}
 
+        <section>
+          <div className="plain" style={{ marginTop: 0 }}>
+            <div className="stack">
+              <h2>What I learned</h2>
+              <p className="muted">{n.insight}</p>
+            </div>
+            <div className="stack">
+              <h2>Limits</h2>
+              <p className="muted">{n.failed}</p>
+            </div>
+          </div>
+          <p className="kicker" style={{ marginTop: 30, color: "var(--muted)" }}>{project.techStack.join(" · ")}</p>
+        </section>
+
+        {next && (
+          <section className="stack">
+            <p className="kicker">Next</p>
+            <Link href={`/projects/${next.slug}`} className="btn solid">
+              {next.name} <ArrowRight size={13} />
+            </Link>
+          </section>
+        )}
       </main>
-
-      {/* Footer */}
-      <footer className="bg-foreground text-background py-8">
-        <div className="max-w-6xl mx-auto px-6 flex items-center justify-between text-sm">
-          <span className="opacity-70">Deepak Singh Kandari</span>
-          <span className="opacity-70">Built with Next.js & Tailwind</span>
-        </div>
-      </footer>
-    </div>
+    </>
   );
 }

@@ -25,23 +25,23 @@ const OG = `${SITE}/og.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "Deepak Singh Kandari | Senior Frontend & AI Engineer",
+  title: "Deepak Singh Kandari | AI Engineer",
   description: "13+ years building enterprise applications and AI-first interfaces. Angular, React, Next.js, LLM pipelines, multi-agent systems — agentic AI products shipped end to end.",
   alternates: { canonical: "/" },
   authors: [{ name: "Deepak Singh Kandari" }],
   keywords: ["AI Engineer", "Frontend Lead", "Angular", "Next.js", "LangGraph", "Agentic AI", "RAG", "Tech Lead"],
   openGraph: {
-    title: "Deepak Singh Kandari | Senior Frontend & AI Engineer",
+    title: "Deepak Singh Kandari | AI Engineer",
     description: "Years building the screens banks run on, then down to the weights and back up. 27 projects in four chapters.",
     type: "website",
     url: SITE,
     siteName: "Deepak Singh Kandari — Portfolio",
-    images: [{ url: OG, width: 1200, height: 630, alt: "Deepak Singh Kandari — Senior Frontend & AI Engineer" }],
+    images: [{ url: OG, width: 1200, height: 630, alt: "Deepak Singh Kandari — AI Engineer" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Deepak Singh Kandari | Senior Frontend & AI Engineer",
-    description: "Down to the weights and back up: 27 projects in four chapters.",
+    title: "Deepak Singh Kandari | AI Engineer",
+    description: "I build AI systems, then measure whether they work.",
     images: [OG],
   },
 };
@@ -50,7 +50,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Deepak Singh Kandari",
-  jobTitle: "Senior Frontend & AI Engineer",
+  jobTitle: "AI Engineer",
   email: "mailto:deepchand89k@gmail.com",
   url: SITE,
   sameAs: ["https://github.com/aptsalt", "https://linkedin.com/in/deepaksinghkandari"],
