@@ -5,6 +5,7 @@ import { MakingOf, RehearsalShowcase, TasteLoop } from "./showcase";
 import { Studio } from "./studio";
 import { WorldsSplat } from "./worlds-splat";
 import { Adapters } from "./adapters";
+import { Fold } from "./fold";
 
 const BASE = "/aptsalt-landing/workshop";
 
@@ -223,135 +224,145 @@ export function Workshop() {
         </dl>
       </header>
 
-      {/* 01 machines */}
-      <article className="machines">
-        <div className="machines-head">
-          <Mark step="01" name="Machines" />
-          <h3 className="plate-title" data-rise>
-            Three machines, one queue.
-          </h3>
-          <p className="plate-body" data-rise>
-            Nearly everything here runs at home; the contest film also used paid cloud generation. Each machine has one job it is good at, and a single
-            queue decides who gets the GPU, so several agents can work at once without taking the desk down.
+      <Fold step="01" name="Machines" title="Three machines, one queue.">
+        {/* 01 machines */}
+        <article className="machines">
+          <div className="machines-head">
+            <Mark step="01" name="Machines" />
+            <h3 className="plate-title" data-rise>
+              Three machines, one queue.
+            </h3>
+            <p className="plate-body" data-rise>
+              Nearly everything here runs at home; the contest film also used paid cloud generation. Each machine has one job it is good at, and a single
+              queue decides who gets the GPU, so several agents can work at once without taking the desk down.
+            </p>
+          </div>
+          <div className="machines-figure" data-rise>
+            <div className="stage"><Diorama slug="room-machines" label="Three machines joined to one GPU queue" /></div>
+          </div>
+          <div className="machines-grid">
+            {MACHINES.map((m) => (
+              <div key={m.name} className="machine" data-rise>
+                <h4>{m.name}</h4>
+                <p>{m.role}</p>
+                <ul>
+                  {m.facts.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </article>
+      </Fold>
+
+      <Fold step="02" name="Sets" title="It starts with one picture.">
+        {/* 02 sets */}
+        <Plate
+          step="02"
+          name="Sets"
+          title="It starts with one picture."
+          media={
+            <div className="plate-pair">
+              <Frame
+                shot={{
+                  src: "set-layout.webp",
+                  alt: "Plain Blender render of a ramen shop interior: counter, stools, pots and lanterns with flat lighting",
+                  label: "Blender layout, built by an agent loop",
+                  width: 1400,
+                  height: 788,
+                }}
+              />
+              <Frame
+                shot={{
+                  src: "set-photoreal.webp",
+                  alt: "The same ramen shop from the same camera, now photoreal with steam, worn wood and warm lantern light",
+                  label: "Same camera, repainted by a local image model",
+                  width: 1368,
+                  height: 768,
+                }}
+              />
+            </div>
+          }
+        >
+          <p>
+            An agent reads a single concept image and builds the room in Blender: it places geometry, renders, compares against the picture, and fixes what is
+            off. The layout frame then goes through a local image model that keeps the geometry and repaints the surface.
           </p>
-        </div>
-        <div className="machines-figure" data-rise>
-          <div className="stage"><Diorama slug="room-machines" label="Three machines joined to one GPU queue" /></div>
-        </div>
-        <div className="machines-grid">
-          {MACHINES.map((m) => (
-            <div key={m.name} className="machine" data-rise>
-              <h4>{m.name}</h4>
-              <p>{m.role}</p>
-              <ul>
-                {m.facts.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
+          <p>Because the room is real 3D, every later shot has the same counter, the same stools, the same door.</p>
+        </Plate>
+
+        <MakingOf />
+      </Fold>
+
+      <Fold step="03" name="Worlds" title="Trained on the desk, not in a cloud.">
+        {/* 03 worlds */}
+        <WorldsSplat />
+      </Fold>
+
+      <Fold step="04" name="Models on trial" title="Every model gets timed, then judged by eye.">
+        {/* 04 models on trial */}
+        <Plate
+          step="04"
+          name="Models on trial"
+          title="Every model gets timed, then judged by eye."
+          flip
+          media={
+            <div className="plate-stack">
+              <Clip
+                name="clip-anime"
+                alt="Cel-anime clip: a child in goggles and a yellow hoodie lunges across a rooftop at dusk and catches a glowing cube"
+                label="Cel-anime action test, rendered locally on the DGX"
+                width={1280}
+                height={720}
+              />
+              <Frame
+                shot={{
+                  src: "models-styles.webp",
+                  alt: "Grid of the same rooftop beat rendered in nine styles, six frames each: cel anime, ink wash, retro anime, painterly and others",
+                  label: "One beat, nine styles, same prompt",
+                  width: 1900,
+                  height: 713,
+                }}
+              />
             </div>
-          ))}
-        </div>
-      </article>
-
-      {/* 02 sets */}
-      <Plate
-        step="02"
-        name="Sets"
-        title="It starts with one picture."
-        media={
-          <div className="plate-pair">
-            <Frame
-              shot={{
-                src: "set-layout.webp",
-                alt: "Plain Blender render of a ramen shop interior: counter, stools, pots and lanterns with flat lighting",
-                label: "Blender layout, built by an agent loop",
-                width: 1400,
-                height: 788,
-              }}
-            />
-            <Frame
-              shot={{
-                src: "set-photoreal.webp",
-                alt: "The same ramen shop from the same camera, now photoreal with steam, worn wood and warm lantern light",
-                label: "Same camera, repainted by a local image model",
-                width: 1368,
-                height: 768,
-              }}
-            />
+          }
+        >
+          <p>
+            One 15-second identity shot, rendered four ways. Two rounds of optimisation took the heavy model from 65.4 minutes to 19.1. A different,
+            distilled model did it in 5.3, but changed small details on the character. Each wins on different shots, so shots are routed by type.
+          </p>
+          <div className="ladder" role="img" aria-label={`Render time for one 15 second shot. ${LADDER.map((r) => `${r.minutes} minutes: ${r.model}`).join(". ")}`}>
+            {LADDER.map((row) => (
+              <div key={row.label} className="ladder-row">
+                <span>{row.label}</span>
+                <span className="ladder-track">
+                  <i style={{ width: `${(row.minutes / 65.4) * 100}%` }} />
+                </span>
+                <b>{row.minutes} min</b>
+                <small>{row.model}</small>
+              </div>
+            ))}
           </div>
-        }
-      >
-        <p>
-          An agent reads a single concept image and builds the room in Blender: it places geometry, renders, compares against the picture, and fixes what is
-          off. The layout frame then goes through a local image model that keeps the geometry and repaints the surface.
-        </p>
-        <p>Because the room is real 3D, every later shot has the same counter, the same stools, the same door.</p>
-      </Plate>
+          <ul className="ladder-stacks">
+            {STACKS.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </Plate>
 
-      <MakingOf />
-
-      {/* 03 worlds */}
-      <WorldsSplat />
-
-      {/* 04 models on trial */}
-      <Plate
-        step="04"
-        name="Models on trial"
-        title="Every model gets timed, then judged by eye."
-        flip
-        media={
-          <div className="plate-stack">
-            <Clip
-              name="clip-anime"
-              alt="Cel-anime clip: a child in goggles and a yellow hoodie lunges across a rooftop at dusk and catches a glowing cube"
-              label="Cel-anime action test, rendered locally on the DGX"
-              width={1280}
-              height={720}
-            />
-            <Frame
-              shot={{
-                src: "models-styles.webp",
-                alt: "Grid of the same rooftop beat rendered in nine styles, six frames each: cel anime, ink wash, retro anime, painterly and others",
-                label: "One beat, nine styles, same prompt",
-                width: 1900,
-                height: 713,
-              }}
-            />
-          </div>
-        }
-      >
-        <p>
-          One 15-second identity shot, rendered four ways. Two rounds of optimisation took the heavy model from 65.4 minutes to 19.1. A different,
-          distilled model did it in 5.3, but changed small details on the character. Each wins on different shots, so shots are routed by type.
-        </p>
-        <div className="ladder" role="img" aria-label={`Render time for one 15 second shot. ${LADDER.map((r) => `${r.minutes} minutes: ${r.model}`).join(". ")}`}>
-          {LADDER.map((row) => (
-            <div key={row.label} className="ladder-row">
-              <span>{row.label}</span>
-              <span className="ladder-track">
-                <i style={{ width: `${(row.minutes / 65.4) * 100}%` }} />
-              </span>
-              <b>{row.minutes} min</b>
-              <small>{row.model}</small>
-            </div>
-          ))}
+        <div className="strip" data-rise>
+          <Clip name="clip-eyes" alt="Close-up of an animated Hanuman, amber eyes wide, then narrowing into a knowing look" label="4090 laptop · Hanuman, the eyes · image to video" width={1920} height={1080} wide />
+          <Clip name="clip-ship" alt="A cargo ship at sea under a low sun" label="DGX · live-action look · image to video" width={720} height={1270} />
+          <Clip name="clip-cat" alt="A tabby cat asleep in a stripe of sunlight" label="DGX · live-action look · image to video" width={720} height={1270} />
+          <Clip name="clip-wafer" alt="A slow push-in on a silicon wafer throwing rainbow reflections" label="DGX · dolly-in camera adapter" width={576} height={1024} />
+          <Clip name="clip-teardown" alt="An exploded view of a server rack coming apart on a glossy floor, animated in Blender from NVIDIA's SimReady rack model" label="Blender · teardown explainer · rack model by NVIDIA, CC BY 4.0" width={720} height={900} />
         </div>
-        <ul className="ladder-stacks">
-          {STACKS.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      </Plate>
+      </Fold>
 
-      <div className="strip" data-rise>
-        <Clip name="clip-eyes" alt="Close-up of an animated Hanuman, amber eyes wide, then narrowing into a knowing look" label="4090 laptop · Hanuman, the eyes · image to video" width={1920} height={1080} wide />
-        <Clip name="clip-ship" alt="A cargo ship at sea under a low sun" label="DGX · live-action look · image to video" width={720} height={1270} />
-        <Clip name="clip-cat" alt="A tabby cat asleep in a stripe of sunlight" label="DGX · live-action look · image to video" width={720} height={1270} />
-        <Clip name="clip-wafer" alt="A slow push-in on a silicon wafer throwing rainbow reflections" label="DGX · dolly-in camera adapter" width={576} height={1024} />
-        <Clip name="clip-teardown" alt="An exploded view of a server rack coming apart on a glossy floor, animated in Blender from NVIDIA's SimReady rack model" label="Blender · teardown explainer · rack model by NVIDIA, CC BY 4.0" width={720} height={900} />
-      </div>
-
-      <Adapters />
+      <Fold name="Adapters" title="A few of the adapters I have trained.">
+        <Adapters />
+      </Fold>
 
       {/* 05 clone */}
       <Studio />
@@ -388,163 +399,178 @@ export function Workshop() {
         </p>
       </Plate>
 
-      {/* 07 looks */}
-      <article className="looks">
-        <div className="machines-head">
-          <Mark step="07" name="Looks and dioramas" />
-          <h3 className="plate-title" data-rise>
-            A look is a recipe that has passed a test.
-          </h3>
-          <p className="plate-body" data-rise>
-            Eleven named looks, each carrying its test status: two passed on stills, one passed as a tool, one failed, seven not tested yet. Explainers
-            get their own forms: isometric figures and miniature worlds written as code, so each frame is a pure function of time.
-          </p>
-        </div>
-        <div className="looks-grid" data-rise>
-          <Frame
-            shot={{ src: "look-paperskin.webp", alt: "A weathered farmer in a conical hat letting grain fall into a wooden bowl, terraced fields behind", label: "Paper-skin history · passed", width: 720, height: 1271 }}
-          />
-          <Frame
-            shot={{ src: "look-inkred.webp", alt: "Black ink silhouettes of spear soldiers lining a stone path toward a single red sun on cream paper", label: "Ink with one red · passed", width: 720, height: 1271 }}
-          />
-          <Frame
-            shot={{ src: "look-diorama.webp", alt: "A miniature model town on a wooden plinth: rows of small houses beside a grey data-centre block", label: "Miniature set, generated", width: 720, height: 1271 }}
-          />
-          <Frame
-            shot={{ src: "look-isometric.webp", alt: "An isometric technical figure of a scale weighing reasoning: weights, a spring platform, a dial and a readout", label: "Isometric figure, drawn in code", width: 1400, height: 1038 }}
-          />
-        </div>
-      </article>
-
-      <RehearsalShowcase />
-
-      <TasteLoop />
-
-      {/* 08 tools */}
-      <Plate
-        step="08"
-        name="Tools"
-        title="So I built the workshop itself."
-        media={
-          <div className="plate-stack">
+      <Fold step="07" name="Looks and dioramas" title="A look is a recipe that has passed a test.">
+        {/* 07 looks */}
+        <article className="looks">
+          <div className="machines-head">
+            <Mark step="07" name="Looks and dioramas" />
+            <h3 className="plate-title" data-rise>
+              A look is a recipe that has passed a test.
+            </h3>
+            <p className="plate-body" data-rise>
+              Eleven named looks, each carrying its test status: two passed on stills, one passed as a tool, one failed, seven not tested yet. Explainers
+              get their own forms: isometric figures and miniature worlds written as code, so each frame is a pure function of time.
+            </p>
+          </div>
+          <div className="looks-grid" data-rise>
             <Frame
-              shot={{
-                src: "karkhana-timeline.webp",
-                alt: "Screenshot of a browser video editor with a preview, a four-track timeline and tabs for clip, bin, inbox and storyboard",
-                label: "Karkhana · timeline editor, on a test project",
-                width: 1440,
-                height: 900,
-              }}
-            />
-            <Clip
-              name="clip-previs"
-              alt="Split screen: on the left a grey 3D blocking of a woman walking in through a door to a man seated at a desk, on the right the generated film shot of the same framing"
-              label="Rehearsal Studio · blocking beside the generated shot (experimental)"
-              width={1600}
-              height={440}
+              shot={{ src: "look-paperskin.webp", alt: "A weathered farmer in a conical hat letting grain fall into a wooden bowl, terraced fields behind", label: "Paper-skin history · passed", width: 720, height: 1271 }}
             />
             <Frame
-              shot={{
-                src: "tool-brain.webp",
-                alt: "A dark map of dotted islands labelled music, looks and styles, stories and scripts, reels and creators, each with a count",
-                label: "Taste Brain · everything I have liked or rejected, as a map",
-                width: 1440,
-                height: 900,
-              }}
+              shot={{ src: "look-inkred.webp", alt: "Black ink silhouettes of spear soldiers lining a stone path toward a single red sun on cream paper", label: "Ink with one red · passed", width: 720, height: 1271 }}
+            />
+            <Frame
+              shot={{ src: "look-diorama.webp", alt: "A miniature model town on a wooden plinth: rows of small houses beside a grey data-centre block", label: "Miniature set, generated", width: 720, height: 1271 }}
+            />
+            <Frame
+              shot={{ src: "look-isometric.webp", alt: "An isometric technical figure of a scale weighing reasoning: weights, a spring platform, a dial and a readout", label: "Isometric figure, drawn in code", width: 1400, height: 1038 }}
             />
           </div>
-        }
-        notes={[
-          { value: "72", label: "tools an agent can call in Karkhana" },
-          { value: "10,489", label: "nodes in the taste graph" },
-          { value: "82", label: "tests in Rehearsal Studio" },
-        ]}
-      >
-        <p>
-          Karkhana is the content workshop: intake, search, generation queue, timeline editor, renderer. Rehearsal Studio blocks a scene in 3D and renders
-          many takes on the CPU, so the camera is chosen before any GPU time is spent.
-        </p>
-        <p>
-          The first Taste Brain was a static page. The verdict was that it was a picture of data, not something to work in, so it was rebuilt as an app.
-        </p>
-        <div className="stage"><Diorama slug="room-tools" label="A film assembly line" /></div>
-        <ToolLinks tools={TOOLS} />
-      </Plate>
+        </article>
+      </Fold>
 
-      {/* 09 harness */}
-      <article className="harness">
-        <div className="machines-head">
-          <Mark step="09" name="Harness" />
-          <h3 className="plate-title" data-rise>
-            The agents remember, and they wait their turn.
-          </h3>
-          <p className="plate-body" data-rise>
-            Lessons used to die with the session that learned them. Now they are written down as playbooks and notes, synced across all three machines, and
-            read back before work starts.
+      <Fold step="08" name="Rehearsal Studio" title="Decide the shot before paying to generate it.">
+        <RehearsalShowcase />
+      </Fold>
+
+      <Fold step="09" name="Karkhana Brain" title="A loop that learns what I like.">
+        <TasteLoop />
+      </Fold>
+
+      <Fold step="10" name="Tools" title="So I built the workshop itself.">
+        {/* 08 tools */}
+        <Plate
+          step="10"
+          name="Tools"
+          title="So I built the workshop itself."
+          media={
+            <div className="plate-stack">
+              <Frame
+                shot={{
+                  src: "karkhana-timeline.webp",
+                  alt: "Screenshot of a browser video editor with a preview, a four-track timeline and tabs for clip, bin, inbox and storyboard",
+                  label: "Karkhana · timeline editor, on a test project",
+                  width: 1440,
+                  height: 900,
+                }}
+              />
+              <Clip
+                name="clip-previs"
+                alt="Split screen: on the left a grey 3D blocking of a woman walking in through a door to a man seated at a desk, on the right the generated film shot of the same framing"
+                label="Rehearsal Studio · blocking beside the generated shot (experimental)"
+                width={1600}
+                height={440}
+              />
+              <Frame
+                shot={{
+                  src: "tool-brain.webp",
+                  alt: "A dark map of dotted islands labelled music, looks and styles, stories and scripts, reels and creators, each with a count",
+                  label: "Taste Brain · everything I have liked or rejected, as a map",
+                  width: 1440,
+                  height: 900,
+                }}
+              />
+            </div>
+          }
+          notes={[
+            { value: "72", label: "tools an agent can call in Karkhana" },
+            { value: "10,489", label: "nodes in the taste graph" },
+            { value: "82", label: "tests in Rehearsal Studio" },
+          ]}
+        >
+          <p>
+            Karkhana is the content workshop: intake, search, generation queue, timeline editor, renderer. Rehearsal Studio blocks a scene in 3D and renders
+            many takes on the CPU, so the camera is chosen before any GPU time is spent.
           </p>
-        </div>
-        <div data-rise>
-          <div className="stage"><Diorama slug="room-harness" label="Agents queuing at one machine beside drawers of notes" /></div>
-        </div>
-        <dl className="harness-grid" data-rise>
-          <div>
-            <dt>Playbooks</dt>
-            <dd>95</dd>
-            <p>Written procedures an agent loads for a job: turning one image into a 3D set, routing a shot to the right model, intake of a shared clip. The count includes third-party sets.</p>
-          </div>
-          <div>
-            <dt>Specialist agents</dt>
-            <dd>16</dd>
-            <p>A director council, a clip checker that knows the script, a treatment planner, reviewers.</p>
-          </div>
-          <div>
-            <dt>Memory notes</dt>
-            <dd>345</dd>
-            <p>Verdicts, recipes and failures. For exact names, keyword search ranked the right note first 13 times in 14; embeddings, 5 in 14. On 20 reworded questions, hybrid search won with 13.</p>
-          </div>
-          <div>
-            <dt>One GPU lease</dt>
-            <dd>2,208</dd>
-            <p>Turns granted since 12 November. A stalled holder is noticed; a small job may run beside a big one.</p>
-          </div>
-        </dl>
-      </article>
-
-      {/* 10 research */}
-      <Plate step="10" name="Research" title="And one question would not leave." flip media={<TokenGrid />}>
-        <p>
-          Swapping one person into a video makes the model redraw every token of every frame, though most of the picture does not change. How much really
-          changes, and can the rest be skipped without visible damage?
-        </p>
-        <p>
-          On 171 clip pairs with and without an object, covering 95% of what changes takes a median 68% of tokens if you only widen the mask, against 19% for
-          the exact footprint. A literature search found the simple version already taken, so the work moved to shadows, reflections and contact. There is a
-          paper draft; it is unpublished.
-        </p>
-        <ToolLinks tools={[{ slug: "token-sparsity", name: "Token Sparsity", line: "What a mask costs, and what it misses." }]} />
-      </Plate>
-
-      {/* ledger */}
-      <article className="ledger-fail">
-        <div className="machines-head">
-          <p className="plate-mark" data-rise>
-            <span>The learning curve</span>
-            What broke
+          <p>
+            The first Taste Brain was a static page. The verdict was that it was a picture of data, not something to work in, so it was rebuilt as an app.
           </p>
-          <h3 className="plate-title" data-rise>
-            Ten failures, and the rule each one left behind.
-          </h3>
-        </div>
-        <ol className="fail-list">
-          {LEDGER.map((row) => (
-            <li key={row.when} data-rise>
-              <time>{row.when}</time>
-              <p className="fail-broke">{row.broke}</p>
-              <p className="fail-taught">{row.taught}</p>
-            </li>
-          ))}
-        </ol>
-      </article>
+          <div className="stage"><Diorama slug="room-tools" label="A film assembly line" /></div>
+          <ToolLinks tools={TOOLS} />
+        </Plate>
+      </Fold>
+
+      <Fold step="11" name="Harness" title="The agents remember, and they wait their turn.">
+        {/* 09 harness */}
+        <article className="harness">
+          <div className="machines-head">
+            <Mark step="11" name="Harness" />
+            <h3 className="plate-title" data-rise>
+              The agents remember, and they wait their turn.
+            </h3>
+            <p className="plate-body" data-rise>
+              Lessons used to die with the session that learned them. Now they are written down as playbooks and notes, synced across all three machines, and
+              read back before work starts.
+            </p>
+          </div>
+          <div data-rise>
+            <div className="stage"><Diorama slug="room-harness" label="Agents queuing at one machine beside drawers of notes" /></div>
+          </div>
+          <dl className="harness-grid" data-rise>
+            <div>
+              <dt>Playbooks</dt>
+              <dd>95</dd>
+              <p>Written procedures an agent loads for a job: turning one image into a 3D set, routing a shot to the right model, intake of a shared clip. The count includes third-party sets.</p>
+            </div>
+            <div>
+              <dt>Specialist agents</dt>
+              <dd>16</dd>
+              <p>A director council, a clip checker that knows the script, a treatment planner, reviewers.</p>
+            </div>
+            <div>
+              <dt>Memory notes</dt>
+              <dd>345</dd>
+              <p>Verdicts, recipes and failures. For exact names, keyword search ranked the right note first 13 times in 14; embeddings, 5 in 14. On 20 reworded questions, hybrid search won with 13.</p>
+            </div>
+            <div>
+              <dt>One GPU lease</dt>
+              <dd>2,208</dd>
+              <p>Turns granted since 12 November. A stalled holder is noticed; a small job may run beside a big one.</p>
+            </div>
+          </dl>
+        </article>
+      </Fold>
+
+      <Fold step="12" name="Research" title="And one question would not leave.">
+        {/* 10 research */}
+        <Plate step="12" name="Research" title="And one question would not leave." flip media={<TokenGrid />}>
+          <p>
+            Swapping one person into a video makes the model redraw every token of every frame, though most of the picture does not change. How much really
+            changes, and can the rest be skipped without visible damage?
+          </p>
+          <p>
+            On 171 clip pairs with and without an object, covering 95% of what changes takes a median 68% of tokens if you only widen the mask, against 19% for
+            the exact footprint. A literature search found the simple version already taken, so the work moved to shadows, reflections and contact. There is a
+            paper draft; it is unpublished.
+          </p>
+          <ToolLinks tools={[{ slug: "token-sparsity", name: "Token Sparsity", line: "What a mask costs, and what it misses." }]} />
+        </Plate>
+      </Fold>
+
+      <Fold name="What broke" title="Ten failures, and the rule each one left behind.">
+        {/* ledger */}
+        <article className="ledger-fail">
+          <div className="machines-head">
+            <p className="plate-mark" data-rise>
+              <span>The learning curve</span>
+              What broke
+            </p>
+            <h3 className="plate-title" data-rise>
+              Ten failures, and the rule each one left behind.
+            </h3>
+          </div>
+          <ol className="fail-list">
+            {LEDGER.map((row) => (
+              <li key={row.when} data-rise>
+                <time>{row.when}</time>
+                <p className="fail-broke">{row.broke}</p>
+                <p className="fail-taught">{row.taught}</p>
+              </li>
+            ))}
+          </ol>
+        </article>
+      </Fold>
+
     </section>
   );
 }
