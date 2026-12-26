@@ -1399,3 +1399,51 @@ a.work-link:hover {
   line-height: 1.45;
   opacity: 0.6;
 }
+
+.adapters {
+  padding: 4vh var(--gutter) 8vh;
+}
+.adapters-lede {
+  max-width: 40rem;
+  margin-top: 0.8rem;
+  font-size: 0.88rem;
+  color: var(--dim);
+}
+.adapters-group {
+  margin-top: 2rem;
+}
+.adapters-group h4 {
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+}
+.adapters-group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.3rem 1rem;
+}
+.adapters-group li > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  margin-bottom: 0.45rem;
+}
+.adapters-group img {
+  width: 100%;
+  height: auto;
+}
+.adapters-group b {
+  display: block;
+  font-weight: 500;
+  font-size: 0.82rem;
+}
+.adapters-group span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--dim);
+}
+
+@media (max-width: 640px) {
+  .adapters-group ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
