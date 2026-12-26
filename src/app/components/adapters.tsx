@@ -10,8 +10,6 @@ const SHOWN: Record<string, string[]> = {
   Meera: ["meera", "meera-dadi-v2"],
   Kaliyug: ["kaliyug-narad-mythic", "kaliyug-narad-modern"],
   MASLOW: ["maslow-cast5-v2", "maslow-rich3d-cast-v1"],
-  Downline: ["downline-gary-v2", "downline-pip-v2"],
-  Styles: ["rivet-style-v2", "doodle-reels-style-v2"],
 };
 const OTHERS = [
   { name: "Garhwali language models", detail: "15 LoRA runs on Qwen3-8B and Sarvam-M: six on the first, nine on the second, plus two smoke tests" },
