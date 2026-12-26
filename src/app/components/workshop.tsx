@@ -4,6 +4,7 @@ import { Diorama } from "./media";
 import { MakingOf, RehearsalShowcase, TasteLoop } from "./showcase";
 import { Studio } from "./studio";
 import { WorldsSplat } from "./worlds-splat";
+import { Adapters } from "./adapters";
 
 const BASE = "/aptsalt-landing/workshop";
 
@@ -349,6 +350,8 @@ export function Workshop() {
         <Clip name="clip-wafer" alt="A slow push-in on a silicon wafer throwing rainbow reflections" label="DGX · dolly-in camera adapter" width={576} height={1024} />
         <Clip name="clip-teardown" alt="An exploded view of a server rack coming apart on a glossy floor, animated in Blender from NVIDIA's SimReady rack model" label="Blender · teardown explainer · rack model by NVIDIA, CC BY 4.0" width={720} height={900} />
       </div>
+
+      <Adapters />
 
       {/* 05 clone */}
       <Studio />
