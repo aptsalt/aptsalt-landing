@@ -309,10 +309,10 @@ export const chapters: WorkChapter[] = [
 export const experience = [
   {
     period: "2026 —",
-    role: "AI Engineer, Frontend Lead",
-    company: "Citibank, via Scadea",
-    place: "",
-    note: "A writing assistant for analysts: retrieval over very large, image-heavy documents, with parallel agents drafting multi-section reports. I lead the analyst workspace.",
+    role: "Senior Developer, Angular and AI",
+    company: "BMO",
+    place: "Toronto",
+    note: "Angular front-end engineering with AI-assisted development.",
   },
   {
     period: "2021 — 2026",

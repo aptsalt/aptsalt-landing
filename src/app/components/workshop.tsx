@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LoopVideo } from "./loop-video";
 import { Diorama } from "./media";
+import { Studio } from "./studio";
 import { WorldsSplat } from "./worlds-splat";
 
 const BASE = "/aptsalt-landing/workshop";
@@ -17,11 +18,38 @@ function Frame({ shot, tall }: { shot: Shot; tall?: boolean }) {
   );
 }
 
-function Clip({ name, alt, label, width, height, tall }: { name: string; alt: string; label: string; width: number; height: number; tall?: boolean }) {
+function Clip({
+  name,
+  alt,
+  label,
+  width,
+  height,
+  tall,
+  wide,
+}: {
+  name: string;
+  alt: string;
+  label: string;
+  width: number;
+  height: number;
+  tall?: boolean;
+  wide?: boolean;
+}) {
   return (
-    <figure className={`plate-frame ${tall ? "is-tall" : ""}`}>
+    <figure className={`plate-frame ${tall ? "is-tall" : ""} ${wide ? "is-wide" : ""}`}>
       <LoopVideo src={`${BASE}/${name}.mp4`} poster={`${BASE}/${name}.jpg`} label={alt} width={width} height={height} />
       <figcaption>{label}</figcaption>
+    </figure>
+  );
+}
+
+function Film({ name, title, note }: { name: string; title: string; note: string }) {
+  return (
+    <figure className="plate-frame film-player">
+      <video src={`${BASE}/${name}.mp4`} poster={`${BASE}/${name}.jpg`} controls muted playsInline preload="none" width={1280} height={720} aria-label={title} />
+      <figcaption>
+        {title} · {note}
+      </figcaption>
     </figure>
   );
 }
@@ -300,45 +328,14 @@ export function Workshop() {
       </Plate>
 
       <div className="strip" data-rise>
-        <Clip name="clip-knife" alt="A knife drawn across a whetstone on a wooden board" label="4090 laptop · image to video" width={544} height={960} />
-        <Clip name="clip-rice" alt="Hands folding steaming sushi rice in a wooden tub" label="4090 laptop · image to video" width={544} height={960} />
+        <Clip name="clip-kedar" alt="Anime action: a warrior faces a giant glowing bull among storm-lit mountains" label="4090 laptop · anime · image to video" width={960} height={544} wide />
+        <Clip name="clip-grill" alt="Kebabs on a night-time street grill, flames leaping beside a brass lantern" label="4090 laptop · live-action look · image to video" width={544} height={960} />
         <Clip name="clip-wafer" alt="A slow push-in on a silicon wafer throwing rainbow reflections" label="DGX · dolly-in camera adapter" width={576} height={1024} />
         <Clip name="clip-teardown" alt="An exploded view of a server rack coming apart on a glossy floor, animated in Blender from NVIDIA's SimReady rack model" label="Blender · teardown explainer · rack model by NVIDIA, CC BY 4.0" width={720} height={900} />
       </div>
 
       {/* 05 clone */}
-      <Plate
-        step="05"
-        name="Clone and voice"
-        title="A host who is me, and is not."
-        media={
-          <Frame
-            tall
-            shot={{
-              src: "host-clone.webp",
-              alt: "A generated portrait of the author in a blue shirt and cap, seated at a table behind two glowing model towers",
-              label: "Generated host still, from one edited reference",
-              width: 900,
-              height: 1201,
-            }}
-          />
-        }
-        notes={[
-          { value: "48 min", label: "of my reading, cut to 230 clean clips" },
-          { value: "0.65", label: "speaker match, zero-shot. Two real recordings of me score about 0.75" },
-          { value: "160 wpm", label: "pace gate before any lip-synced take" },
-        ]}
-      >
-        <p>
-          The presenter of my explainer series is a clone of me. Chained image edits thinned the face a little more each time, so every still is now one
-          edit from the same master, with a measured likeness gate.
-        </p>
-        <p>
-          For the voice I tested fine-tunes against a zero-shot model. The fine-tunes scored 0.58 to 0.63 on speaker match; zero-shot with a clean reference
-          scored 0.65. A fine-tune trained on converted audio learned the converter&apos;s artefacts instead of my voice.
-        </p>
-        <div className="stage"><Diorama slug="room-clone" label="A clone studio with a head, microphone and camera" /></div>
-      </Plate>
+      <Studio />
 
       {/* 06 films */}
       <Plate
@@ -348,6 +345,8 @@ export function Workshop() {
         flip
         media={
           <div className="plate-stack">
+            <Film name="film-allocation" title="ALLOCATION, trailer" note="Dystopian short · 87 seconds · silent here" />
+            <Film name="film-shabari" title="Shabari" note="3D mythology short · stills on the DGX, clips on the 4090 · silent here" />
             <Frame
               shot={{
                 src: "film-cinecats.webp",
