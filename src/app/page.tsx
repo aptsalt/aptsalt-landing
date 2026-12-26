@@ -190,7 +190,7 @@ export default function Home() {
                 <span className="line" data-rise style={{ ["--d" as string]: "90ms" }}>that led here.</span>
               </h2>
               <p className="chapter-body" data-rise style={{ ["--d" as string]: "200ms" }}>
-                Citibank now. Before it FINRA, BMO, Home Depot, CIBC and TD. The frontend craft came first; the AI work grew
+                BMO now. Before it FINRA, Home Depot, CIBC and TD. The frontend craft came first; the AI work grew
                 out of it.
               </p>
             </div>
