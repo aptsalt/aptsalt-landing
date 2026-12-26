@@ -207,6 +207,7 @@ export function Studio() {
             label="Generated clip: the cloned host in a cap and white shirt talking to the camera on a beach at sunset"
             width={640}
             height={1152}
+            sound
           />
           <figcaption>Video LoRA take, generated to a narration track. Nothing was filmed.</figcaption>
         </figure>

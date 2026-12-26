@@ -41,3 +41,6 @@
   .strip .plate-frame.is-wide { grid-column: 1 / -1; }
   .strip .plate-frame.is-wide video { aspect-ratio: 16 / 9; }
 }
+
+.clip-sound { margin-top: 0.6rem; min-height: 2.25rem; padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); font-size: 0.76rem; cursor: pointer; align-self: flex-start; }
+.clip-sound[aria-pressed="true"] { color: #141210; background: var(--accent); border-color: var(--accent); }

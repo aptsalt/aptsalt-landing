@@ -46,7 +46,7 @@ function Clip({
 function Film({ name, title, note }: { name: string; title: string; note: string }) {
   return (
     <figure className="plate-frame film-player">
-      <video src={`${BASE}/${name}.mp4`} poster={`${BASE}/${name}.jpg`} controls muted playsInline preload="none" width={1280} height={720} aria-label={title} />
+      <video src={`${BASE}/${name}.mp4`} poster={`${BASE}/${name}.jpg`} controls playsInline preload="none" width={1280} height={720} aria-label={title} />
       <figcaption>
         {title} · {note}
       </figcaption>
@@ -345,8 +345,8 @@ export function Workshop() {
         flip
         media={
           <div className="plate-stack">
-            <Film name="film-allocation" title="ALLOCATION, trailer" note="Dystopian short · 87 seconds · silent here" />
-            <Film name="film-shabari" title="Shabari" note="3D mythology short · stills on the DGX, clips on the 4090 · silent here" />
+            <Film name="film-allocation" title="ALLOCATION, trailer" note="Dystopian short · 87 seconds" />
+            <Film name="film-shabari" title="Shabari" note="3D mythology short · stills on the DGX, clips on the 4090" />
             <Frame
               shot={{
                 src: "film-cinecats.webp",
