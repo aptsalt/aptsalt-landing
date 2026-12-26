@@ -18,7 +18,7 @@ export const STATIONS: Station[] = [
     id: "lora",
     name: "Identity LoRA",
     does: "A small adapter trained on top of an open video model (LTX) so the same person holds across shots.",
-    broke: "Version 4 barely bound the face. At 300 and 600 steps it matched no adapter at all; at full strength it drifted into dogs.",
+    broke: "Version 4 barely bound the face. At 300 and 600 steps it matched no adapter at all; at full strength it drifted off the subject.",
     refined: "Version 3 stays in production. Every new version is compared side by side on the same four prompts before it replaces anything.",
   },
   {

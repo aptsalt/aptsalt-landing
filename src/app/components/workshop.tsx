@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LoopVideo } from "./loop-video";
 import { Diorama } from "./media";
+import { MakingOf, RehearsalShowcase, TasteLoop } from "./showcase";
 import { Studio } from "./studio";
 import { WorldsSplat } from "./worlds-splat";
 
@@ -280,6 +281,8 @@ export function Workshop() {
         <p>Because the room is real 3D, every later shot has the same counter, the same stools, the same door.</p>
       </Plate>
 
+      <MakingOf />
+
       {/* 03 worlds */}
       <WorldsSplat />
 
@@ -328,8 +331,9 @@ export function Workshop() {
       </Plate>
 
       <div className="strip" data-rise>
-        <Clip name="clip-kedar" alt="Anime action: a warrior faces a giant glowing bull among storm-lit mountains" label="4090 laptop · anime · image to video" width={960} height={544} wide />
-        <Clip name="clip-grill" alt="Kebabs on a night-time street grill, flames leaping beside a brass lantern" label="4090 laptop · live-action look · image to video" width={544} height={960} />
+        <Clip name="clip-vajra" alt="Three animated shots: Indra raises the thunderbolt on a white elephant, the vajra flies through storm clouds, and it strikes the young Hanuman near the sun" label="4090 laptop · Hanuman and the vajra · image to video" width={1280} height={720} wide />
+        <Clip name="clip-ship" alt="A cargo ship at sea under a low sun" label="DGX · live-action look · image to video" width={720} height={1270} />
+        <Clip name="clip-cat" alt="A tabby cat asleep in a stripe of sunlight" label="DGX · live-action look · image to video" width={720} height={1270} />
         <Clip name="clip-wafer" alt="A slow push-in on a silicon wafer throwing rainbow reflections" label="DGX · dolly-in camera adapter" width={576} height={1024} />
         <Clip name="clip-teardown" alt="An exploded view of a server rack coming apart on a glossy floor, animated in Blender from NVIDIA's SimReady rack model" label="Blender · teardown explainer · rack model by NVIDIA, CC BY 4.0" width={720} height={900} />
       </div>
@@ -396,6 +400,10 @@ export function Workshop() {
           />
         </div>
       </article>
+
+      <RehearsalShowcase />
+
+      <TasteLoop />
 
       {/* 08 tools */}
       <Plate
