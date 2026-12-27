@@ -169,17 +169,30 @@ export function Studio() {
             </div>
           </dl>
         </div>
-        <figure className="studio-figure studio-take">
-          <LoopVideo
-            src={`${BASE}/clone-beach.mp4`}
-            poster={`${BASE}/clone-beach.jpg`}
-            label="Generated clip: the cloned host in a cap and white shirt talking to the camera on a beach at sunset"
-            width={640}
-            height={1152}
-            sound
-          />
-          <figcaption>Video LoRA take, generated to a narration track. Nothing was filmed.</figcaption>
-        </figure>
+        <div className="studio-takes">
+          <figure className="studio-figure">
+            <LoopVideo
+              src={`${BASE}/clone-beach-m35.mp4`}
+              poster={`${BASE}/clone-beach-m35.jpg`}
+              label="Generated clip with the newer cloned voice: the cloned host in a cap and white shirt talking to the camera on a beach at sunset"
+              width={640}
+              height={1152}
+              sound
+            />
+            <figcaption>Newer voice clone, cleaned, at a relaxed talking pace. Nothing was filmed.</figcaption>
+          </figure>
+          <figure className="studio-figure">
+            <LoopVideo
+              src={`${BASE}/clone-beach.mp4`}
+              poster={`${BASE}/clone-beach.jpg`}
+              label="Generated clip with the earlier cloned voice: the same host and beach"
+              width={640}
+              height={1152}
+              sound
+            />
+            <figcaption>Earlier take: same words, older voice.</figcaption>
+          </figure>
+        </div>
       </div>
 
       <h4 className="studio-sub">The production line</h4>
