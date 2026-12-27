@@ -298,6 +298,31 @@ export function Workshop() {
       <Fold step="03" name="Worlds" title="Trained on the desk, not in a cloud.">
         {/* 03 worlds */}
         <WorldsSplat />
+
+        <div className="painting-move">
+          <p className="plate-body" data-rise>
+            Also used for camera moves through paintings: MoGe-2 for depth and Voyager for the orbit, both run locally.
+          </p>
+          <div className="plate-pair">
+            <Frame
+              shot={{
+                src: "painting-depth.webp",
+                alt: "Grey depth map of a painting of Socrates' death: the near figures are bright and the far doorway is black",
+                label: "Depth read from the flat painting",
+                width: 900,
+                height: 605,
+              }}
+            />
+            <Clip
+              name="clip-painting-orbit"
+              alt="The camera moving through a painting of Socrates' death, with the matching depth map moving underneath"
+              label="Camera move: picture above, depth below"
+              width={768}
+              height={1024}
+              tall
+            />
+          </div>
+        </div>
       </Fold>
 
       <Fold step="04" name="Models on trial" title="Every model gets timed, then judged by eye.">
