@@ -938,6 +938,15 @@ a.work-link:hover {
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
+.painting-move {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 6vh var(--gutter);
+}
+.painting-move .plate-pair {
+  align-items: center;
+}
 .plate-stack {
   display: flex;
   flex-direction: column;
