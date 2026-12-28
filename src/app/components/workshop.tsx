@@ -400,8 +400,8 @@ export function Workshop() {
         flip
         media={
           <div className="plate-stack">
-            <Film name="film-allocation" title="ALLOCATION, trailer" note="Dystopian short · 87 seconds" />
-            <Film name="film-shabari" title="Shabari" note="3D mythology short · stills on the DGX, clips on the 4090" />
+            <Film name="film-allocation-s9" title="ALLOCATION: Sublevel 9" note="Higgsfield Sakuga contest entry · 88 seconds" />
+            <Film name="film-vajra" title="Hanuman and the Vajra" note="3D mythology short · stills on the DGX, clips on the 4090" />
             <Frame
               shot={{
                 src: "film-cinecats.webp",
