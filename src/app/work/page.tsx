@@ -138,9 +138,12 @@ export default function Work() {
                 <a href="https://discuria.space" className="btn solid" target="_blank" rel="noopener noreferrer">
                   Try it <ArrowUpRight size={13} />
                 </a>
+                <Link href="/projects/discuria" className="btn">
+                  Case study <ArrowRight size={13} />
+                </Link>
               </div>
             </div>
-            <Demo slug="discuria" bar="discuria.space" label="Scrolling the Discuria home page" />
+            <Demo slug="discuria" bar="discuria.space" label="Discuria in use: a problem opened and three steps of reasoning added" />
           </div>
         </section>
 

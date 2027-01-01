@@ -48,6 +48,8 @@ export type ProjectData = {
   /** Runs on the owner's machines with no public repository: no code link is shown. */
   localTool?: boolean;
   liveUrl?: string;
+  /** A walkthrough of the live product, shown full width under the title. */
+  recording?: { bar: string; label: string; note: string };
   /** Says what the live link really is when it is not a full demo. */
   liveLabel?: string;
 };
@@ -79,7 +81,7 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
           <Link href="/projects" className="btn" style={{ marginBottom: 22 }}>
             <ArrowLeft size={13} /> All work
           </Link>
-          <div className="split">
+          <div className={project.recording ? "stack" : "split"}>
             <div className="stack">
               <p className="kicker" style={{ color: project.accentColor }}>{project.name}</p>
               <h1>{n.hook}</h1>
@@ -101,7 +103,7 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
                 )}
               </div>
             </div>
-            {demo ? (
+            {project.recording ? null : demo ? (
               <Demo slug={project.slug} label={`${project.name} running`} />
             ) : dio ? (
               <Diorama slug={project.slug} label={`Miniature of ${project.name}`} />
@@ -111,6 +113,12 @@ export function ProjectLayout({ project }: { project: ProjectData }) {
               </figure>
             ) : null}
           </div>
+          {project.recording && (
+            <div className="wide" style={{ marginTop: 28 }}>
+              <Demo full slug={project.slug} bar={project.recording.bar} label={project.recording.label} />
+              <p className="muted" style={{ fontSize: "0.78rem", marginTop: 10 }}>{project.recording.note}</p>
+            </div>
+          )}
           {figures.length > 0 && (
             <div className="nums" style={{ marginTop: 36 }}>
               {figures.map((m) => (

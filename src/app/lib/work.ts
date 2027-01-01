@@ -249,12 +249,11 @@ export const chapters: WorkChapter[] = [
       {
         slug: "discuria",
         name: "Discuria",
-        line: "Daily critical-thinking training on real scenarios, with spoken prompts, a ranked mode and a score for how you reason.",
+        line: "Work an open problem in writing. A model judge reads the whole trail of your thinking and scores it on six dimensions.",
         stat: "Live",
         statLabel: "discuria.space",
-        tags: ["Next.js", "Neural TTS"],
+        tags: ["Next.js", "Supabase", "MCP"],
         live: "https://discuria.space",
-        noPage: true,
         lead: true,
       },
       {
