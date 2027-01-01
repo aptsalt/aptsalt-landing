@@ -168,11 +168,11 @@
   position: relative;
 }
 .chapter-open {
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 62vh;
+  min-height: 62svh;
   display: flex;
   align-items: center;
-  padding: 6rem var(--gutter);
+  padding: 5rem var(--gutter) 2rem;
 }
 .chapter-open-inner {
   max-width: min(46rem, 52vw);
