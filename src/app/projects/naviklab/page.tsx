@@ -85,6 +85,11 @@ const project: ProjectData = {
   ],
   githubUrl: "https://github.com/aptsalt/naviklab",
   liveUrl: "https://naviklab.com",
+  recording: {
+    bar: "naviklab.com",
+    label: "NavikLab in use: the home page, then a session pasted in and scored",
+    note: "Recorded on the live site. The session pasted in is a written sample, not a real one, and it is scored in the browser.",
+  },
 };
 
 export const metadata = projectMetadata(project);
