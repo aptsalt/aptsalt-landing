@@ -6,6 +6,7 @@ import { MotionToggle } from "./components/motion-toggle";
 import { StoryStage } from "./components/story-stage";
 import { Workshop } from "./components/workshop";
 import { Fold } from "./components/fold";
+import { Showreel } from "./components/showreel";
 import { PRIVATE_REPOS } from "./lib/private-repos";
 import { Diorama } from "./components/media";
 import { chapters, experience, skills, type Work, type WorkChapter } from "./lib/work";
@@ -171,6 +172,7 @@ export default function Home() {
       <main>
         <section className="scene-open" data-scene={0}>
           <Hero total={total} chapters={chapters.length} />
+          <Showreel />
           <Prologue text={PROLOGUE} chapters={chapters} />
         </section>
 
